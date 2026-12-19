@@ -1,13 +1,10 @@
-import io
-import fitz
 import spacy
 import benepar
-import pytesseract
-from PIL import Image
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
+from text_extraction import extract_document
 
 app = FastAPI(title="Leapest SVOC Parser", version="0.3.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
@@ -20,21 +17,6 @@ OBJECT_DEPS = {"dobj", "obj"}
 INDIRECT_OBJECT_DEPS = {"iobj", "dative"}
 COMPLEMENT_DEPS = {"attr", "acomp", "oprd", "xcomp"}
 MODIFIER_DEPS = {"advmod", "obl", "npadvmod", "advcl", "prep", "agent", "mark", "relcl", "acl", "amod", "nmod"}
-
-def extract_upload(name: str, mime: str, data: bytes) -> str:
-    if mime == "application/pdf" or name.lower().endswith(".pdf"):
-        doc = fitz.open(stream=data, filetype="pdf")
-        pages = []
-        for page in doc[:10]:
-            text = page.get_text("text").strip()
-            if not text:
-                pix = page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5))
-                image = Image.open(io.BytesIO(pix.tobytes("png")))
-                text = pytesseract.image_to_string(image, lang="eng")
-            pages.append(text)
-        return "\n".join(pages)
-    image = Image.open(io.BytesIO(data))
-    return pytesseract.image_to_string(image, lang="eng")
 
 def analyze_sentence(sent):
     """Map dependency relations to a cautious school-grammar S/V/O/C/M approximation."""
@@ -200,26 +182,40 @@ def analyze_sentence(sent):
 def health():
     return {"ok": True, "engine": "spaCy + benepar", "version": "0.3.0"}
 
+@app.post("/extract")
+async def extract(file: UploadFile = File(...)):
+    data = await file.read()
+    try:
+        return extract_document(file.filename or "upload", file.content_type or "", data)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
 @app.post("/analyze")
 async def analyze(text: str = Form(""), file: UploadFile | None = File(None)):
+    # The normal UI uses /extract first so the learner can correct OCR errors.
+    # Legacy direct upload is supported for compatibility and carries warnings.
     extracted = text.strip()
+    ocr_warnings = []
     if file:
         data = await file.read()
-        if len(data) > 8 * 1024 * 1024:
-            raise HTTPException(413, "ファイルは8MB以下にしてください。")
         try:
-            extracted += "\n" + extract_upload(file.filename or "upload", file.content_type or "", data)
-        except Exception:
-            raise HTTPException(400, "ファイルを読み取れませんでした。形式や画質を確認してください。")
+            result = extract_document(file.filename or "upload", file.content_type or "", data)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        extracted += "\\n" + result["extractedText"]
+        ocr_warnings = result["warnings"]
     if not extracted.strip():
-        raise HTTPException(400, "英文を読み取れませんでした。")
-    doc = nlp(extracted[:12000])
+        raise HTTPException(status_code=400, detail="英文を読み取れませんでした。")
+    if len(extracted) > 6000:
+        raise HTTPException(status_code=400, detail="英文は6000文字以内にしてください。")
+    doc = nlp(extracted)
     sentences = [analyze_sentence(sent) for sent in list(doc.sents)[:10]]
-    warnings = ["無料の統語解析モデルによる候補判定です。学校文法のSVOCと依存文法は一対一に対応しません。"]
+    warnings = ocr_warnings + ["無料の統語解析モデルによる候補判定です。学校文法のSVOCと依存文法は一対一に対応しません。"]
     if any(item["warning"] for item in sentences):
         warnings.append("一部の文に構造上の注意があります。各文の学習ポイントを確認してください。")
     return {
         "extractedText": extracted,
         "warnings": warnings,
-        "sentences": [{k: v for k, v in item.items() if k != "warning"} for item in sentences]
+        "sentences": [{k: v for k, v in item.items() if k != "warning"} for item in sentences],
     }
