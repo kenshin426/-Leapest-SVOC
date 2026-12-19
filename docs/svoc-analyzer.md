@@ -1,23 +1,35 @@
-# SVOC解析テスト版
+# SVOC解析テスト版（無料・オープンソース構文解析）
 
-この変更は既存のLeapestの単語学習機能を維持したまま、メニューから開く構文解析ページを追加します。
+## 構成
+- React画面：英文・画像・PDFの入力と解析結果表示
+- Vercel API：ファイルを無料解析サーバーへ中継
+- parser-service：spaCy依存構造解析 + benepar句構造解析 + Tesseract OCR + PyMuPDF
 
-## 機能
-- 英文の直接入力、PNG/JPEG/WebP画像、PDF（最大8MB）
-- 主節・従属節のSVOCMと文型を色分け
-- 日本語訳、文法解説、不確実性の注意事項
-- 解析履歴は保存しません
+有料LLM APIは呼び出しません。ChatGPTの利用枠も消費しません。
 
-## Vercelでの設定
-1. このフォークを独立したVercelプロジェクトとしてインポート。
-2. Environment Variablesに `GEMINI_API_KEY` を追加（ブラウザ側には設定しない）。
-3. 必要に応じて `GEMINI_MODEL` を設定（デフォルト `gemini-2.5-flash`）。
-4. `npm install`、`npm run lint`、`npm run build` で確認してデプロイ。
+## 無料解析サーバーの起動
+Dockerが利用できる環境で:
+```bash
+cd parser-service
+docker build -t leapest-svoc .
+docker run -p 7860:7860 leapest-svoc
+```
 
-`/api/svoc` はVercel Serverless Functionです。Vite開発サーバー単体（`npm run dev`）ではAPIが存在しないため、API込みのローカル動作にはVercel CLIを利用してください。
+## 公開
+1. Hugging Face SpacesでDocker SDKのSpaceを作成し、`parser-service/` の内容をアップロード。
+2. Spaceが起動したら `https://<space-name>.hf.space` のようなURLを確認。
+3. Vercelプロジェクトの環境変数 `SVOC_PARSER_URL` にそのURLを登録。
+4. 再デプロイ。
 
-## 注意
-- PDFはGeminiに直接送信します。長大なPDFは対象外です。解析対象は先頭10文です。
-- OCRや解析の正確性を保証するものではありません。英文を確認して使用してください。
-- テスト版のため認証・IPレート制限・費用上限を実装していません。**公開運用前に認証、レート制限、APIの利用上限、PDFのページ数制限**を実装してください。
-- Leapest既存のFirebase設定を引き継ぐ場合、元アプリのデータに接続する可能性があります。公開前にテスト専用Firebaseプロジェクトに切り替えてください。
+無料CPU環境はスリープ・起動待ち・メモリ制限があり、常時高速動作を保証しません。利用前に各サービスの最新の無料枠を確認してください。
+
+## 精度について
+spaCyとbeneparは一般的な英語の統語解析モデルです。学校文法のSVOCと依存文法の関係は一対一ではありません。現在のS/V/O/C/M割当は暫定ルールであり、大学入試英文で正確性が保証されるものではありません。翻訳や自然言語の文法解説も現状は生成しません。構文木・依存ラベルを根拠として表示し、誤りを評価するテストセットで規則を改善してください。
+
+## 対応ファイル
+- PNG/JPEG/WebP画像（Tesseract英語OCR）
+- PDF（テキスト抽出、画像PDFはOCR）
+- 最大8MB、PDF先頭10ページ、解析先頭10文
+
+## 公開前の必須事項
+認証、レート制限、アップロードのページ数制限、CORSの許可元制限、テスト用Firebase分離を行ってください。無料ホスティングでも通信・CPU・ストレージの制限があります。
