@@ -46,3 +46,15 @@ docker run --rm leapest-svoc python benchmark_clauses.py
 ```
 
 The second benchmark evaluates only clause detection and rough labels, **not** accuracy of individual word tags, missing relative pronouns, or nested/clausal object complements. The tests have not yet been executed in this development environment. User-facing results must remain marked as tentative.
+
+## STEP 3: modifier visualization
+
+`modifier_graph.py` returns token positions and directed dependencies, and `ModifierGraphView.tsx` draws arrows from a modifier to its candidate target. Tapping a token highlights its links.
+
+Run the dependency-map unit tests:
+```bash
+docker build -t leapest-svoc .
+docker run --rm leapest-svoc python -m unittest test_modifier_graph.py
+```
+
+Current implementation draws an edge for selected spaCy dependencies such as `amod`, `advmod`, `relcl`, `advcl`, `prep` and `poss`; this is **not a gold-standard grammar annotation**. Prepositional attachment and relative-clause scope can be ambiguous. Long sentences are truncated to 70 displayed tokens and 30 edges. Results are still unverified in a deployed application.
