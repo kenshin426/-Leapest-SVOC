@@ -33,6 +33,7 @@ import {
   Search,
   Zap,
   BookOpenCheck,
+  ScanText,
   QrCode,
 } from 'lucide-react';
 import { TimerSettings, WordItem, ScreenDisplayMode, ThemeMode, ExamGoal } from '../types';
@@ -67,6 +68,7 @@ interface HomeScreenProps {
   onOpenIrregularVerbs?: () => void;
   onOpenPronouns?: () => void;
   onOpenGrammar?: () => void;
+  onOpenSvoc?: () => void;
   grammarCount?: number;
   onOpenAdmin: () => void;
   onOpenGuide?: () => void;
@@ -105,6 +107,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenIrregularVerbs,
   onOpenPronouns,
   onOpenGrammar,
+  onOpenSvoc,
   grammarCount = 572,
   onOpenAdmin,
   onOpenGuide,
@@ -160,6 +163,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           },
         ]
       : []),
+    ...(onOpenSvoc ? [{ roman: 'SVOC LAB', label: 'SVOC解析', icon: ScanText, onClick: onOpenSvoc }] : []),
     {
       roman: 'IV. QUEST',
       label: 'クエスト',
@@ -739,6 +743,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         onOpenIrregularVerbs={onOpenIrregularVerbs}
         onOpenPronouns={onOpenPronouns}
         onOpenGrammar={onOpenGrammar}
+        onOpenSvoc={onOpenSvoc}
         onOpenTransfer={onOpenTransfer}
         onOpenQuiz={onOpenQuiz}
         onOpenExam={onOpenExam}
