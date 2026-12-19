@@ -79,3 +79,20 @@ docker run --rm -v "$PWD/reports:/reports" leapest-svoc python evaluate.py --jso
 ```
 
 The GitHub Action runs lightweight checks for the evaluation code, **not full model inference**. The current development environment lacks the downloadable English models, so measured accuracy is not available until a full benchmark is executed.
+
+## STEP 5: image/PDF extraction and proofreading
+
+The UI uses a two-step workflow: select image/PDF → press **画像・PDFから英文を抽出** → manually inspect and edit the extracted English → press **確認した英文をSVOC解析する**.
+
+- `POST /extract` accepts a single PNG/JPEG/WebP/PDF file and returns `extractedText`, page details, OCR confidence (Tesseract's word confidence, **not** a verified accuracy percentage), and warnings.
+- Prefer text extraction from PDFs with embedded selectable text; otherwise render the page and use English OCR.
+- Deskewing, layout analysis and multi-column reconstruction are not yet implemented. Manual correction is mandatory for high-stakes grammar study.
+- Limits: 8 MB file, 10 PDF pages, 6000 returned characters; files with wrong MIME types are rejected.
+- Vercel proxy `/api/svoc-extract` forwards upload to `SVOC_PARSER_URL/extract`, and `/api/svoc` analyzes *only* the corrected text.
+
+Test locally with:
+```bash
+python -m unittest -v test_text_extraction.py
+```
+
+External tests of real photographed textbooks and scanned examination papers have not yet been performed. As in previous steps, deployment is separate from committing this code.
