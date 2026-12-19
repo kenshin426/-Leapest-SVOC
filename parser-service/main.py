@@ -6,11 +6,13 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.3.0")
+app = FastAPI(title="Leapest SVOC Parser", version="0.4.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 nlp = spacy.load("en_core_web_sm")
-if not nlp.has_pipe("benepar"):
-    nlp.add_pipe("benepar", config={"model": "benepar_en3"})
+if os.getenv("ENABLE_BENEPAR") == "1":
+    import benepar
+    if not nlp.has_pipe("benepar"):
+        nlp.add_pipe("benepar", config={"model": "benepar_en3"})
 
 SUBJECT_DEPS = {"nsubj", "nsubjpass", "csubj", "csubjpass"}
 OBJECT_DEPS = {"dobj", "obj"}
@@ -180,7 +182,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy + benepar", "version": "0.3.0"}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.0"}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
