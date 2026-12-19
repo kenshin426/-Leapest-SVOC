@@ -47,7 +47,9 @@ def analyze_sentence(sent):
     complements = [t for t in children if t.dep_.lower() in COMPLEMENT_DEPS]
 
     copulas = [t for t in children if t.dep_.lower() == "cop"]
-    is_copular = bool(copulas) or root.pos_ in {"ADJ", "NOUN", "PROPN"} and any(t.dep_.lower() in SUBJECT_DEPS for t in children)
+    linking_lemmas = {"be", "become", "seem", "appear", "feel", "look", "sound", "taste", "smell", "remain", "stay", "get", "grow", "turn", "prove"}
+    has_predicative_complement = any(t.dep_.lower() in {"attr", "acomp"} for t in children)
+    is_copular = bool(copulas) or (root.lemma_.lower() in linking_lemmas and has_predicative_complement and not direct_objects) or (root.pos_ in {"ADJ", "NOUN", "PROPN"} and any(t.dep_.lower() in SUBJECT_DEPS for t in children))
 
     for token in subjects:
         roles[token.i] = "S"
