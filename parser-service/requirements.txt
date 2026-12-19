@@ -1,7 +1,6 @@
 fastapi==0.115.12
 uvicorn[standard]==0.34.2
 spacy==3.8.7
-benepar==0.2.0
 pymupdf==1.25.5
 pytesseract==0.3.13
 Pillow==11.1.0
