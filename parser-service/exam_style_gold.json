@@ -1,0 +1,276 @@
+{
+  "description": "独自作成の大学入試レベル英文。実際の過去問を引用したデータではありません。ambiguousは分類・節ラベルの学習上の確認が必要な例。",
+  "cases": [
+    {
+      "id": "exam-01",
+      "english": "Although the weather was terrible, the hikers continued their journey.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "副詞節"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-02",
+      "english": "The scientist who discovered the new element received an award.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "形容詞節（関係詞節）"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-03",
+      "english": "The discovery that the experiment had failed surprised the researchers.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "形容詞節（関係詞節）",
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-04",
+      "english": "I believe that regular exercise improves concentration.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-05",
+      "english": "What the committee decided remains unclear.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [
+        "名詞節（主語）"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-06",
+      "english": "If you read the instructions carefully, you will avoid mistakes.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "副詞節"
+      ],
+      "expectedModifiers": [
+        {
+          "from": "carefully",
+          "to": "read"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-07",
+      "english": "The teacher gave the students detailed feedback.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "detailed",
+          "to": "feedback"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-08",
+      "english": "The unexpected announcement made everyone nervous.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "unexpected",
+          "to": "announcement"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-09",
+      "english": "Many people consider this approach effective.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-10",
+      "english": "We found the instructions difficult to follow.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-11",
+      "english": "The proposal that she submitted yesterday was accepted.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [
+        "形容詞節（関係詞節）"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-12",
+      "english": "Because traffic was heavy, the meeting began late.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [
+        "副詞節"
+      ],
+      "expectedModifiers": [
+        {
+          "from": "late",
+          "to": "began"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-13",
+      "english": "He explained why the results were inconsistent.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-14",
+      "english": "The book which you recommended helped me greatly.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "形容詞節（関係詞節）"
+      ],
+      "expectedModifiers": [
+        {
+          "from": "greatly",
+          "to": "helped"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-15",
+      "english": "The children playing in the garden looked happy.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [
+        "形容詞的な節"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-16",
+      "english": "After the rain stopped, the streets became quiet.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [
+        "副詞節"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-17",
+      "english": "The students were listening to the lecture attentively.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "attentively",
+          "to": "listening"
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "exam-18",
+      "english": "She made her brother clean the kitchen.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-19",
+      "english": "The fact that he arrived early surprised us.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-20",
+      "english": "The beautiful painting attracted many visitors.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "beautiful",
+          "to": "painting"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-21",
+      "english": "No one knew whether the plan would succeed.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-22",
+      "english": "The results seemed surprisingly accurate.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "surprisingly",
+          "to": "accurate"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-23",
+      "english": "The researchers worked carefully throughout the night.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "carefully",
+          "to": "worked"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-24",
+      "english": "The manager sent the client an updated report.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "updated",
+          "to": "report"
+        }
+      ],
+      "review": false
+    }
+  ]
+}
