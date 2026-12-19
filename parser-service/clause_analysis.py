@@ -1,0 +1,124 @@
+"""Conservative subordinate clause extraction for school-grammar SVOC practice.
+
+Uses spaCy dependency relations, not a generative model.
+Reported patterns are candidates and can be wrong when the parser is wrong.
+"""
+from __future__ import annotations
+
+CLAUSE_LABELS = {
+    "relcl": ("形容詞節（関係詞節）", "先行詞を修飾する節"),
+    "acl": ("形容詞的な節", "名詞を修飾する節・分詞構文の可能性"),
+    "ccomp": ("名詞節（内容節）", "動詞や形容詞の内容を表す節"),
+    "csubj": ("名詞節（主語）", "主語の役割をする節"),
+    "csubjpass": ("名詞節（主語）", "主語の役割をする節"),
+    "advcl": ("副詞節", "主節に時・条件・理由などを付け加える節"),
+}
+# 'xcomp' is intentionally omitted here: infinitives/gerunds need more rules
+# to distinguish object complements, nominalized phrases and control verbs.
+SUBJECT_DEPS = {"nsubj", "nsubjpass", "csubj", "csubjpass"}
+OBJECT_DEPS = {"dobj", "obj", "iobj", "dative"}
+COMPLEMENT_DEPS = {"attr", "acomp", "oprd"}
+PHRASE_DEPS = {"det", "poss", "compound", "amod", "nummod", "quantmod", "predet"}
+
+
+def find_subordinate_heads(sent):
+    """Return clause heads within the sentence, sorted by position."""
+    return [
+        tok for tok in sent
+        if tok.dep_.lower() in CLAUSE_LABELS and tok.head.i != tok.i
+    ]
+
+
+def _constituent_role(token, root):
+    dep = token.dep_.lower()
+    if token.i == root.i:
+        return "V"
+    if dep in SUBJECT_DEPS:
+        return "S"
+    if dep in OBJECT_DEPS:
+        return "O"
+    if dep in COMPLEMENT_DEPS:
+        return "C"
+    if dep in {"aux", "auxpass", "neg", "prt", "cop"}:
+        return "V"
+    if dep in {"advmod", "npadvmod", "prep", "advcl", "obl", "agent", "mark", "relcl"}:
+        return "M"
+    return "OTHER"
+
+
+def analyze_clause(head, sentence):
+    """Expose a clause's own token roles without confusing them with matrix roles."""
+    candidates = [tok for tok in head.subtree if sentence.start <= tok.i < sentence.end]
+    if not candidates:
+        return None
+    ids = {tok.i for tok in candidates}
+    # A non-contiguous subtree would misrepresent the original text.
+    start, end = min(ids), max(ids) + 1
+    if len(ids) != end - start:
+        return None
+    tokens = list(sentence.doc[start:end])
+    roles = {tok.i: _constituent_role(tok, head) for tok in tokens}
+    children = [tok for tok in head.children if tok.i in ids]
+    has_subject = any(tok.dep_.lower() in SUBJECT_DEPS for tok in children)
+    has_object = any(tok.dep_.lower() in OBJECT_DEPS for tok in children)
+    has_complement = any(tok.dep_.lower() in COMPLEMENT_DEPS for tok in children)
+    if head.pos_ in {"ADJ", "NOUN"}:
+        # spaCy can treat adjective/noun as clause head in some constructions.
+        roles[head.i] = "C"
+    for tok in children:
+        if tok.dep_.lower() == "cop":
+            roles[tok.i] = "V"
+    for tok in tokens:
+        if tok.dep_.lower() in PHRASE_DEPS and roles.get(tok.head.i) in {"S", "O", "C"}:
+            roles[tok.i] = roles[tok.head.i]
+        # Keep embedded clauses as modifiers; further levels can be shown separately.
+        if tok != head and tok.dep_.lower() in CLAUSE_LABELS:
+            for descendant in tok.subtree:
+                if descendant.i in ids:
+                    roles[descendant.i] = "M"
+    parts = []
+    last_end = tokens[0].idx
+    for tok in tokens:
+        role = roles[tok.i]
+        if parts and parts[-1]["role"] == role and tok.pos_ != "PUNCT":
+            parts[-1]["text"] += sentence.doc.text[last_end:tok.idx] + tok.text
+        else:
+            parts.append({
+                "text": tok.text, "role": role,
+                "explanation": f"節内の依存関係: {tok.dep_}（{tok.head.text} に係る）",
+            })
+        last_end = tok.idx + len(tok.text)
+
+    if not has_subject:
+        pattern = "要確認（主語の省略・不定詞・分詞など）"
+    elif has_object and has_complement:
+        pattern = "第5文型候補 (SVOC)"
+    elif has_object:
+        pattern = "第3文型候補 (SVO)"
+    elif has_complement or roles[head.i] == "C":
+        pattern = "第2文型候補 (SVC)"
+    else:
+        pattern = "第1文型候補 (SV)"
+
+    label, description = CLAUSE_LABELS[head.dep_.lower()]
+    target = head.head.text
+    explanation = f"{description}。主節側の係り先候補: {target}。"
+    if head.dep_.lower() == "relcl":
+        explanation += " 関係詞が省略されている場合、節内に目的語の空所がある可能性があります。"
+    explanation += " 文型は自動判定の候補です。"
+    return {
+        "title": label,
+        "sentence": sentence.doc[start:end].text,
+        "pattern": pattern,
+        "parts": parts,
+        "explanation": explanation,
+    }
+
+
+def collect_clauses(sent):
+    result = []
+    for head in find_subordinate_heads(sent):
+        clause = analyze_clause(head, sent)
+        if clause is not None:
+            result.append(clause)
+    return result
