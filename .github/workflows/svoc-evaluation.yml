@@ -1,0 +1,23 @@
+name: SVOC evaluation checks
+on:
+  push:
+    branches: [feat/svoc-analyzer]
+  pull_request:
+    paths:
+      - 'parser-service/**'
+      - '.github/workflows/svoc-evaluation.yml'
+jobs:
+  evaluation-logic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check evaluation code syntax and logic
+        working-directory: parser-service
+        run: |
+          python -m compileall -q evaluate.py modifier_graph.py test_evaluation.py test_modifier_graph.py
+          python -m unittest -v test_evaluation.py test_modifier_graph.py
+  # Full model-based benchmarks are run explicitly using the Docker instructions
+  # in parser-service/README.md; this lightweight job is not an accuracy test.
