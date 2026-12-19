@@ -5,5 +5,5 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 RUN python -m spacy download en_core_web_sm
 RUN python -c "import benepar; benepar.download('benepar_en3')"
-COPY main.py clause_analysis.py modifier_graph.py benchmark.py benchmark_clauses.py test_modifier_graph.py basic_five_patterns.json subordinate_clauses.json ./
+COPY main.py clause_analysis.py modifier_graph.py benchmark.py benchmark_clauses.py evaluate.py test_modifier_graph.py test_evaluation.py basic_five_patterns.json subordinate_clauses.json exam_style_gold.json ./
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
