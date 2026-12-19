@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
+import { ModifierGraphView, type ModifierGraph } from './ModifierGraphView';
 import { ArrowLeft, BookOpenCheck, FileText, ImagePlus, Loader2, Sparkles, AlertCircle } from 'lucide-react';
 
 type Role = 'S' | 'V' | 'O' | 'C' | 'M' | 'OTHER';
 interface Part { text: string; role: Role; explanation?: string }
 interface Clause { title: string; sentence: string; pattern: string; parts: Part[]; explanation: string }
-interface Sentence { original: string; pattern: string; translation: string; parts: Part[]; clauses: Clause[]; explanation: string; notes: string[] }
+interface Sentence { original: string; pattern: string; translation: string; parts: Part[]; clauses: Clause[]; explanation: string; notes: string[]; modifierGraph?: ModifierGraph }
 interface Analysis { extractedText: string; sentences: Sentence[]; warnings: string[] }
 const roleStyles: Record<Role, string> = {
   S: 'bg-blue-100 text-blue-900 border-blue-300 dark:bg-blue-900/40 dark:text-blue-100',
@@ -62,7 +63,7 @@ export function SvocAnalyzerScreen({ onBackToHome }: { onBackToHome: () => void 
           <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" className="sr-only" onChange={e => setFile(e.target.files?.[0] || null)} />
         </label>
         {file && <button type="button" className="text-xs underline" onClick={() => setFile(null)}>添付ファイルを取り消す</button>}
-        <p className="text-xs text-slate-500 dark:text-purple-300">入力文と添付ファイルはAI解析のため外部APIに送信されます。個人情報は入力しないでください。テスト版では結果を保存しません。</p>
+        <p className="text-xs text-slate-500 dark:text-purple-300">入力文と添付ファイルは無料の構文解析サーバーに送信されます。個人情報は入力しないでください。テスト版では結果を保存しません。</p>
         <button disabled={loading} type="submit" className="w-full flex items-center justify-center gap-2 rounded-2xl bg-purple-600 hover:bg-purple-500 disabled:opacity-60 text-white font-black py-3.5">
           {loading ? <Loader2 className="animate-spin" /> : <Sparkles />} {loading ? '解析中…' : 'SVOCを解析する'}
         </button>
@@ -76,7 +77,8 @@ export function SvocAnalyzerScreen({ onBackToHome }: { onBackToHome: () => void 
         {result.sentences.map((item,i) => <article key={i} className="bg-white dark:bg-[#201633] rounded-3xl border border-purple-200 dark:border-purple-800 p-5 sm:p-7 shadow-sm space-y-4">
           <div className="flex justify-between gap-3"><h2 className="font-black text-lg">英文 {i+1}</h2><span className="text-xs font-black px-3 py-1 rounded-full bg-purple-100 text-purple-900 dark:bg-purple-900 dark:text-white">{item.pattern}</span></div>
           <p className="text-base sm:text-lg font-semibold">{item.original}</p><Parts parts={item.parts} />
-          <div className="border-t border-purple-100 dark:border-purple-800 pt-4"><h3 className="text-sm font-black">日本語訳</h3><p className="mt-1">{item.translation}</p></div>
+          <ModifierGraphView graph={item.modifierGraph} />
+          {item.translation && !item.translation.includes("翻訳を生成しません") && !item.translation.includes("日本語訳を生成しません") && <div className="border-t border-purple-100 dark:border-purple-800 pt-4"><h3 className="text-sm font-black">日本語訳</h3><p className="mt-1">{item.translation}</p></div>}
           <div><h3 className="text-sm font-black">文型・構文の解説</h3><p className="mt-1 text-sm leading-relaxed whitespace-pre-wrap">{item.explanation}</p></div>
           {item.clauses?.map((clause,j) => <div key={j} className="rounded-2xl border border-purple-200 dark:border-purple-700 bg-purple-50/60 dark:bg-[#160F27] p-4 space-y-3">
             <h4 className="font-black text-sm">{clause.title} · {clause.pattern}</h4><p className="text-sm">{clause.sentence}</p><Parts parts={clause.parts}/><p className="text-sm">{clause.explanation}</p>
