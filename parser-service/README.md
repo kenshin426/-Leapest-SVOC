@@ -32,3 +32,17 @@ docker run --rm leapest-svoc python benchmark.py
 ```
 
 **注意:** ベンチマークを実行していない状態では正答率を報告しません。比較対象はまず文型ラベルのみで、単語ごとのSVOCMの一致率も別途測定する必要があります。
+
+## STEP 2: subordinate clauses
+
+`clause_analysis.py` separates the matrix clause from supported embedded clauses.
+Current candidates: relative/adjectival clauses (`relcl`, `acl`), nominal content and subject clauses (`ccomp`, `csubj`), and adverbial clauses (`advcl`).
+
+Run regression checks:
+```bash
+docker build -t leapest-svoc .
+docker run --rm leapest-svoc python benchmark.py
+docker run --rm leapest-svoc python benchmark_clauses.py
+```
+
+The second benchmark evaluates only clause detection and rough labels, **not** accuracy of individual word tags, missing relative pronouns, or nested/clausal object complements. The tests have not yet been executed in this development environment. User-facing results must remain marked as tentative.
