@@ -37,6 +37,7 @@ export function ModifierGraphView({ graph }: { graph?: ModifierGraph }) {
     <div className="overflow-x-auto rounded-2xl border border-purple-200 dark:border-purple-800 p-3 bg-purple-50/70 dark:bg-[#160F27]">
       <div ref={parent} className="relative min-w-max">
         <svg aria-hidden="true" className="w-full block" height="55" viewBox={`0 0 ${Math.max(geometry.width, 1)} 55`} preserveAspectRatio="none">
+          <defs><marker id="svoc-mod-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 6 3 L 0 6 z" fill="#7c3aed" /></marker></defs>
           {matches.map((edge, i) => {
             const x1 = geometry.centers[edge.from], x2 = geometry.centers[edge.to];
             if (x1 === undefined || x2 === undefined) return null;
@@ -44,7 +45,7 @@ export function ModifierGraphView({ graph }: { graph?: ModifierGraph }) {
             const emphasized = selected !== null;
             return <path key={i} d={`M ${x1} 52 Q ${(x1 + x2) / 2} ${top} ${x2} 52`}
               fill="none" stroke={emphasized ? '#7c3aed' : '#a78bfa'} strokeWidth={emphasized ? 2.7 : 1.5}
-              strokeOpacity={emphasized ? 1 : 0.5}/>;
+              strokeOpacity={emphasized ? 1 : 0.5} markerEnd="url(#svoc-mod-arrow)" />;
           })}
         </svg>
         <div className="flex gap-1.5 items-start">
