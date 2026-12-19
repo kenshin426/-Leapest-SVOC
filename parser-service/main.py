@@ -7,6 +7,7 @@ from PIL import Image
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from clause_analysis import collect_clauses, find_subordinate_heads
+from modifier_graph import modifier_graph
 
 app = FastAPI(title="Leapest SVOC Parser", version="0.3.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
@@ -189,6 +190,7 @@ def analyze_sentence(sent):
         "translation": "この無料解析エンジンは日本語訳を生成しません。",
         "parts": parts,
         "clauses": collect_clauses(sent),
+        "modifierGraph": modifier_graph(sent),
         "explanation": "S=主語、V=述語、O=目的語、C=補語、M=修飾語。色分けは依存関係ラベルに基づく候補です。従属節の内部構造も下に表示します。",
         "notes": notes,
         "warning": warning,
