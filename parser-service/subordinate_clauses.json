@@ -1,0 +1,38 @@
+[
+  {
+    "english": "The book that I bought yesterday was interesting.",
+    "clauseKind": "形容詞節（関係詞節）",
+    "clauseContains": "bought",
+    "matrix": "SVC"
+  },
+  {
+    "english": "The boy who lives next door plays tennis.",
+    "clauseKind": "形容詞節（関係詞節）",
+    "clauseContains": "lives",
+    "matrix": "SVO"
+  },
+  {
+    "english": "I know that she likes music.",
+    "clauseKind": "名詞節（内容節）",
+    "clauseContains": "likes",
+    "matrix": "SVO"
+  },
+  {
+    "english": "What he said surprised me.",
+    "clauseKind": "名詞節（主語）",
+    "clauseContains": "said",
+    "matrix": "SVO"
+  },
+  {
+    "english": "If it rains, we will stay home.",
+    "clauseKind": "副詞節",
+    "clauseContains": "rains",
+    "matrix": "SV"
+  },
+  {
+    "english": "Because she was tired, she went to bed.",
+    "clauseKind": "副詞節",
+    "clauseContains": "tired",
+    "matrix": "SV"
+  }
+]
