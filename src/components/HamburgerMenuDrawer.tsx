@@ -28,6 +28,7 @@ import {
   FileDown,
   BookOpenCheck,
   QrCode,
+  ScanText,
 } from 'lucide-react';
 import { ThemeMode } from '../types';
 
@@ -47,6 +48,7 @@ interface HamburgerMenuDrawerProps {
   onOpenIrregularVerbs?: () => void;
   onOpenPronouns?: () => void;
   onOpenGrammar?: () => void;
+  onOpenSvoc?: () => void;
   onOpenQuiz: () => void;
   onOpenExam: () => void;
   onOpenProfile: () => void;
@@ -82,6 +84,7 @@ export const HamburgerMenuDrawer: React.FC<HamburgerMenuDrawerProps> = ({
   onOpenIrregularVerbs,
   onOpenPronouns,
   onOpenGrammar,
+  onOpenSvoc,
   onOpenQuiz,
   onOpenExam,
   onOpenProfile,
@@ -156,6 +159,7 @@ export const HamburgerMenuDrawer: React.FC<HamburgerMenuDrawerProps> = ({
           },
         ]
       : []),
+    ...(onOpenSvoc ? [{ label: 'SVOC解析', icon: ScanText, onClick: () => navigate(onOpenSvoc) }] : []),
     {
       label: 'クエスト',
       icon: Gamepad2,
