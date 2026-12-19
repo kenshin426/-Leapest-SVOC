@@ -19,3 +19,16 @@ Set Vercel environment variable `SVOC_PARSER_URL` to the Space URL (without trai
 - Translation and natural-language grammar explanations are intentionally not fabricated; the parser provides structural evidence only.
 - Image OCR requires Tesseract English data; PDF text extraction is attempted first, with OCR fallback.
 - The service is free/open-source software, but hosting, bandwidth, and compute availability depend on the hosting provider's free-tier policy.
+
+## STEP 1: 基本5文型の正答テスト
+
+`basic_five_patterns.json` に基本文型と難しい境界例の正解ラベルを保存しています。
+
+Dockerイメージ作成後、次でベンチマークを実行します。
+
+```bash
+docker build -t leapest-svoc .
+docker run --rm leapest-svoc python benchmark.py
+```
+
+**注意:** ベンチマークを実行していない状態では正答率を報告しません。比較対象はまず文型ラベルのみで、単語ごとのSVOCMの一致率も別途測定する必要があります。
