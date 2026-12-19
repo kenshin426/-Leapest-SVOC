@@ -43,6 +43,9 @@ def analyze_sentence(sent):
     children = list(root.children)
     subjects = [t for t in tokens if t.dep_.lower() in SUBJECT_DEPS]
     direct_objects = [t for t in children if t.dep_.lower() in OBJECT_DEPS]
+    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp"} and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider"}]
+    if not direct_objects and gerund_objects:
+        direct_objects = gerund_objects
     indirect_objects = [t for t in children if t.dep_.lower() in INDIRECT_OBJECT_DEPS]
     complements = [t for t in children if t.dep_.lower() in COMPLEMENT_DEPS]
 
@@ -104,6 +107,15 @@ def analyze_sentence(sent):
         else:
             pattern = "第1文型候補 (SV)"
 
+    # Merge simple noun-phrase dependents into their head's S/O/C label.
+    # Do NOT absorb relative clauses, prepositional phrases, or subordinate clauses.
+    phrase_deps = {"det", "poss", "compound", "amod", "nummod", "quantmod", "predet", "neg"}
+    for token in tokens:
+        head_role = roles.get(token.head.i, "OTHER")
+        if roles[token.i] == "OTHER" and token.dep_.lower() in phrase_deps and head_role in {"S", "O", "C"}:
+            roles[token.i] = head_role
+            reasons[token.i] = "名詞句・補語句の一部"
+
     for token in tokens:
         dep = token.dep_.lower()
         if roles[token.i] == "OTHER" and (dep in MODIFIER_DEPS or token.pos_ == "ADV"):
@@ -112,11 +124,12 @@ def analyze_sentence(sent):
 
     # Preserve original order and merge adjacent tokens with the same role.
     parts = []
+    prev_end = tokens[0].idx if tokens else 0
     for token in tokens:
         role = roles[token.i]
         value = token.text
         if parts and parts[-1]["role"] == role and token.pos_ != "PUNCT":
-            parts[-1]["text"] += (token.whitespace_ or "") + value
+            parts[-1]["text"] += sent.doc.text[prev_end:token.idx] + value
             if reasons.get(token.i) and reasons.get(token.i) != parts[-1]["explanation"]:
                 parts[-1]["explanation"] += "；" + reasons[token.i]
         else:
@@ -125,10 +138,14 @@ def analyze_sentence(sent):
                 "role": role,
                 "explanation": reasons.get(token.i, f"依存関係: {token.dep_} / 品詞: {token.pos_}")
             })
+        prev_end = token.idx + len(token.text)
 
     # A lightweight structural audit: patterns are candidates, not guaranteed labels.
     warning = None
-    if not subjects:
+    if root.lemma_.lower() == "be" and any(t.dep_.lower() == "expl" for t in children):
+        pattern = "要確認（There is / There are の存在構文）"
+        warning = "存在構文は学校文法上の文型分類に異なる扱いがあります。"
+    elif not subjects:
         warning = "主語を通常の依存関係から特定できません。命令文・倒置・省略などの可能性があります。"
     elif is_copular and direct_objects:
         warning = "連結動詞構文と目的語候補が同時に検出されました。解析結果を確認してください。"
