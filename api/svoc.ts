@@ -1,4 +1,6 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+type VercelRequest = IncomingMessage;
+type VercelResponse = ServerResponse;
 
 const MAX_SIZE = 8 * 1024 * 1024;
 const LIMIT = 6000;
@@ -25,7 +27,11 @@ const outputSchema = {
 };
 
 export const config = { api: { bodyParser: false } };
-function send(res: VercelResponse, code: number, obj: object) { return res.status(code).json(obj); }
+function send(res: VercelResponse, code: number, obj: object) {
+  res.statusCode = code;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.end(JSON.stringify(obj));
+}
 async function parseMultipart(req: VercelRequest) {
   const contentType = req.headers['content-type'] || '';
   if (!contentType.includes('multipart/form-data')) throw new Error('multipart/form-dataが必要です。');
