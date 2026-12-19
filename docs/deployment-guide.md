@@ -5,16 +5,20 @@
 
 ## 1. 解析サーバーを Hugging Face Docker Space に配置
 
-1. Hugging Face にログインし、**New Space** を選択。
+> **2026年12月時点の注意**：Hugging Face公式ドキュメントでは、Docker/Gradioなど計算処理付きSpaceの新規作成に有料プランが必要と説明されています。CPU Basicの実行単価が0でも、新規Space作成が無料とは限りません。無料が絶対条件の場合、ここで有料プランに登録しないでください。 https://huggingface.co/docs/hub/spaces-overview
+>
+> まずWeb画面をVercelの無料枠でプレビュー公開し、解析サーバーはローカルDockerで検証するのが料金面で安全です。ローカルDockerをWebから接続するには公開トンネル等が別途必要です。公開トンネルを無防備に開かないでください。
+
+1. Hugging Face にログインし、**New Space** を選択（有料プランが利用できる場合のみ）。
 2. Space名を例として `leapest-svoc-parser` に設定。SDK は **Docker** を選択。
-3. **Free CPU** が選択可能ならその枠を使用する。利用条件・スリープ・制限は作成画面で確認。
+3. Docker Spaceを作れる契約か確認。**無料利用に限定する場合、課金を伴う操作は行わない**。
 4. このリポジトリの `feat/svoc-analyzer` ブランチから `parser-service/` 内のファイルを Space リポジトリの**ルート**へ配置。
 5. `SPACE_README.md` を Space リポジトリの **README.md** という名前で配置（Docker SDK / port 7860 の設定）。
 6. Buildが成功し Space が Running になったら `https://<Spaceのサブドメイン>.hf.space/health` にアクセスし、JSON応答を確認。
 
 **注意**: Hugging Face Space のルートに `parser-service/` ディレクトリだけを置いても Dockerfile は認識されません。Dockerfile と main.py などをルートに置いてください。大量の機械学習モデルのダウンロードには時間・ディスク容量が必要です。Free CPU枠での動作は未検証です。
 
-## 2. Vercelにフロントエンドを公開
+## 2. Vercelにフロントエンドを公開（単独で先に可能）
 
 1. Vercelにログインして **Add New → Project** を開き、GitHubの `kenshin426/-Leapest-SVOC` をImport。
 2. 元のLeapestとは**別のVercelプロジェクト名**（例：`leapest-svoc-preview`）を指定。
