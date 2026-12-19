@@ -1,6 +1,4 @@
 import io
-import re
-from typing import Any
 import fitz
 import spacy
 import benepar
@@ -9,11 +7,17 @@ from PIL import Image
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST","GET"], allow_headers=["*"])
+app = FastAPI(title="Leapest SVOC Parser", version="0.2.0")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 nlp = spacy.load("en_core_web_sm")
 if not nlp.has_pipe("benepar"):
     nlp.add_pipe("benepar", config={"model": "benepar_en3"})
+
+SUBJECT_DEPS = {"nsubj", "nsubjpass", "csubj", "csubjpass"}
+OBJECT_DEPS = {"dobj", "obj"}
+INDIRECT_OBJECT_DEPS = {"iobj", "dative"}
+COMPLEMENT_DEPS = {"attr", "acomp", "oprd", "xcomp"}
+MODIFIER_DEPS = {"advmod", "obl", "npadvmod", "advcl", "prep", "agent", "mark", "relcl", "acl", "amod", "nmod"}
 
 def extract_upload(name: str, mime: str, data: bytes) -> str:
     if mime == "application/pdf" or name.lower().endswith(".pdf"):
@@ -30,62 +34,146 @@ def extract_upload(name: str, mime: str, data: bytes) -> str:
     image = Image.open(io.BytesIO(data))
     return pytesseract.image_to_string(image, lang="eng")
 
-def role_for(token) -> str:
-    dep = token.dep_.lower()
-    if dep in {"nsubj", "nsubjpass", "csubj", "csubjpass", "expl"}: return "S"
-    if dep in {"dobj", "obj", "pobj", "attr_obj"}: return "O"
-    if dep in {"iobj", "dative"}: return "O"
-    if dep in {"attr", "acomp", "oprd", " acomp"}: return "C"
-    if dep in {"ROOT"} or token.pos_ == "VERB" and dep in {"conj"}: return "V"
-    if dep in {"aux", "auxpass", "neg", "prt"}: return "V"
-    if dep in {"advmod", "obl", "npadvmod", "advcl", "prep", "agent", "mark"}: return "M"
-    if token.pos_ in {"PUNCT", "CCONJ", "SCONJ", "DET", "ADP"}: return "OTHER"
-    return "OTHER"
+def analyze_sentence(sent):
+    """Map dependency relations to a cautious school-grammar S/V/O/C/M approximation."""
+    tokens = list(sent)
+    root = sent.root
+    roles = {token.i: "OTHER" for token in tokens}
+    reasons = {}
+    children = list(root.children)
+    subjects = [t for t in tokens if t.dep_.lower() in SUBJECT_DEPS]
+    direct_objects = [t for t in children if t.dep_.lower() in OBJECT_DEPS]
+    indirect_objects = [t for t in children if t.dep_.lower() in INDIRECT_OBJECT_DEPS]
+    complements = [t for t in children if t.dep_.lower() in COMPLEMENT_DEPS]
 
-def group_parts(sent):
-    # Preserve token order; merge adjacent tokens assigned the same role.
-    groups = []
-    for token in sent:
-        role = role_for(token)
-        value = token.text
-        if groups and groups[-1]["role"] == role and token.pos_ != "PUNCT":
-            groups[-1]["text"] += token.whitespace_ and (" " + value) or value
+    copulas = [t for t in children if t.dep_.lower() == "cop"]
+    is_copular = bool(copulas) or root.pos_ in {"ADJ", "NOUN", "PROPN"} and any(t.dep_.lower() in SUBJECT_DEPS for t in children)
+
+    for token in subjects:
+        roles[token.i] = "S"
+        reasons[token.i] = "主語に対応する依存関係"
+    if is_copular:
+        roles[root.i] = "C"
+        reasons[root.i] = "連結動詞の後に置かれる主格補語"
+        for token in copulas:
+            roles[token.i] = "V"
+            reasons[token.i] = "連結動詞（be動詞など）"
+        pattern = "第2文型 (SVC)"
+    else:
+        roles[root.i] = "V"
+        reasons[root.i] = "文の中心となる述語"
+        for token in tokens:
+            if token.head == root and token.dep_.lower() in {"aux", "auxpass", "neg"}:
+                roles[token.i] = "V"
+                reasons[token.i] = "助動詞・否定など述語の一部"
+        for token in direct_objects:
+            roles[token.i] = "O"
+            reasons[token.i] = "動詞の直接目的語"
+        for token in indirect_objects:
+            roles[token.i] = "O"
+            reasons[token.i] = "動詞の間接目的語"
+        for token in complements:
+            # An xcomp after a direct object often functions as object complement.
+            if token.dep_.lower() == "xcomp" and direct_objects:
+                roles[token.i] = "C"
+                reasons[token.i] = "目的語の状態・動作を説明する補語候補"
+            elif token.dep_.lower() in {"attr", "acomp", "oprd"}:
+                roles[token.i] = "C"
+                reasons[token.i] = "主語または目的語を説明する補語候補"
+
+        if indirect_objects and direct_objects:
+            pattern = "第4文型候補 (SVOO)"
+        elif direct_objects and any(roles[t.i] == "C" for t in complements):
+            pattern = "第5文型候補 (SVOC)"
+        elif direct_objects:
+            pattern = "第3文型候補 (SVO)"
+        elif any(roles[t.i] == "C" for t in complements):
+            pattern = "要確認（補語を含む構文候補）"
         else:
-            groups.append({"text": value, "role": role, "explanation": f"依存関係: {token.dep_} / 品詞: {token.pos_}"})
-    return groups
+            pattern = "第1文型候補 (SV)"
 
-def pattern_for(parts):
-    roles = [p["role"] for p in parts if p["role"] in {"S","V","O","C"}]
-    # Only summarize the core; never claim a pattern when required roles are absent.
-    core = "".join(roles)
-    patterns = {"SV":"第1文型 (SV)", "SVC":"第2文型 (SVC)", "SVO":"第3文型 (SVO)", "SVOO":"第4文型 (SVOO)", "SVOC":"第5文型 (SVOC)"}
-    return patterns.get(core, "要確認（構文の省略・節・複雑な構造の可能性）")
+    for token in tokens:
+        dep = token.dep_.lower()
+        if roles[token.i] == "OTHER" and (dep in MODIFIER_DEPS or token.pos_ == "ADV"):
+            roles[token.i] = "M"
+            reasons[token.i] = "動詞・名詞などを修飾する語句候補"
+
+    # Preserve original order and merge adjacent tokens with the same role.
+    parts = []
+    for token in tokens:
+        role = roles[token.i]
+        value = token.text
+        if parts and parts[-1]["role"] == role and token.pos_ != "PUNCT":
+            parts[-1]["text"] += (token.whitespace_ or "") + value
+            if reasons.get(token.i) and reasons.get(token.i) != parts[-1]["explanation"]:
+                parts[-1]["explanation"] += "；" + reasons[token.i]
+        else:
+            parts.append({
+                "text": value,
+                "role": role,
+                "explanation": reasons.get(token.i, f"依存関係: {token.dep_} / 品詞: {token.pos_}")
+            })
+
+    # A lightweight structural audit: patterns are candidates, not guaranteed labels.
+    warning = None
+    if not subjects:
+        warning = "主語を通常の依存関係から特定できません。命令文・倒置・省略などの可能性があります。"
+    elif is_copular and direct_objects:
+        warning = "連結動詞構文と目的語候補が同時に検出されました。解析結果を確認してください。"
+    elif root.pos_ not in {"VERB", "AUX"} and not is_copular:
+        warning = "文の中心語が一般的な動詞ではありません。文型の判定は要確認です。"
+
+    try:
+        tree = sent._.parse_string
+    except Exception:
+        tree = ""
+    dependencies = [
+        f"{t.text} ← {t.head.text} ({t.dep_}, {t.pos_})"
+        for t in tokens if t.dep_ != "ROOT"
+    ]
+    notes = [
+        "これはspaCyの依存構造を学校文法のSVOCに対応付けた候補判定です。確定的な正解ではありません。",
+        "依存関係: " + "; ".join(dependencies[:24]),
+    ]
+    if tree:
+        notes.append("句構造木: " + tree)
+    if warning:
+        notes.append(warning)
+    return {
+        "original": sent.text,
+        "pattern": pattern,
+        "translation": "この無料解析エンジンは日本語訳を生成しません。",
+        "parts": parts,
+        "clauses": [],
+        "explanation": "S=主語、V=述語、O=目的語、C=補語、M=修飾語。色分けは依存関係ラベルに基づく候補です。節の内部構造は次の開発段階で個別に解析します。",
+        "notes": notes,
+        "warning": warning,
+    }
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy + benepar"}
+    return {"ok": True, "engine": "spaCy + benepar", "version": "0.2.0"}
 
 @app.post("/analyze")
 async def analyze(text: str = Form(""), file: UploadFile | None = File(None)):
     extracted = text.strip()
     if file:
         data = await file.read()
-        if len(data) > 8 * 1024 * 1024: raise HTTPException(413, "ファイルは8MB以下にしてください。")
-        extracted += "\n" + extract_upload(file.filename or "upload", file.content_type or "", data)
-    if not extracted.strip(): raise HTTPException(400, "英文を読み取れませんでした。")
+        if len(data) > 8 * 1024 * 1024:
+            raise HTTPException(413, "ファイルは8MB以下にしてください。")
+        try:
+            extracted += "\n" + extract_upload(file.filename or "upload", file.content_type or "", data)
+        except Exception:
+            raise HTTPException(400, "ファイルを読み取れませんでした。形式や画質を確認してください。")
+    if not extracted.strip():
+        raise HTTPException(400, "英文を読み取れませんでした。")
     doc = nlp(extracted[:12000])
-    sentences = []
-    for sent in list(doc.sents)[:10]:
-        parts = group_parts(sent)
-        try: tree = sent._.parse_string
-        except Exception: tree = ""
-        sentences.append({
-            "original": sent.text,
-            "pattern": pattern_for(parts),
-            "translation": "無料の構文解析エンジンでは翻訳を生成しません。",
-            "parts": parts,
-            "clauses": [],
-            "explanation": "色分けはspaCyの依存構造ラベルをS/V/O/C/Mに対応付けた暫定結果です。下の構文木と各語の依存関係を確認してください。",
-            "notes": [f"構文木: {tree}" if tree else "構文木を取得できませんでした。", "この分類は学習用の補助です。複雑な節・倒置・省略・慣用表現では誤判定する可能性があります。"]
-        })
-    return {"extractedText": extracted, "warnings": ["無料の統語解析モデルによる暫定判定です。学校文法のSVOCと依存文法の関係は一対一ではありません。必ず原文と構文木を確認してください。"], "sentences": sentences}
+    sentences = [analyze_sentence(sent) for sent in list(doc.sents)[:10]]
+    warnings = ["無料の統語解析モデルによる候補判定です。学校文法のSVOCと依存文法は一対一に対応しません。"]
+    if any(item["warning"] for item in sentences):
+        warnings.append("一部の文に構造上の注意があります。各文の学習ポイントを確認してください。")
+    return {
+        "extractedText": extracted,
+        "warnings": warnings,
+        "sentences": [{k: v for k, v in item.items() if k != "warning"} for item in sentences]
+    }
