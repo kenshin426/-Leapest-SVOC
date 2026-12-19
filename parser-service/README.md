@@ -58,3 +58,24 @@ docker run --rm leapest-svoc python -m unittest test_modifier_graph.py
 ```
 
 Current implementation draws an edge for selected spaCy dependencies such as `amod`, `advmod`, `relcl`, `advcl`, `prep` and `poss`; this is **not a gold-standard grammar annotation**. Prepositional attachment and relative-clause scope can be ambiguous. Long sentences are truncated to 70 displayed tokens and 30 edges. Results are still unverified in a deployed application.
+
+## STEP 4: university entrance exam-style evaluation
+
+- `exam_style_gold.json` contains 24 **original, exam-style** sentences with expected main clause patterns, clause kinds and selected modifier links.
+- `evaluate.py` reports (1) main-clause pattern match, (2) recall of expected clauses, (3) recall of expected modifier links, and (4) complete case match.
+- Items with `review: true` require human review and are excluded from headline figures; they are still shown in the report.
+- This is a small regression suite and **does not measure general accuracy on real university exams**. The labels and ambiguous constructions need independent human checking.
+
+Run on an environment with English models installed:
+```bash
+docker build -t leapest-svoc .
+docker run --rm leapest-svoc python -m unittest -v test_evaluation.py test_modifier_graph.py
+docker run --rm leapest-svoc python evaluate.py --strict --json /tmp/evaluation.json --markdown /tmp/evaluation.md
+```
+
+To preserve reports on the host, use a bind mount:
+```bash
+docker run --rm -v "$PWD/reports:/reports" leapest-svoc python evaluate.py --json /reports/results.json --markdown /reports/report.md
+```
+
+The GitHub Action runs lightweight checks for the evaluation code, **not full model inference**. The current development environment lacks the downloadable English models, so measured accuracy is not available until a full benchmark is executed.
