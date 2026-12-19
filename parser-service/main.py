@@ -203,7 +203,7 @@ async def analyze(text: str = Form(""), file: UploadFile | None = File(None)):
             result = extract_document(file.filename or "upload", file.content_type or "", data)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
-        extracted += "\\n" + result["extractedText"]
+        extracted += "\n" + result["extractedText"]
         ocr_warnings = result["warnings"]
     if not extracted.strip():
         raise HTTPException(status_code=400, detail="英文を読み取れませんでした。")
