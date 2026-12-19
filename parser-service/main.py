@@ -49,17 +49,27 @@ def analyze_sentence(sent):
     copulas = [t for t in children if t.dep_.lower() == "cop"]
     linking_lemmas = {"be", "become", "seem", "appear", "feel", "look", "sound", "taste", "smell", "remain", "stay", "get", "grow", "turn", "prove"}
     has_predicative_complement = any(t.dep_.lower() in {"attr", "acomp"} for t in children)
-    is_copular = bool(copulas) or (root.lemma_.lower() in linking_lemmas and has_predicative_complement and not direct_objects) or (root.pos_ in {"ADJ", "NOUN", "PROPN"} and any(t.dep_.lower() in SUBJECT_DEPS for t in children))
+    copula_is_child = bool(copulas)
+    linking_verb_root = root.lemma_.lower() in linking_lemmas and has_predicative_complement and not direct_objects
+    is_copular = copula_is_child or linking_verb_root or (root.pos_ in {"ADJ", "NOUN", "PROPN"} and any(t.dep_.lower() in SUBJECT_DEPS for t in children))
 
     for token in subjects:
         roles[token.i] = "S"
         reasons[token.i] = "主語に対応する依存関係"
     if is_copular:
-        roles[root.i] = "C"
-        reasons[root.i] = "連結動詞の後に置かれる主格補語"
-        for token in copulas:
-            roles[token.i] = "V"
-            reasons[token.i] = "連結動詞（be動詞など）"
+        if copula_is_child:
+            roles[root.i] = "C"
+            reasons[root.i] = "連結動詞の後に置かれる主格補語"
+            for token in copulas:
+                roles[token.i] = "V"
+                reasons[token.i] = "連結動詞（be動詞など）"
+        else:
+            roles[root.i] = "V"
+            reasons[root.i] = "主語と補語を結ぶ連結動詞"
+            for token in children:
+                if token.dep_.lower() in {"attr", "acomp"}:
+                    roles[token.i] = "C"
+                    reasons[token.i] = "主語の状態・性質を表す補語"
         pattern = "第2文型 (SVC)"
     else:
         roles[root.i] = "V"
