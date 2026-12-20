@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.4.5")
+app = FastAPI(title="Leapest SVOC Parser", version="0.4.6")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -30,7 +30,7 @@ def analyze_sentence(sent):
     children = list(root.children)
     subjects = [t for t in children if t.dep_.lower() in SUBJECT_DEPS]
     direct_objects = [t for t in children if t.dep_.lower() in OBJECT_DEPS]
-    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp"} and t.tag_ == "VBG" and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider"}]
+    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp"} and (t.tag_ == "VBG" or (t.tag_ in {"VBN", "VB"} and any(a.tag_ == "VBG" and a.lower_ in {"having", "being"} and a.dep_ in {"aux", "auxpass"} for a in t.children))) and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider", "regret", "admit", "deny", "remember", "recall", "risk", "resent", "suggest", "recommend", "postpone", "dislike", "miss", "imagine"}]
     if not direct_objects and gerund_objects:
         direct_objects = gerund_objects
     infinitive_objects = [t for t in children if t.dep_ == "xcomp" and t.tag_ == "VB"
@@ -48,7 +48,7 @@ def analyze_sentence(sent):
 
     # spaCy may attach the object as the subject of a predicative clause.
     # Recover school-grammar O+C only for licensed verbs and non-finite predicates.
-    object_predicate_verbs = {"make", "find", "consider", "keep", "leave", "call", "name", "elect", "paint", "render", "let", "have", "see", "hear", "watch", "feel", "notice", "believe", "expect", "want", "ask", "encourage", "persuade", "allow", "force", "tell", "order", "invite", "remind"}
+    object_predicate_verbs = {"make", "find", "consider", "keep", "leave", "call", "name", "elect", "appoint", "paint", "render", "let", "have", "see", "hear", "watch", "feel", "notice", "believe", "expect", "want", "ask", "encourage", "persuade", "allow", "force", "tell", "order", "invite", "remind"}
     lemma = root.lemma_.lower()
     recovered_pairs = []
     if lemma in object_predicate_verbs:
@@ -62,6 +62,12 @@ def analyze_sentence(sent):
                 continue
             embedded_subjects = [t for t in pred.children if t.dep_.lower() in SUBJECT_DEPS and root.i < t.i < pred.i]
             candidates = embedded_subjects or [t for t in direct_objects if root.i < t.i < pred.i and t != pred]
+            if not candidates and lemma in {"appoint", "elect", "name", "call"} and pred.dep_ == "oprd" and pred.pos_ in {"NOUN", "PROPN", "ADJ"}:
+                candidates = [t for t in indirect_objects if root.i < t.i < pred.i and t.pos_ in {"PRON", "NOUN", "PROPN"}]
+                if len(candidates) == 1:
+                    indirect_objects.remove(candidates[0])
+                else:
+                    candidates = []
             if not candidates:
                 continue
             obj = candidates[0]
@@ -306,7 +312,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.5", "model": MODEL_NAME}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.6", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
