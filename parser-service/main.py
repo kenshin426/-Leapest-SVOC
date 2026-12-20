@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads, collect_hie
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.6.0")
+app = FastAPI(title="Leapest SVOC Parser", version="0.6.1")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -178,7 +178,11 @@ def analyze_sentence(sent):
 
     # Treat each embedded clause as one unit in the matrix sentence.
     # Analyze its internal S/V/O/C/M separately in collect_clauses().
-    for head in find_subordinate_heads(sent):
+    subordinate_heads = find_subordinate_heads(sent)
+    subordinate_ids = {t.i for t in subordinate_heads}
+    for head in subordinate_heads:
+        if any(a.i in subordinate_ids for a in head.ancestors):
+            continue
         if any(head == pred for _, pred in recovered_pairs):
             continue
         dependent_role = roles.get(head.i, "OTHER")
@@ -473,7 +477,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.6.0", "model": MODEL_NAME}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.6.1", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
