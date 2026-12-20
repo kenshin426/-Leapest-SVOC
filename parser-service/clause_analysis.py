@@ -91,6 +91,10 @@ def analyze_clause(head, sentence):
         for descendant in tok.subtree:
             if descendant.i in ids and descendant.pos_ != "PUNCT":
                 roles[descendant.i] = role
+    # Clause markers belong to the connector layer, never to S/O/C/M.
+    for tok in tokens:
+        if tok.dep_ == "mark":
+            roles[tok.i] = "OTHER"
     parts = []
     last_end = tokens[0].idx
     for tok in tokens:
