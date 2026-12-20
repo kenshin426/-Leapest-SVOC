@@ -122,3 +122,34 @@ def collect_clauses(sent):
         if clause is not None:
             result.append(clause)
     return result
+
+
+def collect_hierarchy(sent, matrix_parts, matrix_pattern):
+    """Build a dependency-based tree; preserve the existing flat API.
+    Token indices are sentence-relative. Internal roles remain candidates.
+    """
+    root = sent.root
+    heads = [root] + [t for t in find_subordinate_heads(sent) if t != root]
+    head_ids = {t.i for t in heads}
+    nodes = {}
+    for head in heads:
+        ids = [t.i - sent.start for t in head.subtree if sent.start <= t.i < sent.end]
+        if head == root:
+            data = {"title": "主節", "sentence": sent.text, "pattern": matrix_pattern, "parts": matrix_parts}
+        else:
+            data = analyze_clause(head, sent)
+            if data is None:
+                data = {"title": CLAUSE_LABELS[head.dep_][0], "sentence": " ".join(sent.doc[i + sent.start].text for i in ids),
+                        "pattern": "要確認（非連続の節）", "parts": []}
+        nodes[head.i] = {**data, "id": head.i - sent.start, "tokenIndices": ids,
+                         "attachmentToken": None if head == root else head.head.i - sent.start,
+                         "relation": head.dep_, "children": []}
+    for head in heads[1:]:
+        parent = head.head
+        visited = {head.i}
+        while parent.i not in head_ids and parent.i not in visited:
+            visited.add(parent.i)
+            parent = parent.head
+        parent_id = parent.i if parent.i in nodes and parent != head else root.i
+        nodes[parent_id]["children"].append(nodes[head.i])
+    return nodes[root.i]
