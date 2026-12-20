@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.4.0")
+app = FastAPI(title="Leapest SVOC Parser", version="0.4.1")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 nlp = spacy.load("en_core_web_sm")
 if os.getenv("ENABLE_BENEPAR") == "1":
@@ -38,9 +38,35 @@ def analyze_sentence(sent):
     if not direct_objects and clausal_objects:
         direct_objects = clausal_objects
 
+    # spaCy may attach the object as the subject of a predicative clause.
+    # Recover school-grammar O+C only for licensed verbs and non-finite predicates.
+    object_predicate_verbs = {"make", "find", "consider", "keep", "leave", "call", "name", "elect", "paint", "render", "let", "have", "see", "hear", "watch", "feel", "notice", "believe", "expect", "want"}
+    lemma = root.lemma_.lower()
+    recovered_pairs = []
+    if lemma in object_predicate_verbs:
+        for pred in children:
+            if pred.dep_.lower() not in {"ccomp", "xcomp", "oprd", "acomp"}:
+                continue
+            if any(t.dep_ == "mark" and t.lower_ in {"that", "whether", "if"} for t in pred.children):
+                continue
+            nonfinite = pred.pos_ in {"ADJ", "NOUN", "PROPN"} or (pred.pos_ == "VERB" and pred.tag_ in {"VB", "VBG", "VBN"})
+            if not nonfinite or any(t.dep_ in {"aux", "auxpass"} and t.tag_ in {"VBD", "VBP", "VBZ", "MD"} for t in pred.children):
+                continue
+            embedded_subjects = [t for t in pred.children if t.dep_.lower() in SUBJECT_DEPS and root.i < t.i < pred.i]
+            candidates = embedded_subjects or [t for t in direct_objects if root.i < t.i < pred.i and t != pred]
+            if not candidates:
+                continue
+            obj = candidates[0]
+            direct_objects = [t for t in direct_objects if t != pred]
+            if obj not in direct_objects:
+                direct_objects.append(obj)
+            if pred not in complements:
+                complements.append(pred)
+            recovered_pairs.append((obj, pred))
+
     copulas = [t for t in children if t.dep_.lower() == "cop"]
     linking_lemmas = {"be", "become", "seem", "appear", "feel", "look", "sound", "taste", "smell", "remain", "stay", "get", "grow", "turn", "prove"}
-    has_predicative_complement = any(t.dep_.lower() in {"attr", "acomp"} for t in children)
+    has_predicative_complement = any(t.dep_.lower() in {"attr", "acomp"} or (t.dep_.lower() == "xcomp" and t.pos_ == "ADJ") for t in children)
     copula_is_child = bool(copulas)
     linking_verb_root = root.lemma_.lower() in linking_lemmas and has_predicative_complement and not direct_objects
     is_copular = copula_is_child or linking_verb_root or (root.pos_ in {"ADJ", "NOUN", "PROPN"} and any(t.dep_.lower() in SUBJECT_DEPS for t in children))
@@ -59,7 +85,7 @@ def analyze_sentence(sent):
             roles[root.i] = "V"
             reasons[root.i] = "主語と補語を結ぶ連結動詞"
             for token in children:
-                if token.dep_.lower() in {"attr", "acomp"}:
+                if token.dep_.lower() in {"attr", "acomp"} or (token.dep_.lower() == "xcomp" and token.pos_ == "ADJ"):
                     roles[token.i] = "C"
                     reasons[token.i] = "主語の状態・性質を表す補語"
         pattern = "第2文型 (SVC)"
@@ -84,6 +110,12 @@ def analyze_sentence(sent):
             elif token.dep_.lower() in {"attr", "acomp", "oprd"}:
                 roles[token.i] = "C"
                 reasons[token.i] = "主語または目的語を説明する補語候補"
+
+        for obj, pred in recovered_pairs:
+            roles[obj.i] = "O"
+            reasons[obj.i] = "目的格補語の意味上の主語（主節の目的語）"
+            roles[pred.i] = "C"
+            reasons[pred.i] = "目的語の状態・動作を表す目的格補語"
 
         if indirect_objects and direct_objects:
             pattern = "第4文型候補 (SVOO)"
@@ -114,6 +146,8 @@ def analyze_sentence(sent):
     # Treat each embedded clause as one unit in the matrix sentence.
     # Analyze its internal S/V/O/C/M separately in collect_clauses().
     for head in find_subordinate_heads(sent):
+        if any(head == pred for _, pred in recovered_pairs):
+            continue
         dependent_role = roles.get(head.i, "OTHER")
         if dependent_role not in {"S", "O", "C"}:
             dependent_role = "M" if head.dep_.lower() in {"relcl", "acl", "advcl"} else "OTHER"
@@ -121,6 +155,14 @@ def analyze_sentence(sent):
             if sent.start <= token.i < sent.end:
                 roles[token.i] = dependent_role
                 reasons[token.i] = "従属節全体（内部構造は下に表示）"
+
+    # Preserve the complement's internal arguments without absorbing its recovered object.
+    for obj, pred in recovered_pairs:
+        object_ids = {t.i for t in obj.subtree}
+        for token in pred.subtree:
+            if token.i not in object_ids and token.pos_ != "PUNCT":
+                roles[token.i] = "C"
+                reasons[token.i] = "目的格補語句の一部"
 
     # Preserve original order and merge adjacent tokens with the same role.
     parts = []
@@ -182,7 +224,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.0"}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.1"}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
