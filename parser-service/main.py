@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.5.1")
+app = FastAPI(title="Leapest SVOC Parser", version="0.5.2")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -300,6 +300,12 @@ def analyze_sentence(sent):
         if not candidates:
             continue
         tail = candidates[0]
+        # Degree infinitives are not postponed nominal arguments.
+        if any(a.tag_ == "TO" for a in tail.children) and any(
+            a.lower_ in {"too", "enough"} and a.dep_ in {"advmod", "quantmod"}
+            for a in pred.children
+        ):
+            continue
         dummy_objects = [t for t in tokens if t.lower_ == "it" and root.i < t.i < pred.i
                          and (t.head == root or t.head == pred) and t.dep_ in OBJECT_DEPS | SUBJECT_DEPS]
         if dummy_subjects and (lemma in linking_lemmas or copula_is_child):
@@ -348,6 +354,58 @@ def analyze_sentence(sent):
                             "actual": " ".join(t.text for t in tail.subtree if t.pos_ != "PUNCT"),
                             "dummyToken": dummy.i - sent.start,
                             "actualTokens": [t.i - sent.start for t in tail.subtree if t.pos_ != "PUNCT"]})
+
+    # Separate structural annotations from the legacy matrix role labels.
+    constructions = []
+    for pred in tokens:
+        if pred.pos_ not in {"ADJ", "ADV"}:
+            continue
+        for degree in pred.children:
+            if degree.lower_ not in {"too", "enough", "so"} or degree.dep_ != "advmod":
+                continue
+            for tail in list(pred.children) + (children if pred in subject_complements else []):
+                if tail.i <= pred.i or tail.dep_ not in {"advcl", "xcomp", "ccomp"}:
+                    continue
+                marker = "that" if degree.lower_ == "so" else "to"
+                if not any(t.lower_ == marker for t in tail.children):
+                    continue
+                constructions.append({"kind": {"too": "tooTo", "enough": "enoughTo", "so": "soThat"}[degree.lower_],
+                                      "focus": pred.text, "text": tail.doc[tail.left_edge.i:tail.right_edge.i + 1].text})
+                if pred in subject_complements:
+                    assign_phrase(tail, "M")
+                break
+
+    # Cleft candidates: it + be + focused constituent + relative/that clause.
+    if dummy_subjects and lemma == "be" and not special:
+        for focus in children:
+            if focus.dep_ not in {"attr", "prep", "acomp"}:
+                continue
+            for tail in list(focus.children) + children:
+                if tail.i <= focus.i or tail.dep_ not in {"relcl", "ccomp", "advcl"}:
+                    continue
+                if any(t.lower_ in {"that", "who", "whom", "which"} for t in tail.children):
+                    constructions.append({"kind": "cleftCandidate", "focus": focus.text,
+                                          "text": tail.doc[tail.left_edge.i:tail.right_edge.i + 1].text})
+                    break
+
+    # Explicit-subject coordinated predicates: retain original token offsets.
+    coordinated = []
+    queue = [root]
+    while queue:
+        head = queue.pop(0)
+        for child in head.children:
+            if child.dep_ == "conj" and child.pos_ in {"VERB", "AUX"}:
+                queue.append(child)
+                if any(t.dep_ in SUBJECT_DEPS for t in child.children):
+                    coordinated.append(child)
+    main_clauses = []
+    if coordinated:
+        heads = sorted([root] + coordinated, key=lambda t: t.i)
+        for head in heads:
+            excluded = {t.i for other in heads if other != head and other in head.subtree for t in other.subtree}
+            ids = [t.i for t in head.subtree if t.i not in excluded and t.dep_ != "cc" and t.pos_ != "PUNCT"]
+            main_clauses.append({"head": head.text, "tokenIndices": [i - sent.start for i in ids],
+                                 "text": " ".join(sent.doc[i].text for i in ids)})
 
     # Preserve original order and merge adjacent tokens with the same role.
     parts = []
@@ -403,6 +461,8 @@ def analyze_sentence(sent):
         "translation": "この無料解析エンジンは日本語訳を生成しません。",
         "parts": parts,
         "specialConstructions": special,
+        "constructionCandidates": constructions,
+        "mainClauseCandidates": main_clauses,
         "clauses": collect_clauses(sent),
         "modifierGraph": modifier_graph(sent),
         "explanation": "S=主語、V=述語、O=目的語、C=補語、M=修飾語。色分けは依存関係ラベルに基づく候補です。従属節の内部構造も下に表示します。",
@@ -412,7 +472,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.5.1", "model": MODEL_NAME}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.5.2", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
