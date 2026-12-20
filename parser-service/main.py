@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.4.7")
+app = FastAPI(title="Leapest SVOC Parser", version="0.5.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -284,6 +284,51 @@ def analyze_sentence(sent):
             roles[token.i] = "M"
             reasons[token.i] = "頻度・否定を表す副詞"
 
+    # Extraposition: keep matrix roles separate from the postponed argument.
+    # Require an explicit it and a predicative adjective, not merely a following clause.
+    special = []
+    dummy_subjects = [t for t in subjects if t.lower_ == "it"]
+    pred_heads = [t for t in children if t.pos_ == "ADJ" and t.dep_ in {"acomp", "attr", "oprd", "xcomp", "ccomp"}]
+    if copula_is_child and root.pos_ == "ADJ":
+        pred_heads.append(root)
+    for pred in pred_heads:
+        candidates = [t for t in list(pred.children) + children
+                      if t != pred and t.i > pred.i and t.dep_ in {"ccomp", "xcomp", "advcl", "csubj"}
+                      and (any(a.tag_ == "TO" and a.lower_ == "to" for a in t.children)
+                           or any(a.lower_ in {"that", "whether", "if", "why", "how", "what", "when", "where", "who"} for a in t.children))]
+        candidates = sorted(set(candidates), key=lambda t: t.i)
+        if not candidates:
+            continue
+        tail = candidates[0]
+        dummy_objects = [t for t in tokens if t.lower_ == "it" and root.i < t.i < pred.i
+                         and (t.head == root or t.head == pred) and t.dep_ in OBJECT_DEPS | SUBJECT_DEPS]
+        if dummy_subjects and (lemma in linking_lemmas or copula_is_child):
+            dummy = dummy_subjects[0]
+            kind = "formalSubject"
+            label = "形式主語"
+            actual = "真主語"
+            pattern = "第2文型 (SVC)"
+        elif dummy_objects and lemma in {"think", "find", "consider", "make", "believe", "deem", "feel"}:
+            dummy = dummy_objects[0]
+            kind = "formalObject"
+            label = "形式目的語"
+            actual = "真目的語"
+            pattern = "第5文型候補 (SVOC)"
+        else:
+            continue
+        assign_phrase(pred, "C")
+        roles[dummy.i] = "S" if kind == "formalSubject" else "O"
+        reasons[dummy.i] = label
+        roles[root.i] = "C" if copula_is_child else "V"
+        for t in copulas:
+            roles[t.i] = "V"
+        assign_phrase(tail, "M")
+        for t in tail.subtree:
+            if t.pos_ != "PUNCT":
+                reasons[t.i] = actual + "（主節の色分けでは別枠扱い）"
+        special.append({"kind": kind, "dummy": dummy.text, "actual": " ".join(t.text for t in tail.subtree if t.pos_ != "PUNCT"), "dummyToken": dummy.i - sent.start, "actualTokens": [t.i - sent.start for t in tail.subtree if t.pos_ != "PUNCT"]})
+        break
+
     # Preserve original order and merge adjacent tokens with the same role.
     parts = []
     prev_end = tokens[0].idx if tokens else 0
@@ -326,6 +371,8 @@ def analyze_sentence(sent):
         "これはspaCyの依存構造を学校文法のSVOCに対応付けた候補判定です。確定的な正解ではありません。",
         "依存関係: " + "; ".join(dependencies[:24]),
     ]
+    for item in special:
+        notes.append(("形式主語・真主語: " if item["kind"] == "formalSubject" else "形式目的語・真目的語: ") + item["dummy"] + " → " + item["actual"])
     if tree:
         notes.append("句構造木: " + tree)
     if warning:
@@ -335,6 +382,7 @@ def analyze_sentence(sent):
         "pattern": pattern,
         "translation": "この無料解析エンジンは日本語訳を生成しません。",
         "parts": parts,
+        "specialConstructions": special,
         "clauses": collect_clauses(sent),
         "modifierGraph": modifier_graph(sent),
         "explanation": "S=主語、V=述語、O=目的語、C=補語、M=修飾語。色分けは依存関係ラベルに基づく候補です。従属節の内部構造も下に表示します。",
@@ -344,7 +392,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.7", "model": MODEL_NAME}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.5.0", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
