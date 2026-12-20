@@ -13,7 +13,7 @@ RUN if [ "$SPACY_MODEL" = "en_core_web_trf" ]; then \
       python -c "import torch; assert torch.version.cuda is None, 'CPU-only PyTorch required'"; \
     fi
 ENV SPACY_MODEL=${SPACY_MODEL}
-COPY main.py clause_analysis.py modifier_graph.py text_extraction.py benchmark.py benchmark_clauses.py evaluate.py test_modifier_graph.py test_evaluation.py test_text_extraction.py basic_five_patterns.json subordinate_clauses.json exam_style_gold.json ./
+COPY main.py clause_analysis.py infinitive_semantics.py modifier_graph.py text_extraction.py benchmark.py benchmark_clauses.py evaluate.py test_modifier_graph.py test_evaluation.py test_text_extraction.py basic_five_patterns.json subordinate_clauses.json exam_style_gold.json ./
 ENV PYTHONUNBUFFERED=1
 EXPOSE 7860
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]

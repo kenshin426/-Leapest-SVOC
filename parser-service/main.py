@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from clause_analysis import collect_clauses, find_subordinate_heads, collect_hierarchy
 from modifier_graph import modifier_graph
 from clause_analysis import infinitive_kind
+from infinitive_semantics import analyze_infinitive_semantics
 from text_extraction import extract_document
 
 app = FastAPI(title="Leapest SVOC Parser", version="0.6.1")
@@ -477,6 +478,7 @@ def analyze_sentence(sent):
         "constructionCandidates": constructions,
         "mainClauseCandidates": main_clauses,
         "clauses": collect_clauses(sent, roles, special),
+        "infinitiveSemantics": analyze_infinitive_semantics(sent, roles, special),
         "hierarchy": collect_hierarchy(sent, parts, pattern, roles, special),
         "modifierGraph": modifier_graph(sent, roles, special),
         "explanation": "S=主語、V=述語、O=目的語、C=補語、M=修飾語。色分けは依存関係ラベルに基づく候補です。従属節の内部構造も下に表示します。",
