@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.4.1")
+app = FastAPI(title="Leapest SVOC Parser", version="0.4.2")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 nlp = spacy.load("en_core_web_sm")
 if os.getenv("ENABLE_BENEPAR") == "1":
@@ -66,7 +66,7 @@ def analyze_sentence(sent):
 
     copulas = [t for t in children if t.dep_.lower() == "cop"]
     linking_lemmas = {"be", "become", "seem", "appear", "feel", "look", "sound", "taste", "smell", "remain", "stay", "get", "grow", "turn", "prove"}
-    has_predicative_complement = any(t.dep_.lower() in {"attr", "acomp"} or (t.dep_.lower() == "xcomp" and t.pos_ == "ADJ") for t in children)
+    has_predicative_complement = any(t.dep_.lower() in {"attr", "acomp"} or (t.dep_.lower() in {"xcomp", "oprd"} and t.pos_ == "ADJ") for t in children)
     copula_is_child = bool(copulas)
     linking_verb_root = root.lemma_.lower() in linking_lemmas and has_predicative_complement and not direct_objects
     is_copular = copula_is_child or linking_verb_root or (root.pos_ in {"ADJ", "NOUN", "PROPN"} and any(t.dep_.lower() in SUBJECT_DEPS for t in children))
@@ -85,7 +85,7 @@ def analyze_sentence(sent):
             roles[root.i] = "V"
             reasons[root.i] = "主語と補語を結ぶ連結動詞"
             for token in children:
-                if token.dep_.lower() in {"attr", "acomp"} or (token.dep_.lower() == "xcomp" and token.pos_ == "ADJ"):
+                if token.dep_.lower() in {"attr", "acomp"} or (token.dep_.lower() in {"xcomp", "oprd"} and token.pos_ == "ADJ"):
                     roles[token.i] = "C"
                     reasons[token.i] = "主語の状態・性質を表す補語"
         pattern = "第2文型 (SVC)"
@@ -224,7 +224,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.1"}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.2"}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
