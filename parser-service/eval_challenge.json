@@ -1784,8 +1784,12 @@
           "text": "the device"
         },
         {
+          "role": "M",
+          "text": "automatically"
+        },
+        {
           "role": "V",
-          "text": "automatically shuts down"
+          "text": "shuts down"
         }
       ],
       "review": false,
@@ -2559,7 +2563,11 @@
       "expectedParts": [
         {
           "role": "S",
-          "text": "Anyone who wishes to participate"
+          "text": "Anyone"
+        },
+        {
+          "role": "M",
+          "text": "who wishes to participate"
         },
         {
           "role": "V",
