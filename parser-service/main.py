@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.4.3")
+app = FastAPI(title="Leapest SVOC Parser", version="0.4.4")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -71,6 +71,21 @@ def analyze_sentence(sent):
             if pred not in complements:
                 complements.append(pred)
             recovered_pairs.append((obj, pred))
+
+    # Ambiguous "her + office" after appointment verbs: prefer the
+    # school-grammar object-complement reading, but flag the alternative.
+    ambiguous_appointment = False
+    if lemma in {"elect", "appoint", "name"} and len(direct_objects) == 1:
+        pred = direct_objects[0]
+        candidates = [t for t in pred.children if t.dep_ == "poss" and t.lower_ == "her"
+                      and t.i == pred.i - 1 and pred.lemma_.lower() in
+                      {"president", "chairperson", "chairman", "chairwoman", "captain", "leader", "director", "secretary", "treasurer"}]
+        if candidates:
+            obj = candidates[0]
+            direct_objects = [obj]
+            complements.append(pred)
+            recovered_pairs.append((obj, pred))
+            ambiguous_appointment = True
 
     copulas = [t for t in children if t.dep_.lower() == "cop"]
     linking_lemmas = {"be", "become", "seem", "appear", "feel", "look", "sound", "taste", "smell", "remain", "stay", "get", "grow", "turn", "prove"}
@@ -195,6 +210,41 @@ def analyze_sentence(sent):
                     roles[token.i] = "M"
                     reasons[token.i] = "修飾句の一部"
 
+    # Recover a lexical gerund-taking verb incorrectly tagged as an auxiliary.
+    gerund_matrix = [t for t in children if t.dep_ == "aux"
+                     and t.lemma_.lower() in {"enjoy", "avoid", "finish", "practice", "mind", "prefer", "like", "love", "hate", "consider"}
+                     and t.tag_ in {"VBD", "VBP", "VBZ"} and t.i < root.i]
+    if root.tag_ == "VBG" and len(gerund_matrix) == 1 and subjects:
+        matrix = gerund_matrix[0]
+        roles[matrix.i] = "V"
+        reasons[matrix.i] = "動名詞を目的語に取る主節の動詞"
+        for token in tokens:
+            if token.i >= root.i and token.pos_ != "PUNCT" and roles[token.i] != "S":
+                roles[token.i] = "O"
+                reasons[token.i] = "目的語となる動名詞句"
+        pattern = "第3文型候補 (SVO)"
+
+    # Clause-initial inverted conditional: Were I ..., Had I ..., Should I ...
+    for head in children:
+        if head.dep_ not in {"ccomp", "advcl"} or head.i != sent.start:
+            continue
+        if head.lower_ not in {"were", "had", "should"}:
+            continue
+        if not any(t.dep_ in SUBJECT_DEPS and t.i > head.i for t in head.children):
+            continue
+        if not any(t.text == "," and head.i < t.i < root.i for t in tokens):
+            continue
+        for token in head.subtree:
+            if token.i < root.i and token.pos_ != "PUNCT":
+                roles[token.i] = "M"
+                reasons[token.i] = "ifを省略した倒置条件節"
+
+    # Negative adverbs are modifiers, unlike verbal negation not/n't.
+    for token in tokens:
+        if token.lower_ == "never" and token.dep_ == "neg" and token.head == root:
+            roles[token.i] = "M"
+            reasons[token.i] = "頻度・否定を表す副詞"
+
     # Preserve original order and merge adjacent tokens with the same role.
     parts = []
     prev_end = tokens[0].idx if tokens else 0
@@ -214,7 +264,7 @@ def analyze_sentence(sent):
         prev_end = token.idx + len(token.text)
 
     # A lightweight structural audit: patterns are candidates, not guaranteed labels.
-    warning = None
+    warning = "her が目的格か所有格かは文脈により異なります。ここでは目的格補語の読みを優先しました。" if ambiguous_appointment else None
     if root.lemma_.lower() == "be" and any(t.dep_.lower() == "expl" for t in children):
         pattern = "要確認（There is / There are の存在構文）"
         warning = "存在構文は学校文法上の文型分類に異なる扱いがあります。"
@@ -255,7 +305,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.3", "model": MODEL_NAME}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.4", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
