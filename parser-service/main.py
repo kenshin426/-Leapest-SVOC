@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.4.6")
+app = FastAPI(title="Leapest SVOC Parser", version="0.4.7")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -30,18 +30,21 @@ def analyze_sentence(sent):
     children = list(root.children)
     subjects = [t for t in children if t.dep_.lower() in SUBJECT_DEPS]
     direct_objects = [t for t in children if t.dep_.lower() in OBJECT_DEPS]
-    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp"} and (t.tag_ == "VBG" or (t.tag_ in {"VBN", "VB"} and any(a.tag_ == "VBG" and a.lower_ in {"having", "being"} and a.dep_ in {"aux", "auxpass"} for a in t.children))) and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider", "regret", "admit", "deny", "remember", "recall", "risk", "resent", "suggest", "recommend", "postpone", "dislike", "miss", "imagine"}]
+    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp", "advcl"} and (t.dep_ != "advcl" or (t.i > root.i and not any(x.text == "," and root.i < x.i < t.i for x in tokens) and any(a.lower_ in {"having", "being"} and a.tag_ == "VBG" for a in t.children))) and (t.tag_ == "VBG" or (t.tag_ in {"VBN", "VB"} and any(a.tag_ == "VBG" and a.lower_ in {"having", "being"} and a.dep_ in {"aux", "auxpass"} for a in t.children))) and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider", "regret", "admit", "deny", "remember", "recall", "risk", "resent", "suggest", "recommend", "postpone", "dislike", "miss", "imagine"}]
     if not direct_objects and gerund_objects:
         direct_objects = gerund_objects
     infinitive_objects = [t for t in children if t.dep_ == "xcomp" and t.tag_ == "VB"
-                          and root.lemma_.lower() in {"hope", "decide", "want", "agree", "plan", "promise", "refuse", "choose", "learn", "manage", "intend"}
+                          and root.lemma_.lower() in {"hope", "decide", "want", "agree", "plan", "promise", "refuse", "choose", "learn", "manage", "intend", "pretend"}
                           and any(a.lower_ == "to" and a.tag_ == "TO" for a in t.children)]
     if not direct_objects and infinitive_objects:
         direct_objects = infinitive_objects
     indirect_objects = [t for t in children if t.dep_.lower() in INDIRECT_OBJECT_DEPS]
     complements = [t for t in children if t.dep_.lower() in COMPLEMENT_DEPS]
-    clausal_objects = [t for t in children if t.dep_.lower() == "ccomp" and root.lemma_.lower() in {"say", "tell", "know", "think", "believe", "hope", "hear", "notice", "realize", "understand", "remember", "explain", "admit", "wonder"}]
-    if not direct_objects and clausal_objects:
+    clausal_objects = [t for t in children if t.dep_.lower() == "ccomp" and root.lemma_.lower() != "be" and (any(a.dep_ in SUBJECT_DEPS for a in t.children) or any(a.dep_ == "mark" and a.lower_ in {"that", "whether", "if"} for a in t.children)) and not (t.i < root.i and any(a.text == "," and t.i < a.i < root.i for a in tokens))]
+    if clausal_objects and root.lemma_.lower() in {"ask", "tell", "show", "inform"} and len(direct_objects) == 1:
+        indirect_objects.extend(direct_objects)
+        direct_objects = clausal_objects
+    elif not direct_objects and clausal_objects:
         direct_objects = clausal_objects
 
     complements = [t for t in complements if t not in direct_objects]
@@ -94,8 +97,9 @@ def analyze_sentence(sent):
             ambiguous_appointment = True
 
     copulas = [t for t in children if t.dep_.lower() == "cop"]
-    linking_lemmas = {"be", "become", "seem", "appear", "feel", "look", "sound", "taste", "smell", "remain", "stay", "get", "grow", "turn", "prove"}
-    has_predicative_complement = any(t.dep_.lower() in {"attr", "acomp"} or (t.dep_.lower() in {"xcomp", "oprd"} and t.pos_ == "ADJ") for t in children)
+    linking_lemmas = {"be", "become", "seem", "appear", "feel", "look", "sound", "taste", "smell", "remain", "stay", "get", "grow", "turn", "prove", "fall"}
+    subject_complements = [t for t in children if t.dep_.lower() in {"attr", "acomp"} or (t.dep_.lower() in {"xcomp", "oprd"} and t.pos_ == "ADJ") or (lemma == "be" and (t.dep_ == "ccomp" or (t.dep_ == "xcomp" and any(a.tag_ == "TO" for a in t.children)) or (t.dep_ == "advmod" and t.lower_ == "abroad")))]
+    has_predicative_complement = bool(subject_complements)
     copula_is_child = bool(copulas)
     linking_verb_root = root.lemma_.lower() in linking_lemmas and has_predicative_complement and not direct_objects
     is_copular = copula_is_child or linking_verb_root or (root.pos_ in {"ADJ", "NOUN", "PROPN"} and not direct_objects and any(t.dep_.lower() in SUBJECT_DEPS for t in children))
@@ -114,7 +118,7 @@ def analyze_sentence(sent):
             roles[root.i] = "V"
             reasons[root.i] = "主語と補語を結ぶ連結動詞"
             for token in children:
-                if token.dep_.lower() in {"attr", "acomp"} or (token.dep_.lower() in {"xcomp", "oprd"} and token.pos_ == "ADJ"):
+                if token in subject_complements:
                     roles[token.i] = "C"
                     reasons[token.i] = "主語の状態・性質を表す補語"
         pattern = "第2文型 (SVC)"
@@ -195,7 +199,7 @@ def analyze_sentence(sent):
 
     # Matrix-level roles cover entire nonfinite argument phrases.
     for head in direct_objects:
-        if head.dep_ in {"xcomp", "ccomp"}:
+        if head.dep_ in {"xcomp", "ccomp", "advcl"}:
             for token in head.subtree:
                 if token.pos_ != "PUNCT":
                     roles[token.i] = "O"
@@ -245,6 +249,34 @@ def analyze_sentence(sent):
             if token.i < root.i and token.pos_ != "PUNCT":
                 roles[token.i] = "M"
                 reasons[token.i] = "ifを省略した倒置条件節"
+
+    for token in children:
+        if token.dep_ in {"aux", "auxpass", "neg", "prt"}:
+            roles[token.i] = "V"
+            reasons[token.i] = "述語の一部"
+
+    def assign_phrase(head, role):
+        for token in head.subtree:
+            if token.pos_ != "PUNCT":
+                roles[token.i] = role
+                reasons[token.i] = "文要素を構成する句・節"
+
+    if is_copular:
+        for head in subject_complements:
+            if head.dep_ in {"ccomp", "xcomp"} or head.pos_ in {"ADJ", "VERB"}:
+                assign_phrase(head, "C")
+            elif head.pos_ in {"NOUN", "PROPN"}:
+                for child in head.children:
+                    if child.dep_ == "acl" and any(a.tag_ == "TO" for a in child.children):
+                        assign_phrase(child, "C")
+    for head in direct_objects:
+        for child in head.children:
+            if (child.dep_ == "prep" and child.lower_ == "than") or (head.tag_ in {"JJR", "JJS"} and child.dep_ == "prep" and child.lower_ == "of"):
+                assign_phrase(child, "O")
+    if any(t.dep_ == "nsubjpass" for t in subjects):
+        for head in children:
+            if head.dep_ == "xcomp" and any(a.tag_ == "TO" for a in head.children) and roles[head.i] == "OTHER":
+                assign_phrase(head, "M")
 
     # Negative adverbs are modifiers, unlike verbal negation not/n't.
     for token in tokens:
@@ -312,7 +344,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.6", "model": MODEL_NAME}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.7", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
