@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.4.4")
+app = FastAPI(title="Leapest SVOC Parser", version="0.4.5")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -212,7 +212,8 @@ def analyze_sentence(sent):
 
     # Recover a lexical gerund-taking verb incorrectly tagged as an auxiliary.
     gerund_matrix = [t for t in children if t.dep_ == "aux"
-                     and t.lemma_.lower() in {"enjoy", "avoid", "finish", "practice", "mind", "prefer", "like", "love", "hate", "consider"}
+                     and (t.lemma_.lower() in {"enjoy", "avoid", "finish", "practice", "mind", "prefer", "like", "love", "hate", "consider"}
+                          or t.lower_ in {"enjoys", "avoids", "finishes", "practices", "minds", "prefers", "likes", "loves", "hates", "considers"})
                      and t.tag_ in {"VBD", "VBP", "VBZ"} and t.i < root.i]
     if root.tag_ == "VBG" and len(gerund_matrix) == 1 and subjects:
         matrix = gerund_matrix[0]
@@ -305,7 +306,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.4", "model": MODEL_NAME}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.5", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
