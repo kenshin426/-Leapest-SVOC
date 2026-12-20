@@ -1,5 +1,5 @@
+import os
 import spacy
-import benepar
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from clause_analysis import collect_clauses, find_subordinate_heads
