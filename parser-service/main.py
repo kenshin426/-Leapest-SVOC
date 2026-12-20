@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.4.2")
+app = FastAPI(title="Leapest SVOC Parser", version="0.4.3")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 nlp = spacy.load("en_core_web_sm")
 if os.getenv("ENABLE_BENEPAR") == "1":
@@ -29,18 +29,25 @@ def analyze_sentence(sent):
     children = list(root.children)
     subjects = [t for t in children if t.dep_.lower() in SUBJECT_DEPS]
     direct_objects = [t for t in children if t.dep_.lower() in OBJECT_DEPS]
-    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp"} and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider"}]
+    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp"} and t.tag_ == "VBG" and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider"}]
     if not direct_objects and gerund_objects:
         direct_objects = gerund_objects
+    infinitive_objects = [t for t in children if t.dep_ == "xcomp" and t.tag_ == "VB"
+                          and root.lemma_.lower() in {"hope", "decide", "want", "agree", "plan", "promise", "refuse", "choose", "learn", "manage", "intend"}
+                          and any(a.lower_ == "to" and a.tag_ == "TO" for a in t.children)]
+    if not direct_objects and infinitive_objects:
+        direct_objects = infinitive_objects
     indirect_objects = [t for t in children if t.dep_.lower() in INDIRECT_OBJECT_DEPS]
     complements = [t for t in children if t.dep_.lower() in COMPLEMENT_DEPS]
-    clausal_objects = [t for t in children if t.dep_.lower() == "ccomp" and root.lemma_.lower() in {"say", "tell", "know", "think", "believe", "hope", "hear", "notice", "realize", "understand", "remember", "explain", "admit"}]
+    clausal_objects = [t for t in children if t.dep_.lower() == "ccomp" and root.lemma_.lower() in {"say", "tell", "know", "think", "believe", "hope", "hear", "notice", "realize", "understand", "remember", "explain", "admit", "wonder"}]
     if not direct_objects and clausal_objects:
         direct_objects = clausal_objects
 
+    complements = [t for t in complements if t not in direct_objects]
+
     # spaCy may attach the object as the subject of a predicative clause.
     # Recover school-grammar O+C only for licensed verbs and non-finite predicates.
-    object_predicate_verbs = {"make", "find", "consider", "keep", "leave", "call", "name", "elect", "paint", "render", "let", "have", "see", "hear", "watch", "feel", "notice", "believe", "expect", "want"}
+    object_predicate_verbs = {"make", "find", "consider", "keep", "leave", "call", "name", "elect", "paint", "render", "let", "have", "see", "hear", "watch", "feel", "notice", "believe", "expect", "want", "ask", "encourage", "persuade", "allow", "force", "tell", "order", "invite", "remind"}
     lemma = root.lemma_.lower()
     recovered_pairs = []
     if lemma in object_predicate_verbs:
@@ -69,7 +76,7 @@ def analyze_sentence(sent):
     has_predicative_complement = any(t.dep_.lower() in {"attr", "acomp"} or (t.dep_.lower() in {"xcomp", "oprd"} and t.pos_ == "ADJ") for t in children)
     copula_is_child = bool(copulas)
     linking_verb_root = root.lemma_.lower() in linking_lemmas and has_predicative_complement and not direct_objects
-    is_copular = copula_is_child or linking_verb_root or (root.pos_ in {"ADJ", "NOUN", "PROPN"} and any(t.dep_.lower() in SUBJECT_DEPS for t in children))
+    is_copular = copula_is_child or linking_verb_root or (root.pos_ in {"ADJ", "NOUN", "PROPN"} and not direct_objects and any(t.dep_.lower() in SUBJECT_DEPS for t in children))
 
     for token in subjects:
         roles[token.i] = "S"
@@ -164,6 +171,29 @@ def analyze_sentence(sent):
                 roles[token.i] = "C"
                 reasons[token.i] = "目的格補語句の一部"
 
+    # Matrix-level roles cover entire nonfinite argument phrases.
+    for head in direct_objects:
+        if head.dep_ in {"xcomp", "ccomp"}:
+            for token in head.subtree:
+                if token.pos_ != "PUNCT":
+                    roles[token.i] = "O"
+                    reasons[token.i] = "目的語となる節・不定詞句・動名詞句"
+    # Purpose infinitives after stop are not nominal objects.
+    if lemma == "stop":
+        for head in children:
+            if head.dep_ == "xcomp" and any(t.tag_ == "TO" for t in head.children):
+                for token in head.subtree:
+                    if token.pos_ != "PUNCT":
+                        roles[token.i] = "M"
+                        reasons[token.i] = "目的を表す不定詞句"
+    # Adverbial noun phrases and matrix prepositional adjuncts.
+    for head in children:
+        if head.dep_ in {"npadvmod", "prep"} and roles[head.i] == "M":
+            for token in head.subtree:
+                if token.pos_ != "PUNCT" and roles[token.i] in {"OTHER", "M"}:
+                    roles[token.i] = "M"
+                    reasons[token.i] = "修飾句の一部"
+
     # Preserve original order and merge adjacent tokens with the same role.
     parts = []
     prev_end = tokens[0].idx if tokens else 0
@@ -224,7 +254,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.2"}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.3"}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
