@@ -1,0 +1,2465 @@
+{
+  "description": "Synthetic template-family split; not authentic exam questions. New cases have matrix role labels only.",
+  "cases": [
+    {
+      "id": "validation-301",
+      "english": "Without warning Alice vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-302",
+      "english": "Without warning Ben vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-303",
+      "english": "Without warning Clara vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-304",
+      "english": "Without warning David vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-305",
+      "english": "Without warning Emma vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-306",
+      "english": "Without warning Frank vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-307",
+      "english": "Without warning Grace vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-308",
+      "english": "Without warning Henry vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-309",
+      "english": "Without warning Iris vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-310",
+      "english": "Without warning Jack vanished.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without warning"
+        },
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "vanished"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 21
+    },
+    {
+      "id": "validation-311",
+      "english": "Alice seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-312",
+      "english": "Ben seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-313",
+      "english": "Clara seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-314",
+      "english": "David seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-315",
+      "english": "Emma seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-316",
+      "english": "Frank seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-317",
+      "english": "Grace seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-318",
+      "english": "Henry seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-319",
+      "english": "Iris seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-320",
+      "english": "Jack seemed reluctant.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "seemed"
+        },
+        {
+          "role": "C",
+          "text": "reluctant"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 22
+    },
+    {
+      "id": "validation-321",
+      "english": "Alice mailed us the article.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the article"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-322",
+      "english": "Ben mailed us the letter.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the letter"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-323",
+      "english": "Clara mailed us the document.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the document"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-324",
+      "english": "David mailed us the essay.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the essay"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-325",
+      "english": "Emma mailed us the application.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the application"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-326",
+      "english": "Frank mailed us the notice.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the notice"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-327",
+      "english": "Grace mailed us the message.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the message"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-328",
+      "english": "Henry mailed us the statement.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the statement"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-329",
+      "english": "Iris mailed us the report.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the report"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-330",
+      "english": "Jack mailed us the proposal.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "mailed"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "the proposal"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 23
+    },
+    {
+      "id": "validation-331",
+      "english": "Alice met the author who wrote the letter.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the letter"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-332",
+      "english": "Ben met the author who wrote the document.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the document"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-333",
+      "english": "Clara met the author who wrote the essay.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the essay"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-334",
+      "english": "David met the author who wrote the application.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the application"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-335",
+      "english": "Emma met the author who wrote the notice.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the notice"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-336",
+      "english": "Frank met the author who wrote the message.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the message"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-337",
+      "english": "Grace met the author who wrote the statement.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the statement"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-338",
+      "english": "Henry met the author who wrote the report.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the report"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-339",
+      "english": "Iris met the author who wrote the proposal.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the proposal"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-340",
+      "english": "Jack met the author who wrote the article.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "met"
+        },
+        {
+          "role": "O",
+          "text": "the author"
+        },
+        {
+          "role": "M",
+          "text": "who wrote the article"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 24
+    },
+    {
+      "id": "validation-341",
+      "english": "What Alice discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Alice discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-342",
+      "english": "What Ben discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Ben discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-343",
+      "english": "What Clara discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Clara discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-344",
+      "english": "What David discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What David discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-345",
+      "english": "What Emma discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Emma discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-346",
+      "english": "What Frank discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Frank discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-347",
+      "english": "What Grace discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Grace discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-348",
+      "english": "What Henry discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Henry discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-349",
+      "english": "What Iris discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Iris discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-350",
+      "english": "What Jack discovered was remarkable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What Jack discovered"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 25
+    },
+    {
+      "id": "validation-351",
+      "english": "Alice refused to sign the essay.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the essay"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-352",
+      "english": "Ben refused to sign the application.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the application"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-353",
+      "english": "Clara refused to sign the notice.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the notice"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-354",
+      "english": "David refused to sign the message.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the message"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-355",
+      "english": "Emma refused to sign the statement.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the statement"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-356",
+      "english": "Frank refused to sign the report.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the report"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-357",
+      "english": "Grace refused to sign the proposal.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the proposal"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-358",
+      "english": "Henry refused to sign the article.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the article"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-359",
+      "english": "Iris refused to sign the letter.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the letter"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-360",
+      "english": "Jack refused to sign the document.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "refused"
+        },
+        {
+          "role": "O",
+          "text": "to sign the document"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 26
+    },
+    {
+      "id": "validation-361",
+      "english": "Alice avoided mentioning the application.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the application"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-362",
+      "english": "Ben avoided mentioning the notice.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the notice"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-363",
+      "english": "Clara avoided mentioning the message.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the message"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-364",
+      "english": "David avoided mentioning the statement.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the statement"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-365",
+      "english": "Emma avoided mentioning the report.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the report"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-366",
+      "english": "Frank avoided mentioning the proposal.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the proposal"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-367",
+      "english": "Grace avoided mentioning the article.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the article"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-368",
+      "english": "Henry avoided mentioning the letter.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the letter"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-369",
+      "english": "Iris avoided mentioning the document.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the document"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-370",
+      "english": "Jack avoided mentioning the essay.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "avoided"
+        },
+        {
+          "role": "O",
+          "text": "mentioning the essay"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 27
+    },
+    {
+      "id": "validation-371",
+      "english": "Alice explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-372",
+      "english": "Ben explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-373",
+      "english": "Clara explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-374",
+      "english": "David explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-375",
+      "english": "Emma explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-376",
+      "english": "Frank explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-377",
+      "english": "Grace explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-378",
+      "english": "Henry explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-379",
+      "english": "Iris explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-380",
+      "english": "Jack explained why the meeting had ended.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "explained"
+        },
+        {
+          "role": "O",
+          "text": "why the meeting had ended"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 28
+    },
+    {
+      "id": "validation-381",
+      "english": "Should Alice arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Alice arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-382",
+      "english": "Should Ben arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Ben arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-383",
+      "english": "Should Clara arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Clara arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-384",
+      "english": "Should David arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should David arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-385",
+      "english": "Should Emma arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Emma arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-386",
+      "english": "Should Frank arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Frank arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-387",
+      "english": "Should Grace arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Grace arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-388",
+      "english": "Should Henry arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Henry arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-389",
+      "english": "Should Iris arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Iris arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-390",
+      "english": "Should Jack arrive early, we will wait.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should Jack arrive early"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 29
+    },
+    {
+      "id": "validation-391",
+      "english": "Only after lunch did Alice read the statement.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the statement"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-392",
+      "english": "Only after lunch did Ben read the report.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the report"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-393",
+      "english": "Only after lunch did Clara read the proposal.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the proposal"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-394",
+      "english": "Only after lunch did David read the article.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the article"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-395",
+      "english": "Only after lunch did Emma read the letter.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the letter"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-396",
+      "english": "Only after lunch did Frank read the document.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the document"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-397",
+      "english": "Only after lunch did Grace read the essay.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the essay"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-398",
+      "english": "Only after lunch did Henry read the application.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the application"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-399",
+      "english": "Only after lunch did Iris read the notice.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the notice"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    },
+    {
+      "id": "validation-400",
+      "english": "Only after lunch did Jack read the message.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only after lunch"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "read"
+        },
+        {
+          "role": "O",
+          "text": "the message"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 30
+    }
+  ]
+}
