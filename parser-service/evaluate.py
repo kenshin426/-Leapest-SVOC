@@ -64,7 +64,16 @@ def evaluate_result(case, result):
     roles = evaluate_roles(case, result)
     if roles is not None:
         checks.append(roles["exact"])
+    special = None
+    if "expectedSpecialConstructions" in case:
+        def normalize(items):
+            return sorted((x["kind"], x["dummy"].lower(), " ".join(x["actual"].lower().split())) for x in items)
+        expected_special = normalize(case["expectedSpecialConstructions"])
+        actual_special = normalize(result.get("specialConstructions") or [])
+        special = {"expected": expected_special, "predicted": actual_special, "exact": expected_special == actual_special}
+        checks.append(special["exact"])
     return {
+        "special": special,
         "roles": roles,
         "id": case["id"],
         "sentence": case["english"],
@@ -86,7 +95,9 @@ def summarize(rows):
     clauses = [x for r in automatic for x in r["clauses"]]
     modifiers = [x for r in automatic for x in r["modifiers"]]
     annotated = [r["roles"] for r in automatic if r.get("roles") is not None]
-    return {"wordRoleAccuracy": ratio(sum(r["correct"] for r in annotated), sum(r["total"] for r in annotated)),
+    special = [r["special"] for r in rows if r.get("special") is not None]
+    return {"specialConstructionExact": ratio(sum(r["exact"] for r in special), len(special)),
+            "wordRoleAccuracy": ratio(sum(r["correct"] for r in annotated), sum(r["total"] for r in annotated)),
             "sentenceRoleExact": ratio(sum(r["exact"] for r in annotated), len(annotated)),
             "roleAnnotatedCases": len(annotated),
             "pattern": patterns, "clauseRecall": ratio(sum(x["found"] for x in clauses), len(clauses)),
@@ -104,7 +115,7 @@ def markdown_report(summary, results):
         "| Metric | Correct | Total | Rate |",
         "|---|---:|---:|---:|",
     ]
-    for title, field in [("Pattern match", "pattern"), ("Expected clause recall", "clauseRecall"),
+    for title, field in [("Special construction exact (including review cases)", "specialConstructionExact"), ("Pattern match", "pattern"), ("Expected clause recall", "clauseRecall"),
                          ("Expected modifier-link recall", "modifierRecall"), ("Full-case match", "fullCasePass"), ("Word role accuracy", "wordRoleAccuracy"), ("Sentence role exact", "sentenceRoleExact")]:
         value = summary[field]
         rate = f'{value["percentage"]}%' if value["percentage"] is not None else "N/A"
@@ -140,6 +151,8 @@ def main():
         results.append(row)
         print(("REVIEW" if row["review"] else "PASS" if row["pass"] else "FAIL").ljust(7),
               row["id"], f'{row["pattern"]["expected"]} -> {row["pattern"]["predicted"]}', case["english"])
+        if row.get("special") is not None and not row["special"]["exact"]:
+            print("  SPECIAL FAIL", row["special"])
     summary = summarize(results)
     Path(args.json).write_text(json.dumps({"summary": summary, "cases": results}, ensure_ascii=False, indent=2), encoding="utf-8")
     Path(args.markdown).write_text(markdown_report(summary, results), encoding="utf-8")
