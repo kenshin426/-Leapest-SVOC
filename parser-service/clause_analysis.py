@@ -3,6 +3,7 @@
 Uses spaCy dependency relations, not a generative model.
 Reported patterns are candidates and can be wrong when the parser is wrong.
 """
+
 from __future__ import annotations
 
 CLAUSE_LABELS = {
@@ -28,6 +29,58 @@ def find_subordinate_heads(sent):
         if tok.dep_.lower() in CLAUSE_LABELS and tok.head.i != tok.i
     ]
 
+INFINITIVE_RULE_VERSION = "2.0"
+
+
+def is_to_infinitive(head):
+    return (
+        head.pos_ in {"VERB", "AUX"}
+        and any(
+            child.tag_ == "TO"
+            and child.lower_ == "to"
+            for child in head.children
+        )
+    )
+
+
+def adjectival_infinitive_antecedent(head):
+    if (
+        is_to_infinitive(head)
+        and head.dep_.lower() in {"relcl", "acl"}
+        and head.head.pos_ in {"NOUN", "PROPN", "PRON"}
+    ):
+        return head.head
+
+    return None
+
+
+def is_purpose_infinitive(head):
+    return (
+        is_to_infinitive(head)
+        and head.dep_.lower() == "advcl"
+        and head.head.pos_ in {"VERB", "AUX"}
+    )
+
+
+def clause_attachment_head(head):
+    return head.head
+
+
+def clause_label(head):
+    if adjectival_infinitive_antecedent(head) is not None:
+        return (
+            "\u5f62\u5bb9\u8a5e\u7684\u7528\u6cd5\u306e\u4e0d\u5b9a\u8a5e",
+            "\u540d\u8a5e\u3084\u4ee3\u540d\u8a5e\u3092\u4fee\u98fe\u3059\u308b\u4e0d\u5b9a\u8a5e"
+        )
+
+    if is_purpose_infinitive(head):
+        return (
+            "\u526f\u8a5e\u7684\u7528\u6cd5\u306e\u4e0d\u5b9a\u8a5e\uff08\u76ee\u7684\uff09",
+            "\u52d5\u4f5c\u306e\u76ee\u7684\u3092\u8868\u3059\u4e0d\u5b9a\u8a5e\u306e\u5019\u88dc"
+        )
+
+    return CLAUSE_LABELS[head.dep_.lower()]
+
 
 def _constituent_role(token, root):
     dep = token.dep_.lower()
@@ -41,9 +94,14 @@ def _constituent_role(token, root):
         return "C"
     if dep in {"aux", "auxpass", "neg", "prt", "cop"}:
         return "V"
-    if dep in {"advmod", "npadvmod", "prep", "advcl", "obl", "agent", "mark", "relcl"}:
+    if dep in {
+        "advmod", "npadvmod", "prep",
+        "advcl", "obl", "agent", "mark",
+        "relcl", "pobj"
+}:
         return "M"
     return "OTHER"
+    
 
 
 def analyze_clause(head, sentence):
@@ -79,7 +137,7 @@ def analyze_clause(head, sentence):
         if tok.dep_ == "mark":
             roles[tok.i] = "OTHER"
     for tok in tokens:
-        if tok.dep_.lower() in PHRASE_DEPS and roles.get(tok.head.i) in {"S", "O", "C"}:
+        if tok.dep_.lower() in PHRASE_DEPS and roles.get(tok.head.i) in {"S", "O", "C", "M"}:
             roles[tok.i] = roles[tok.head.i]
     # Only outermost embedded clauses affect this level.
     embedded = [t for t in tokens if t != head and t.dep_ in CLAUSE_LABELS]
@@ -119,10 +177,10 @@ def analyze_clause(head, sentence):
     else:
         pattern = "第1文型候補 (SV)"
 
-    label, description = CLAUSE_LABELS[head.dep_.lower()]
-    target = head.head.text
+    label, description = clause_label(head)
+    target = clause_attachment_head(head).text
     explanation = f"{description}。主節側の係り先候補: {target}。"
-    if head.dep_.lower() == "relcl":
+    if head.dep_.lower() == "relcl" and not is_to_infinitive(head):
         explanation += " 関係詞が省略されている場合、節内に目的語の空所がある可能性があります。"
     explanation += " 文型は自動判定の候補です。"
     return {
@@ -159,10 +217,17 @@ def collect_hierarchy(sent, matrix_parts, matrix_pattern):
         else:
             data = analyze_clause(head, sent)
             if data is None:
-                data = {"title": CLAUSE_LABELS[head.dep_][0], "sentence": " ".join(sent.doc[i + sent.start].text for i in ids),
-                        "pattern": "要確認（非連続の節）", "parts": []}
+                data = {
+                        "title": clause_label(head)[0],
+                        "sentence": " ".join(sent.doc[i + sent.start].text for i in ids),
+                        "pattern": "要確認（非連続の節）",
+                        "parts": []
+                }
         nodes[head.i] = {**data, "id": head.i - sent.start, "tokenIndices": ids,
-                         "attachmentToken": None if head == root else head.head.i - sent.start,
+                         "attachmentToken": (
+                            None if head == root
+                            else clause_attachment_head(head).i - sent.start
+                        ),
                          "relation": head.dep_, "children": []}
     for head in heads[1:]:
         parent = head.head
