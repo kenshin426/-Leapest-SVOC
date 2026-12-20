@@ -2074,7 +2074,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "to check the equipment before use"
+        }
+      ]
     },
     {
       "id": "challenge-082",
@@ -2101,7 +2108,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "that the meeting will take place"
+        }
+      ]
     },
     {
       "id": "challenge-083",
@@ -2132,7 +2146,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalObject",
+          "dummy": "it",
+          "actual": "to persuade the audience"
+        }
+      ]
     },
     {
       "id": "challenge-084",
@@ -2163,7 +2184,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalObject",
+          "dummy": "it",
+          "actual": "to analyze large datasets"
+        }
+      ]
     },
     {
       "id": "challenge-085",
@@ -2194,7 +2222,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "to reach the summit"
+        }
+      ]
     },
     {
       "id": "challenge-086",
@@ -2221,7 +2256,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "that nobody noticed the mistake"
+        }
+      ]
     },
     {
       "id": "challenge-087",
@@ -2252,7 +2294,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalObject",
+          "dummy": "it",
+          "actual": "to listen to other opinions"
+        }
+      ]
     },
     {
       "id": "challenge-088",
@@ -2279,7 +2328,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "to offer assistance"
+        }
+      ]
     },
     {
       "id": "challenge-089",
@@ -2310,7 +2366,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalObject",
+          "dummy": "it",
+          "actual": "to postpone the decision"
+        }
+      ]
     },
     {
       "id": "challenge-090",
@@ -2337,7 +2400,14 @@
       ],
       "review": true,
       "expectedClauseKinds": [],
-      "expectedModifiers": []
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "why the system failed"
+        }
+      ]
     },
     {
       "id": "challenge-091",
@@ -2616,6 +2686,68 @@
       "review": false,
       "expectedClauseKinds": [],
       "expectedModifiers": []
+    },
+    {
+      "id": "special-1",
+      "category": "special-contrast",
+      "english": "It is raining.",
+      "expectedPattern": "SV",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-2",
+      "category": "special-contrast",
+      "english": "It is a book.",
+      "expectedPattern": "SVC",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-3",
+      "category": "special-contrast",
+      "english": "I found it yesterday.",
+      "expectedPattern": "SVO",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-4",
+      "category": "special-contrast",
+      "english": "It took me an hour to finish the work.",
+      "expectedPattern": "SVOO",
+      "review": true,
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "to finish the work"
+        }
+      ]
+    },
+    {
+      "id": "special-5",
+      "category": "special-contrast",
+      "english": "It is too heavy to lift.",
+      "expectedPattern": "SVC",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-6",
+      "category": "special-contrast",
+      "english": "I painted it blue.",
+      "expectedPattern": "SVOC",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-7",
+      "category": "special-contrast",
+      "english": "It took the train to London.",
+      "expectedPattern": "SVO",
+      "review": true,
+      "expectedSpecialConstructions": []
     }
   ]
 }
