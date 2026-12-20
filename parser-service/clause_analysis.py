@@ -60,22 +60,37 @@ def analyze_clause(head, sentence):
     roles = {tok.i: _constituent_role(tok, head) for tok in tokens}
     children = [tok for tok in head.children if tok.i in ids]
     has_subject = any(tok.dep_.lower() in SUBJECT_DEPS for tok in children)
-    has_object = any(tok.dep_.lower() in OBJECT_DEPS for tok in children)
-    has_complement = any(tok.dep_.lower() in COMPLEMENT_DEPS for tok in children)
+    # Assign embedded arguments relative to this clause, not the sentence root.
+    local_clause_roles = {}
+    for tok in children:
+        if tok.dep_ in {"csubj", "csubjpass"}:
+            local_clause_roles[tok.i] = "S"
+        elif tok.dep_ == "ccomp":
+            local_clause_roles[tok.i] = "C" if head.lemma_.lower() == "be" else "O"
+    has_object = any(tok.dep_.lower() in OBJECT_DEPS for tok in children) or "O" in local_clause_roles.values()
+    has_complement = any(tok.dep_.lower() in COMPLEMENT_DEPS for tok in children) or "C" in local_clause_roles.values()
     if head.pos_ in {"ADJ", "NOUN"}:
         # spaCy can treat adjective/noun as clause head in some constructions.
         roles[head.i] = "C"
     for tok in children:
         if tok.dep_.lower() == "cop":
             roles[tok.i] = "V"
+    for tok in children:
+        if tok.dep_ == "mark":
+            roles[tok.i] = "OTHER"
     for tok in tokens:
         if tok.dep_.lower() in PHRASE_DEPS and roles.get(tok.head.i) in {"S", "O", "C"}:
             roles[tok.i] = roles[tok.head.i]
-        # Keep embedded clauses as modifiers; further levels can be shown separately.
-        if tok != head and tok.dep_.lower() in CLAUSE_LABELS:
-            for descendant in tok.subtree:
-                if descendant.i in ids:
-                    roles[descendant.i] = "M"
+    # Only outermost embedded clauses affect this level.
+    embedded = [t for t in tokens if t != head and t.dep_ in CLAUSE_LABELS]
+    embedded_ids = {t.i for t in embedded}
+    for tok in embedded:
+        if any(a.i in embedded_ids for a in tok.ancestors if a != head and a.i in ids):
+            continue
+        role = local_clause_roles.get(tok.i, "M")
+        for descendant in tok.subtree:
+            if descendant.i in ids and descendant.pos_ != "PUNCT":
+                roles[descendant.i] = role
     parts = []
     last_end = tokens[0].idx
     for tok in tokens:
@@ -107,6 +122,7 @@ def analyze_clause(head, sentence):
         explanation += " 関係詞が省略されている場合、節内に目的語の空所がある可能性があります。"
     explanation += " 文型は自動判定の候補です。"
     return {
+        "connectors": [{"text": t.text, "tokenIndex": t.i - sentence.start} for t in children if t.dep_ == "mark"],
         "title": label,
         "sentence": sentence.doc[start:end].text,
         "pattern": pattern,
