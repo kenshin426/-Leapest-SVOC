@@ -8,7 +8,8 @@ from text_extraction import extract_document
 
 app = FastAPI(title="Leapest SVOC Parser", version="0.4.3")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
-nlp = spacy.load("en_core_web_sm")
+MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
+nlp = spacy.load(MODEL_NAME)
 if os.getenv("ENABLE_BENEPAR") == "1":
     import benepar
     if not nlp.has_pipe("benepar"):
@@ -254,7 +255,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.3"}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.4.3", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
