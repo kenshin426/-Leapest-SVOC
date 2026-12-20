@@ -4,6 +4,7 @@ from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from clause_analysis import collect_clauses, find_subordinate_heads, collect_hierarchy
 from modifier_graph import modifier_graph
+from clause_analysis import infinitive_kind
 from text_extraction import extract_document
 
 app = FastAPI(title="Leapest SVOC Parser", version="0.6.1")
@@ -33,9 +34,10 @@ def analyze_sentence(sent):
     gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp", "advcl"} and (t.dep_ != "advcl" or (t.i > root.i and not any(x.text == "," and root.i < x.i < t.i for x in tokens) and any(a.lower_ in {"having", "being"} and a.tag_ == "VBG" for a in t.children))) and (t.tag_ == "VBG" or (t.tag_ in {"VBN", "VB"} and any(a.tag_ == "VBG" and a.lower_ in {"having", "being"} and a.dep_ in {"aux", "auxpass"} for a in t.children))) and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider", "regret", "admit", "deny", "remember", "recall", "risk", "resent", "suggest", "recommend", "postpone", "dislike", "miss", "imagine"}]
     if not direct_objects and gerund_objects:
         direct_objects = gerund_objects
-    infinitive_objects = [t for t in children if t.dep_ == "xcomp" and t.tag_ == "VB"
-                          and root.lemma_.lower() in {"hope", "decide", "want", "agree", "plan", "promise", "refuse", "choose", "learn", "manage", "intend", "pretend"}
-                          and any(a.lower_ == "to" and a.tag_ == "TO" for a in t.children)]
+    infinitive_objects = [
+        t for t in children
+        if infinitive_kind(t) == "nominal_object"
+    ]
     if not direct_objects and infinitive_objects:
         direct_objects = infinitive_objects
     indirect_objects = [t for t in children if t.dep_.lower() in INDIRECT_OBJECT_DEPS]
@@ -412,6 +414,13 @@ def analyze_sentence(sent):
                                  "text": " ".join(sent.doc[i].text for i in ids)})
 
     # Preserve original order and merge adjacent tokens with the same role.
+    for head in root.children:
+        if infinitive_kind(head, roles, special) == "result":
+            for token in head.subtree:
+                if roles.get(token.i) == "OTHER" and token.pos_ != "PUNCT":
+                    roles[token.i] = "M"
+                    reasons[token.i] = "Result infinitive"
+
     parts = []
     prev_end = tokens[0].idx if tokens else 0
     for token in tokens:
@@ -467,9 +476,9 @@ def analyze_sentence(sent):
         "specialConstructions": special,
         "constructionCandidates": constructions,
         "mainClauseCandidates": main_clauses,
-        "clauses": collect_clauses(sent),
-        "hierarchy": collect_hierarchy(sent, parts, pattern),
-        "modifierGraph": modifier_graph(sent),
+        "clauses": collect_clauses(sent, roles, special),
+        "hierarchy": collect_hierarchy(sent, parts, pattern, roles, special),
+        "modifierGraph": modifier_graph(sent, roles, special),
         "explanation": "S=主語、V=述語、O=目的語、C=補語、M=修飾語。色分けは依存関係ラベルに基づく候補です。従属節の内部構造も下に表示します。",
         "notes": notes,
         "warning": warning,

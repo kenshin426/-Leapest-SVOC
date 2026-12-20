@@ -3,8 +3,8 @@ Dependency-edge metadata for visual modifier relationships.
 """
 
 from clause_analysis import (
-    adjectival_infinitive_antecedent,
-    is_purpose_infinitive,
+    infinitive_kind,
+    clause_label,
     clause_attachment_head,
 )
 
@@ -29,7 +29,7 @@ MODIFIER_DEPS = {
 }
 
 
-def modifier_graph(sent):
+def modifier_graph(sent, matrix_roles=None, special=None):
     tokens = list(sent)
 
     nodes = [
@@ -47,7 +47,8 @@ def modifier_graph(sent):
     for token in tokens[:MAX_TOKENS]:
         dep = token.dep_.lower()
 
-        if dep not in MODIFIER_DEPS:
+        kind = infinitive_kind(token, matrix_roles, special)
+        if dep not in MODIFIER_DEPS and kind is None:
             continue
 
         if dep in {"pobj", "pcomp"}:
@@ -57,26 +58,11 @@ def modifier_graph(sent):
             continue
 
         target = token.head
-        label = MODIFIER_DEPS[dep]
+        label = MODIFIER_DEPS.get(dep, dep)
 
-        # Infinitive classification
-        if dep in {"advcl", "acl", "relcl"}:
-            antecedent = adjectival_infinitive_antecedent(token)
-
-            if antecedent is not None:
-                target = antecedent
-                label = "形容詞的用法の不定詞 → 修飾先"
-
-            elif is_purpose_infinitive(token):
-                target = clause_attachment_head(token)
-                label = "副詞的用法の不定詞（目的） → 動詞"
-
-            elif (
-                dep in {"acl", "relcl"}
-                and token.pos_ == "VERB"
-                and any(c.tag_ == "TO" for c in token.children)
-            ):
-                label = "形容詞的用法の不定詞 → 修飾先"
+        if kind is not None:
+            target = clause_attachment_head(token)
+            label = clause_label(token, matrix_roles, special)[0]
 
         source = token.i - sent.start
         target_id = target.i - sent.start
