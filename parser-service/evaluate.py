@@ -21,6 +21,22 @@ def extract_pattern(value):
     match = PATTERN_RE.search(value or "")
     return match.group(1) if match else None
 
+def role_words(parts):
+    return [(word.lower(), part["role"]) for part in parts
+            for word in re.findall(r"\w+(?:['’]\w+)*", part["text"])]
+
+def evaluate_roles(case, result):
+    if "expectedParts" not in case:
+        return None
+    gold = role_words(case["expectedParts"])
+    actual = role_words(result.get("parts") or [])
+    aligned = [w for w, _ in gold] == [w for w, _ in actual]
+    correct = sum(g == a for g, a in zip(gold, actual)) if aligned else 0
+    return {"correct": correct, "total": len(gold), "aligned": aligned,
+            "exact": aligned and gold == actual,
+            "mismatches": [{"word": g[0], "expected": g[1], "predicted": a[1]}
+                           for g, a in zip(gold, actual) if g != a] if aligned else []}
+
 def evaluate_result(case, result):
     """Pure function, testable without installing spaCy or loading its models."""
     predicted = extract_pattern(result.get("pattern", ""))
@@ -45,7 +61,11 @@ def evaluate_result(case, result):
         for item in case.get("expectedModifiers", [])
     ]
     checks = [predicted == expected] + [i["found"] for i in clause_checks + modifier_checks]
+    roles = evaluate_roles(case, result)
+    if roles is not None:
+        checks.append(roles["exact"])
     return {
+        "roles": roles,
         "id": case["id"],
         "sentence": case["english"],
         "review": bool(case.get("review", False)),
@@ -65,7 +85,11 @@ def summarize(rows):
     patterns = ratio(sum(r["pattern"]["pass"] for r in automatic), len(automatic))
     clauses = [x for r in automatic for x in r["clauses"]]
     modifiers = [x for r in automatic for x in r["modifiers"]]
-    return {"pattern": patterns, "clauseRecall": ratio(sum(x["found"] for x in clauses), len(clauses)),
+    annotated = [r["roles"] for r in automatic if r.get("roles") is not None]
+    return {"wordRoleAccuracy": ratio(sum(r["correct"] for r in annotated), sum(r["total"] for r in annotated)),
+            "sentenceRoleExact": ratio(sum(r["exact"] for r in annotated), len(annotated)),
+            "roleAnnotatedCases": len(annotated),
+            "pattern": patterns, "clauseRecall": ratio(sum(x["found"] for x in clauses), len(clauses)),
             "modifierRecall": ratio(sum(x["found"] for x in modifiers), len(modifiers)),
             "reviewCases": len(reviewed), "automaticCases": len(automatic),
             "fullCasePass": ratio(sum(r["pass"] for r in automatic), len(automatic))}
@@ -81,7 +105,7 @@ def markdown_report(summary, results):
         "|---|---:|---:|---:|",
     ]
     for title, field in [("Pattern match", "pattern"), ("Expected clause recall", "clauseRecall"),
-                         ("Expected modifier-link recall", "modifierRecall"), ("Full-case match", "fullCasePass")]:
+                         ("Expected modifier-link recall", "modifierRecall"), ("Full-case match", "fullCasePass"), ("Word role accuracy", "wordRoleAccuracy"), ("Sentence role exact", "sentenceRoleExact")]:
         value = summary[field]
         rate = f'{value["percentage"]}%' if value["percentage"] is not None else "N/A"
         lines.append(f'| {title} | {value["correct"]} | {value["total"]} | {rate} |')
@@ -96,11 +120,12 @@ def markdown_report(summary, results):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", type=Path, default=DATA_PATH)
     parser.add_argument("--strict", action="store_true", help="Exit nonzero for any mismatch in non-review cases")
     parser.add_argument("--json", default="evaluation-results.json")
     parser.add_argument("--markdown", default="evaluation-report.md")
     args = parser.parse_args()
-    cases = json.loads(DATA_PATH.read_text(encoding="utf-8"))["cases"]
+    cases = json.loads(args.dataset.read_text(encoding="utf-8"))["cases"]
     # Heavy dependencies are imported only when actually evaluating.
     from main import nlp, analyze_sentence
     results = []
