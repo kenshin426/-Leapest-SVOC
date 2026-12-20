@@ -6,7 +6,7 @@ from clause_analysis import collect_clauses, find_subordinate_heads
 from modifier_graph import modifier_graph
 from text_extraction import extract_document
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.5.0")
+app = FastAPI(title="Leapest SVOC Parser", version="0.5.1")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -329,6 +329,26 @@ def analyze_sentence(sent):
         special.append({"kind": kind, "dummy": dummy.text, "actual": " ".join(t.text for t in tail.subtree if t.pos_ != "PUNCT"), "dummyToken": dummy.i - sent.start, "actualTokens": [t.i - sent.start for t in tail.subtree if t.pos_ != "PUNCT"]})
         break
 
+    # Time-taking extraposition: It takes (someone) a duration to do ...
+    if not special and dummy_subjects and lemma == "take":
+        duration_units = {"second", "minute", "hour", "day", "week", "month", "year", "while", "moment", "time"}
+        durations = [t for t in direct_objects + indirect_objects if t.lemma_.lower() in duration_units]
+        tails = [t for t in children if t.dep_ in {"xcomp", "advcl", "ccomp", "csubj"}
+                 and any(a.lower_ == "to" and a.tag_ == "TO" for a in t.children)]
+        if len(durations) == 1 and len(tails) == 1 and durations[0].i < tails[0].i:
+            dummy, tail = dummy_subjects[0], tails[0]
+            roles[dummy.i] = "S"
+            reasons[dummy.i] = "形式主語"
+            assign_phrase(tail, "M")
+            for t in tail.subtree:
+                if t.pos_ != "PUNCT":
+                    reasons[t.i] = "真主語（主節の色分けでは別枠扱い）"
+            pattern = "第4文型候補 (SVOO)" if any(t != durations[0] for t in direct_objects + indirect_objects) else "第3文型候補 (SVO)"
+            special.append({"kind": "formalSubject", "dummy": dummy.text,
+                            "actual": " ".join(t.text for t in tail.subtree if t.pos_ != "PUNCT"),
+                            "dummyToken": dummy.i - sent.start,
+                            "actualTokens": [t.i - sent.start for t in tail.subtree if t.pos_ != "PUNCT"]})
+
     # Preserve original order and merge adjacent tokens with the same role.
     parts = []
     prev_end = tokens[0].idx if tokens else 0
@@ -392,7 +412,7 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.5.0", "model": MODEL_NAME}
+    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.5.1", "model": MODEL_NAME}
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
