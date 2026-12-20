@@ -2005,11 +2005,7 @@
       "expectedParts": [
         {
           "role": "S",
-          "text": "What he said"
-        },
-        {
-          "role": "M",
-          "text": "at the meeting"
+          "text": "What he said at the meeting"
         },
         {
           "role": "V",
