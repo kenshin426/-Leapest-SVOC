@@ -860,3 +860,1074 @@ def _ra_has_explicit_marker(branch):
 
 
 RELATIVE_ADVERB_RULE_VERSION = "4.3.3b1"
+
+
+
+# Extended antecedents: 4.3.3c1
+
+_RA_C1_BASE_ANALYZER = analyze_relative_adverbs
+
+_RA_C1_BASIC_DEPS = {
+    "det",
+    "poss",
+    "compound",
+    "amod",
+    "nummod",
+    "quantmod",
+    "predet",
+    "flat"
+}
+
+
+def _ra_c1_modifier_type(token):
+
+    if token.dep_ == "prep":
+        return "prepositional_phrase"
+
+    if token.dep_ == "acl":
+
+        if token.tag_ == "VBN":
+            return "past_participle"
+
+        if token.tag_ == "VBG":
+            return "present_participle"
+
+    return None
+
+
+def _ra_c1_bounded_subtree(root, sent, boundary):
+
+    if not sent.start <= root.i < boundary:
+        return []
+
+    selected = {}
+    queue = [root]
+
+    while queue:
+
+        token = queue.pop()
+
+        if token.i in selected:
+            continue
+
+        if not sent.start <= token.i < boundary:
+            continue
+
+        if token.is_punct:
+            continue
+
+        selected[token.i] = token
+
+        for child in token.children:
+
+            if child.i >= boundary:
+                continue
+
+            queue.append(child)
+
+    return sorted(
+        selected.values(),
+        key=lambda t: t.i
+    )
+
+
+def _ra_c1_contiguous(tokens):
+
+    if not tokens:
+        return False
+
+    indices = [t.i for t in tokens]
+
+    return indices == list(
+        range(indices[0], indices[-1] + 1)
+    )
+
+
+def _ra_c1_span_text(tokens):
+
+    if not tokens:
+        return ""
+
+    if _ra_c1_contiguous(tokens):
+
+        return tokens[0].doc[
+            tokens[0].i:tokens[-1].i + 1
+        ].text
+
+    return tokens_to_text(tokens)
+
+
+def _ra_c1_extended_antecedent(sent, record):
+
+    base = record["antecedent"]
+
+    head = sent[base["headTokenIndex"]]
+
+    boundary = (
+        sent.start
+        + record["relativeTokenIndex"]
+    )
+
+    selected = {
+        sent[i].i: sent[i]
+        for i in base["tokenIndices"]
+    }
+
+    modifiers = []
+
+    for child in sorted(
+        head.children,
+        key=lambda t: t.i
+    ):
+
+        if child.i >= boundary:
+            continue
+
+        modifier_type = _ra_c1_modifier_type(
+            child
+        )
+
+        if modifier_type is None:
+            continue
+
+        tokens = _ra_c1_bounded_subtree(
+            child,
+            sent,
+            boundary
+        )
+
+        if not tokens:
+            continue
+
+        if not _ra_c1_contiguous(tokens):
+            continue
+
+        proposed = dict(selected)
+
+        for token in tokens:
+
+            proposed[token.i] = token
+
+        combined = sorted(
+            proposed.values(),
+            key=lambda t: t.i
+        )
+
+        if not _ra_c1_contiguous(combined):
+            continue
+
+        selected = proposed
+
+        modifiers.append({
+            "type": modifier_type,
+            "text": _ra_c1_span_text(tokens),
+            "head": child.text,
+            "headTokenIndex": child.i - sent.start,
+            "tokenIndices": [
+                t.i - sent.start
+                for t in tokens
+            ]
+        })
+
+    tokens = sorted(
+        selected.values(),
+        key=lambda t: t.i
+    )
+
+    return {
+        "text": _ra_c1_span_text(tokens),
+        "head": head.text,
+        "headTokenIndex": head.i - sent.start,
+        "tokenIndices": [
+            t.i - sent.start
+            for t in tokens
+        ],
+        "modifiers": modifiers,
+        "certainty": "candidate",
+        "evidence": "bounded_nominal_expansion"
+    }
+
+
+def analyze_relative_adverbs(sent):
+
+    results = _RA_C1_BASE_ANALYZER(sent)
+
+    for record in results:
+
+        record["antecedentExtended"] = (
+            _ra_c1_extended_antecedent(
+                sent,
+                record
+            )
+        )
+
+    return results
+
+
+RELATIVE_ADVERB_RULE_VERSION = "4.3.3c1"
+
+
+
+# Complex antecedents: 4.3.3c2
+
+_RA_C2_BASE_ANALYZER = analyze_relative_adverbs
+
+
+def _ra_c2_phrase_record(tokens, head, sent):
+
+    tokens = sorted(
+        tokens,
+        key=lambda t: t.i
+    )
+
+    return {
+        "text": _ra_c1_span_text(tokens),
+        "head": head.text,
+        "headTokenIndex": head.i - sent.start,
+        "tokenIndices": [
+            t.i - sent.start
+            for t in tokens
+        ]
+    }
+
+
+def _ra_c2_coordination(sent, head, boundary):
+
+    root = head
+    visited = set()
+
+    while (
+        root.dep_ == "conj"
+        and root.head.pos_ in NOMINAL_POS
+        and root.i not in visited
+    ):
+
+        visited.add(root.i)
+        root = root.head
+
+    members = {}
+    queue = [root]
+
+    while queue:
+
+        current = queue.pop()
+
+        if current.i in members:
+            continue
+
+        if not sent.start <= current.i < boundary:
+            continue
+
+        members[current.i] = current
+
+        for child in current.children:
+
+            if (
+                child.dep_ == "conj"
+                and child.pos_ in NOMINAL_POS
+                and child.i < boundary
+            ):
+
+                queue.append(child)
+
+    if len(members) < 2:
+        return None
+
+    ordered = sorted(
+        members.values(),
+        key=lambda t: t.i
+    )
+
+    connectors = {}
+
+    for member in ordered:
+
+        for child in member.children:
+
+            if (
+                child.dep_ == "cc"
+                and ordered[0].i < child.i < ordered[-1].i
+            ):
+
+                connectors[child.i] = child
+
+    connector_words = {
+        t.lower_
+        for t in connectors.values()
+    }
+
+    if connector_words == {"and"}:
+
+        coordination_type = "and"
+
+    elif connector_words == {"or"}:
+
+        coordination_type = "or"
+
+    else:
+
+        return None
+
+    selected = dict(connectors)
+    member_records = []
+
+    for member in ordered:
+
+        tokens = antecedent_phrase(
+            member,
+            sent,
+            boundary
+        )
+
+        if not tokens:
+            return None
+
+        for token in tokens:
+
+            selected[token.i] = token
+
+        member_records.append(
+            _ra_c2_phrase_record(
+                tokens,
+                member,
+                sent
+            )
+        )
+
+    tokens = sorted(
+        selected.values(),
+        key=lambda t: t.i
+    )
+
+    if not _ra_c1_contiguous(tokens):
+        return None
+
+    result = _ra_c2_phrase_record(
+        tokens,
+        root,
+        sent
+    )
+
+    result.update({
+        "type": coordination_type,
+        "members": member_records,
+        "certainty": "candidate",
+        "evidence": "nominal_coordination"
+    })
+
+    return result
+
+
+def _ra_c2_appositions(sent, head, boundary):
+
+    root = head
+
+    if (
+        head.dep_ == "appos"
+        and head.head.pos_ in NOMINAL_POS
+    ):
+
+        root = head.head
+
+    candidates = [root]
+
+    for child in root.children:
+
+        if (
+            child.dep_ == "appos"
+            and child.pos_ in NOMINAL_POS
+        ):
+
+            candidates.append(child)
+
+    aliases = []
+
+    for candidate in candidates:
+
+        if candidate.i == head.i:
+            continue
+
+        if not sent.start <= candidate.i < boundary:
+            continue
+
+        if candidate.i == root.i:
+
+            tokens = antecedent_phrase(
+                candidate,
+                sent,
+                boundary
+            )
+
+        else:
+
+            tokens = _ra_c1_bounded_subtree(
+                candidate,
+                sent,
+                boundary
+            )
+
+        if not tokens:
+            continue
+
+        if not _ra_c1_contiguous(tokens):
+            continue
+
+        alias = _ra_c2_phrase_record(
+            tokens,
+            candidate,
+            sent
+        )
+
+        alias.update({
+            "type": "apposition",
+            "certainty": "candidate",
+            "evidence": "nominal_apposition"
+        })
+
+        aliases.append(alias)
+
+    return aliases
+
+
+def _ra_c2_extend_relative_clauses(sent, record):
+
+    ext = record["antecedentExtended"]
+
+    head = sent[ext["headTokenIndex"]]
+
+    boundary = (
+        sent.start
+        + record["relativeTokenIndex"]
+    )
+
+    selected = {
+        sent[i].i: sent[i]
+        for i in ext["tokenIndices"]
+    }
+
+    modifiers = list(ext["modifiers"])
+
+    for child in sorted(
+        head.children,
+        key=lambda t: t.i
+    ):
+
+        if child.dep_ != "relcl":
+            continue
+
+        if child.i >= boundary:
+            continue
+
+        subtree = list(child.subtree)
+
+        if any(
+            t.i >= boundary
+            for t in subtree
+            if not t.is_punct
+        ):
+
+            continue
+
+        tokens = _ra_c1_bounded_subtree(
+            child,
+            sent,
+            boundary
+        )
+
+        if not tokens:
+            continue
+
+        if not _ra_c1_contiguous(tokens):
+            continue
+
+        proposed = dict(selected)
+
+        for token in tokens:
+
+            proposed[token.i] = token
+
+        combined = sorted(
+            proposed.values(),
+            key=lambda t: t.i
+        )
+
+        if not _ra_c1_contiguous(combined):
+            continue
+
+        selected = proposed
+
+        modifier = _ra_c2_phrase_record(
+            tokens,
+            child,
+            sent
+        )
+
+        modifier["type"] = "relative_clause"
+
+        modifiers.append(modifier)
+
+    tokens = sorted(
+        selected.values(),
+        key=lambda t: t.i
+    )
+
+    ext["text"] = _ra_c1_span_text(tokens)
+
+    ext["tokenIndices"] = [
+        t.i - sent.start
+        for t in tokens
+    ]
+
+    ext["modifiers"] = sorted(
+        modifiers,
+        key=lambda m: m["tokenIndices"][0]
+    )
+
+
+def analyze_relative_adverbs(sent):
+
+    results = _RA_C2_BASE_ANALYZER(sent)
+
+    for record in results:
+
+        head = sent[
+            record["antecedent"]["headTokenIndex"]
+        ]
+
+        boundary = (
+            sent.start
+            + record["relativeTokenIndex"]
+        )
+
+        _ra_c2_extend_relative_clauses(
+            sent,
+            record
+        )
+
+        record["antecedentCoordination"] = (
+            _ra_c2_coordination(
+                sent,
+                head,
+                boundary
+            )
+        )
+
+        record["antecedentAliases"] = (
+            _ra_c2_appositions(
+                sent,
+                head,
+                boundary
+            )
+        )
+
+    return results
+
+
+RELATIVE_ADVERB_RULE_VERSION = "4.3.3c2"
+
+
+
+# Antecedent candidates: 4.3.3c3
+
+_RA_C3_BASE_ANALYZER = analyze_relative_adverbs
+
+_RA_C3_LOCATION_NOUNS = set(PLACE_NOUNS) | {
+    "river", "hill", "mountain", "valley",
+    "forest", "lake", "sea", "ocean",
+    "beach", "island", "coast", "shore",
+    "desert", "field", "garden", "street",
+    "road", "bridge", "corridor", "hall",
+    "library", "factory", "office",
+    "hospital", "hotel", "restaurant",
+    "kitchen", "capital", "center",
+    "centre", "end", "campus", "laboratory",
+    "airport", "port", "harbor", "farm",
+    "shop", "market", "church", "temple"
+}
+
+_RA_C3_TIME_NOUNS = set(TIME_NOUNS) | {
+    "monday", "tuesday", "wednesday",
+    "thursday", "friday", "saturday",
+    "sunday", "weekend", "holiday",
+    "spring", "summer", "autumn", "winter"
+}
+
+_RA_C3_EVENT_NOUNS = {
+    "festival", "war", "graduation",
+    "meeting", "conference", "ceremony",
+    "event", "party", "celebration",
+    "competition", "concert", "trial",
+    "election", "incident", "accident"
+}
+
+_RA_C3_HUMAN_NOUNS = {
+    "man", "woman", "person", "people",
+    "boy", "girl", "child", "parent",
+    "father", "mother", "grandfather",
+    "grandmother", "uncle", "aunt",
+    "brother", "sister", "friend",
+    "teacher", "student", "doctor",
+    "worker", "fisherman", "fishermen",
+    "engineer", "scientist", "author",
+    "writer", "employee", "manager"
+}
+
+_RA_C3_OBJECT_NOUNS = {
+    "book", "pen", "pencil", "phone",
+    "computer", "chair", "table",
+    "bottle", "key", "tool", "picture",
+    "painting", "document", "letter"
+}
+
+_RA_C3_REASON_NOUNS = {
+    "reason", "cause", "explanation",
+    "motive", "ground", "justification"
+}
+
+
+def _ra_c3_semantic(head, word):
+
+    lemma = head.lemma_.lower()
+    entity = head.ent_type_
+
+    human = (
+        lemma in _RA_C3_HUMAN_NOUNS
+        or entity == "PERSON"
+    )
+
+    location = (
+        lemma in _RA_C3_LOCATION_NOUNS
+        or entity in {"GPE", "LOC", "FAC"}
+    )
+
+    time = (
+        lemma in _RA_C3_TIME_NOUNS
+        or entity in {"DATE", "TIME"}
+    )
+
+    event = (
+        lemma in _RA_C3_EVENT_NOUNS
+        or entity == "EVENT"
+    )
+
+    reason = lemma in _RA_C3_REASON_NOUNS
+
+    if word == "where":
+
+        if location:
+            return "match"
+
+        if event or entity == "ORG":
+            return "possible"
+
+        if human or time or reason:
+            return "unlikely"
+
+        if lemma in _RA_C3_OBJECT_NOUNS:
+            return "unlikely"
+
+    elif word == "when":
+
+        if time:
+            return "match"
+
+        if event:
+            return "possible"
+
+        if human or location or reason:
+            return "unlikely"
+
+    elif word == "why":
+
+        if lemma == "reason":
+            return "match"
+
+        if reason:
+            return "possible"
+
+        if human or location or time:
+            return "unlikely"
+
+    return "unknown"
+
+
+def _ra_c3_outer_heads(head, sent, boundary):
+
+    results = []
+    current = head
+    visited = {head.i}
+
+    while True:
+
+        parent = None
+        evidence = None
+
+        if current.dep_ == "pobj":
+
+            prep = current.head
+
+            if prep.dep_ in {"prep", "agent"}:
+
+                owner = prep.head
+
+                if owner.pos_ in NOMINAL_POS:
+
+                    parent = owner
+                    evidence = "outer_prepositional_phrase"
+
+                elif (
+                    owner.dep_ == "acl"
+                    and owner.tag_ in {"VBN", "VBG"}
+                    and owner.head.pos_ in NOMINAL_POS
+                ):
+
+                    parent = owner.head
+                    evidence = "outer_participial_phrase"
+
+        elif current.dep_ in {"dobj", "obj"}:
+
+            owner = current.head
+
+            if (
+                owner.dep_ == "acl"
+                and owner.tag_ in {"VBN", "VBG"}
+                and owner.head.pos_ in NOMINAL_POS
+            ):
+
+                parent = owner.head
+                evidence = "outer_participial_phrase"
+
+        if parent is None:
+            break
+
+        if parent.i in visited:
+            break
+
+        if not sent.start <= parent.i < boundary:
+            break
+
+        if parent.i >= current.i:
+            break
+
+        visited.add(parent.i)
+
+        results.append((parent, evidence))
+
+        current = parent
+
+    return results
+
+
+def _ra_c3_inner_heads(head, sent, boundary):
+
+    results = {}
+    queue = [head]
+    visited = set()
+
+    while queue:
+
+        current = queue.pop()
+
+        if current.i in visited:
+            continue
+
+        visited.add(current.i)
+
+        for child in current.children:
+
+            if not sent.start <= child.i < boundary:
+                continue
+
+            if child.dep_ in {"prep", "agent"}:
+
+                for obj in child.children:
+
+                    if (
+                        obj.dep_ == "pobj"
+                        and obj.pos_ in NOMINAL_POS
+                        and obj.i < boundary
+                    ):
+
+                        results[obj.i] = (
+                            obj,
+                            "inner_prepositional_phrase"
+                        )
+
+                        queue.append(obj)
+
+            elif (
+                child.dep_ == "acl"
+                and child.tag_ in {"VBN", "VBG"}
+            ):
+
+                for obj in child.children:
+
+                    if obj.i >= boundary:
+                        continue
+
+                    if (
+                        obj.dep_ in {"dobj", "obj"}
+                        and obj.pos_ in NOMINAL_POS
+                    ):
+
+                        results[obj.i] = (
+                            obj,
+                            "inner_participial_phrase"
+                        )
+
+                        queue.append(obj)
+
+                    elif obj.dep_ in {"prep", "agent"}:
+
+                        for pobj in obj.children:
+
+                            if (
+                                pobj.dep_ == "pobj"
+                                and pobj.pos_ in NOMINAL_POS
+                                and pobj.i < boundary
+                            ):
+
+                                results[pobj.i] = (
+                                    pobj,
+                                    "inner_participial_phrase"
+                                )
+
+                                queue.append(pobj)
+
+    return list(results.values())
+
+
+def _ra_c3_candidate_phrase(
+    head, sent, boundary, relative_index
+):
+
+    basic = antecedent_phrase(
+        head,
+        sent,
+        boundary
+    )
+
+    if not basic:
+        return None
+
+    temporary = {
+        "antecedent": _ra_c2_phrase_record(
+            basic, head, sent
+        ),
+        "relativeTokenIndex": relative_index
+    }
+
+    temporary["antecedentExtended"] = (
+        _ra_c1_extended_antecedent(
+            sent, temporary
+        )
+    )
+
+    _ra_c2_extend_relative_clauses(
+        sent, temporary
+    )
+
+    return temporary["antecedentExtended"]
+
+
+def _ra_c3_score(semantic, direct):
+
+    scores = {
+        "match": 6,
+        "possible": 3,
+        "unknown": 0,
+        "unlikely": -6
+    }
+
+    return scores[semantic] + (
+        2 if direct else 0
+    )
+
+
+def _ra_c3_make_candidate(
+    phrase, head, word, evidence, direct=False
+):
+
+    semantic = _ra_c3_semantic(head, word)
+
+    return {
+        "text": phrase["text"],
+        "head": head.text,
+        "headTokenIndex": phrase["headTokenIndex"],
+        "tokenIndices": phrase["tokenIndices"],
+        "type": "nominal",
+        "semanticCompatibility": semantic,
+        "score": _ra_c3_score(semantic, direct),
+        "directAttachment": direct,
+        "certainty": "candidate",
+        "evidence": evidence
+    }
+
+
+def _ra_c3_analyze_candidates(sent, record):
+
+    base = record["antecedent"]
+
+    head = sent[base["headTokenIndex"]]
+
+    word = record["relativeWord"].lower()
+
+    relative_index = record["relativeTokenIndex"]
+
+    boundary = sent.start + relative_index
+
+    candidates = {}
+
+    def add_nominal(candidate_head, evidence, direct=False):
+
+        if candidate_head.i in candidates:
+            return
+
+        if not sent.start <= candidate_head.i < boundary:
+            return
+
+        phrase = _ra_c3_candidate_phrase(
+            candidate_head,
+            sent,
+            boundary,
+            relative_index
+        )
+
+        if phrase is None:
+            return
+
+        candidates[candidate_head.i] = (
+            _ra_c3_make_candidate(
+                phrase,
+                candidate_head,
+                word,
+                evidence,
+                direct
+            )
+        )
+
+    add_nominal(
+        head,
+        "direct_attachment",
+        True
+    )
+
+    for candidate_head, evidence in (
+        _ra_c3_outer_heads(head, sent, boundary)
+    ):
+
+        add_nominal(candidate_head, evidence)
+
+    for candidate_head, evidence in (
+        _ra_c3_inner_heads(head, sent, boundary)
+    ):
+
+        add_nominal(candidate_head, evidence)
+
+    coord = record.get("antecedentCoordination")
+
+    if coord:
+
+        for member in coord["members"]:
+
+            member_head = sent[
+                member["headTokenIndex"]
+            ]
+
+            add_nominal(
+                member_head,
+                "coordination_member"
+            )
+
+    ranked = list(candidates.values())
+
+    if coord:
+
+        semantics = [
+            _ra_c3_semantic(
+                sent[m["headTokenIndex"]],
+                word
+            )
+            for m in coord["members"]
+        ]
+
+        if "unlikely" in semantics:
+            semantic = "unlikely"
+
+        elif all(s == "match" for s in semantics):
+            semantic = "match"
+
+        elif all(
+            s in {"match", "possible"}
+            for s in semantics
+        ):
+            semantic = "possible"
+
+        else:
+            semantic = "unknown"
+
+        ranked.append({
+            "text": coord["text"],
+            "head": coord["head"],
+            "headTokenIndex": coord["headTokenIndex"],
+            "tokenIndices": coord["tokenIndices"],
+            "type": "coordination",
+            "coordinationType": coord["type"],
+            "semanticCompatibility": semantic,
+            "score": _ra_c3_score(semantic, False),
+            "directAttachment": False,
+            "certainty": "candidate",
+            "evidence": "nominal_coordination"
+        })
+
+    ranked.sort(
+        key=lambda c: (
+            -c["score"],
+            -int(c["directAttachment"]),
+            c["headTokenIndex"]
+        )
+    )
+
+    viable = [
+        c for c in ranked
+        if c["semanticCompatibility"] != "unlikely"
+    ]
+
+    semantic_conflict = not viable
+
+    if not viable:
+        viable = ranked[:]
+
+    record["antecedentCandidates"] = ranked
+
+    record["antecedentViableCandidates"] = viable
+
+    record["antecedentPreferred"] = (
+        viable[0] if viable else None
+    )
+
+    record["antecedentAmbiguity"] = (
+        "possible" if len(viable) > 1
+        else "single_candidate"
+    )
+
+    record["antecedentSemanticConflict"] = (
+        semantic_conflict
+    )
+
+
+def analyze_relative_adverbs(sent):
+
+    results = _RA_C3_BASE_ANALYZER(sent)
+
+    for record in results:
+
+        _ra_c3_analyze_candidates(
+            sent,
+            record
+        )
+
+    return results
+
+
+RELATIVE_ADVERB_RULE_VERSION = "4.3.3c3"
