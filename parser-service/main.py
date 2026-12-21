@@ -1,5 +1,6 @@
 import os
 import spacy
+from gerund_analysis import detect_gerunds, GERUND_OBJECT_VERBS, recovered_matrix
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from clause_analysis import collect_clauses, find_subordinate_heads, collect_hierarchy
@@ -32,7 +33,7 @@ def analyze_sentence(sent):
     children = list(root.children)
     subjects = [t for t in children if t.dep_.lower() in SUBJECT_DEPS]
     direct_objects = [t for t in children if t.dep_.lower() in OBJECT_DEPS]
-    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp", "advcl"} and (t.dep_ != "advcl" or (t.i > root.i and not any(x.text == "," and root.i < x.i < t.i for x in tokens) and any(a.lower_ in {"having", "being"} and a.tag_ == "VBG" for a in t.children))) and (t.tag_ == "VBG" or (t.tag_ in {"VBN", "VB"} and any(a.tag_ == "VBG" and a.lower_ in {"having", "being"} and a.dep_ in {"aux", "auxpass"} for a in t.children))) and root.lemma_.lower() in {"like", "love", "enjoy", "hate", "prefer", "avoid", "finish", "practice", "mind", "consider", "regret", "admit", "deny", "remember", "recall", "risk", "resent", "suggest", "recommend", "postpone", "dislike", "miss", "imagine"}]
+    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp", "advcl"} and (t.dep_ != "advcl" or (t.i > root.i and not any(x.text == "," and root.i < x.i < t.i for x in tokens) and any(a.lower_ in {"having", "being"} and a.tag_ == "VBG" for a in t.children))) and (t.tag_ == "VBG" or (t.tag_ in {"VBN", "VB"} and any(a.tag_ == "VBG" and a.lower_ in {"having", "being"} and a.dep_ in {"aux", "auxpass"} for a in t.children))) and root.lemma_.lower() in GERUND_OBJECT_VERBS]
     if not direct_objects and gerund_objects:
         direct_objects = gerund_objects
     infinitive_objects = [
@@ -228,18 +229,10 @@ def analyze_sentence(sent):
                     reasons[token.i] = "修飾句の一部"
 
     # Recover a lexical gerund-taking verb incorrectly tagged as an auxiliary.
-    gerund_matrix = [t for t in children if t.dep_ == "aux"
-                     and (t.lemma_.lower() in {"enjoy", "avoid", "finish", "practice", "mind", "prefer", "like", "love", "hate", "consider"}
-                          or t.lower_ in {"enjoys", "avoids", "finishes", "practices", "minds", "prefers", "likes", "loves", "hates", "considers"})
-                     and t.tag_ in {"VBD", "VBP", "VBZ"} and t.i < root.i]
-    if root.tag_ == "VBG" and len(gerund_matrix) == 1 and subjects:
-        matrix = gerund_matrix[0]
+    matrix = recovered_matrix(root)
+    if matrix is not None:
         roles[matrix.i] = "V"
         reasons[matrix.i] = "動名詞を目的語に取る主節の動詞"
-        for token in tokens:
-            if token.i >= root.i and token.pos_ != "PUNCT" and roles[token.i] != "S":
-                roles[token.i] = "O"
-                reasons[token.i] = "目的語となる動名詞句"
         pattern = "第3文型候補 (SVO)"
 
     # Clause-initial inverted conditional: Were I ..., Had I ..., Should I ...
@@ -422,6 +415,15 @@ def analyze_sentence(sent):
                     roles[token.i] = "M"
                     reasons[token.i] = "Result infinitive"
 
+    gerunds = detect_gerunds(sent)
+    for item in gerunds:
+        head = sent.doc[sent.start + item["headToken"]]
+        role = item["grammaticalRole"]
+        if item["roleScope"] == "clause" and role in {"S", "O", "C"} and (head.head == root or head == root) and (roles[head.i] == role or (head == root and matrix is not None)):
+            for index in item["tokenIndices"]:
+                roles[sent.start + index] = role
+                reasons[sent.start + index] = "動名詞句の一部"
+
     parts = []
     prev_end = tokens[0].idx if tokens else 0
     for token in tokens:
@@ -479,6 +481,7 @@ def analyze_sentence(sent):
         "mainClauseCandidates": main_clauses,
         "clauses": collect_clauses(sent, roles, special),
         "infinitiveSemantics": analyze_infinitive_semantics(sent, roles, special),
+        "gerundAnalysis": gerunds,
         "hierarchy": collect_hierarchy(sent, parts, pattern, roles, special),
         "modifierGraph": modifier_graph(sent, roles, special),
         "explanation": "S=主語、V=述語、O=目的語、C=補語、M=修飾語。色分けは依存関係ラベルに基づく候補です。従属節の内部構造も下に表示します。",
