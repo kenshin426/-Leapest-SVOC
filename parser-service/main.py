@@ -1,6 +1,6 @@
 import os
 import spacy
-from gerund_analysis import detect_gerunds, GERUND_OBJECT_VERBS, recovered_matrix
+from gerund_analysis import detect_gerunds, GERUND_OBJECT_VERBS, recovered_matrix, is_gerund_object_verb
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from clause_analysis import collect_clauses, find_subordinate_heads, collect_hierarchy
@@ -33,7 +33,7 @@ def analyze_sentence(sent):
     children = list(root.children)
     subjects = [t for t in children if t.dep_.lower() in SUBJECT_DEPS]
     direct_objects = [t for t in children if t.dep_.lower() in OBJECT_DEPS]
-    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp", "advcl"} and (t.dep_ != "advcl" or (t.i > root.i and not any(x.text == "," and root.i < x.i < t.i for x in tokens) and any(a.lower_ in {"having", "being"} and a.tag_ == "VBG" for a in t.children))) and (t.tag_ == "VBG" or (t.tag_ in {"VBN", "VB"} and any(a.tag_ == "VBG" and a.lower_ in {"having", "being"} and a.dep_ in {"aux", "auxpass"} for a in t.children))) and root.lemma_.lower() in GERUND_OBJECT_VERBS]
+    gerund_objects = [t for t in children if t.dep_.lower() in {"xcomp", "ccomp", "advcl"} and (t.dep_ != "advcl" or (t.i > root.i and not any(x.text == "," and root.i < x.i < t.i for x in tokens) and any(a.lower_ in {"having", "being"} and a.tag_ == "VBG" for a in t.children))) and (t.tag_ == "VBG" or (t.tag_ in {"VBN", "VB"} and any(a.tag_ == "VBG" and a.lower_ in {"having", "being"} and a.dep_ in {"aux", "auxpass"} for a in t.children))) and is_gerund_object_verb(root)]
     if not direct_objects and gerund_objects:
         direct_objects = gerund_objects
     infinitive_objects = [

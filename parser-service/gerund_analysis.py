@@ -1,9 +1,77 @@
 """Conservative school-grammar gerund annotations."""
 SUBJECT_DEPS = {'nsubj','nsubjpass','csubj','csubjpass'}
-GERUND_OBJECT_VERBS = {'enjoy','finish','avoid','mind','consider','regret','admit','deny','remember','recall','risk','resent','suggest','recommend','postpone','dislike','miss','imagine','stop','practice','quit','like','love','hate','prefer'}
+GERUND_OBJECT_VERBS = {'enjoy','finish','avoid','mind','consider','regret','admit','deny','remember','recall','risk','resent','suggest','recommend','postpone','dislike','miss','imagine','stop','practice','quit','like','love','hate','prefer','need','continue','require'}
 GERUND_COMPLEMENT_NOUNS = {'hobby','pastime','activity','job','goal','dream','task'}
 # Nominal readings are deliberately limited to known activity words.
 ACTIVITY_NOUNS = {'swimming','reading','writing','singing','dancing','running','walking','cooking','cycling','fishing','shopping','leaving','coming','learning','teaching','painting','drawing','traveling','travelling','smoking','working','studying','playing','training','speaking','listening','sleeping','opening','closing','meeting','helping','skiing','skating','gardening','camping'}
+
+GERUND_RULE_VERSION = "4.2.0"
+
+PASSIVE_MEANING_VERBS = {'need', 'require'}
+
+def is_with_participle(head):
+    if head.dep_ not in {'pcomp', 'pobj'}:
+        return False
+    prep = head.head
+    if prep.lower_ != 'with' or prep.pos_ != 'ADP':
+        return False
+    return any(
+        t.dep_ in SUBJECT_DEPS and t.tag_ != 'PRP$'
+        for t in head.children
+    )
+
+def semantic_voice(head):
+    if head.dep_ in {'xcomp', 'ccomp', 'dobj', 'obj'}:
+        governor = head.head
+    else:
+        governor = recovered_matrix(head)
+    if governor is not None and (
+        governor.lemma_.lower() in PASSIVE_MEANING_VERBS
+        or governor.lower_ in {
+            'need', 'needs', 'needed',
+            'require', 'requires', 'required'
+        }
+    ):
+        return 'passive'
+    if any(
+        t.dep_ == 'auxpass'
+        for t in head.children
+    ):
+        return 'passive'
+    return 'active' if head.pos_ in {'VERB', 'AUX'} else 'unknown'
+
+def semantic_patient(head):
+    if semantic_voice(head) != 'passive':
+        return None
+    governor = recovered_matrix(head) or head.head
+    if governor.lemma_.lower() not in PASSIVE_MEANING_VERBS and governor.lower_ not in {
+        'need', 'needs', 'needed',
+        'require', 'requires', 'required'
+    }:
+        return None
+    subjects = [
+        t for t in governor.children
+        if t.dep_ in SUBJECT_DEPS
+    ]
+    if recovered_matrix(head):
+        subjects = [
+            t for t in head.children
+            if t.dep_ in SUBJECT_DEPS
+        ]
+    if len(subjects) != 1:
+        return None
+    tokens = [
+        t for t in subjects[0].subtree
+        if t.pos_ != 'PUNCT'
+    ]
+    return {
+        'text': head.doc[tokens[0].i:tokens[-1].i+1].text,
+        'type': 'semantic_patient',
+        'certainty': 'candidate',
+        'tokenIndices': [
+            t.i - head.sent.start for t in tokens
+        ]
+    }
 
 def possessive_subject(head):
     candidates = [t for t in head.children if t.dep_ == 'poss' or (t.dep_ in SUBJECT_DEPS and t.tag_ == 'PRP$')]
@@ -43,6 +111,8 @@ def root_complement(head):
     return head.dep_ == 'ROOT' and head.tag_ == 'VBG' and any(t.lemma_.lower() == 'be' and t.dep_ == 'aux' for t in head.children) and any(t.dep_ in SUBJECT_DEPS and t.lemma_.lower() in GERUND_COMPLEMENT_NOUNS for t in head.children)
 
 def is_gerund_candidate(head):
+    if is_with_participle(head):
+        return False
     dep = head.dep_.lower()
     if head.pos_ == 'NOUN':
         return head.lower_ in ACTIVITY_NOUNS and dep in SUBJECT_DEPS | {'dobj','obj','attr','pobj'}
@@ -54,7 +124,7 @@ def is_gerund_candidate(head):
     if dep in SUBJECT_DEPS | {'dobj','obj','attr','pcomp'}:
         return True
     if dep in {'xcomp','ccomp'}:
-        return head.head.lemma_.lower() in GERUND_OBJECT_VERBS and not any(t.tag_ in {'VBD','VBP','VBZ','MD'} and t.dep_ in {'aux','auxpass'} for t in head.children)
+        return is_gerund_object_verb(head.head) and not any(t.tag_ in {'VBD','VBP','VBZ','MD'} and t.dep_ in {'aux','auxpass'} for t in head.children)
     return bool(recovered_matrix(head) or root_complement(head))
 
 def gerund_span_tokens(head):
@@ -73,6 +143,8 @@ def unspecified():
     return {'text':None,'type':'generic_or_contextual','certainty':'unknown','tokenIndices':[]}
 
 def semantic_subject(head):
+    if semantic_patient(head) is not None:
+        return unspecified()
     poss = possessive_subject(head)
     if poss is not None:
         return reference(poss,'possessive_subject','high')
@@ -101,7 +173,7 @@ def semantic_subject(head):
 def gerund_grammatical_role(head):
     if head.dep_ in SUBJECT_DEPS: return 'S'
     if head.dep_ in {'attr','acomp','oprd'} or root_complement(head): return 'C'
-    if head.dep_ in {'dobj','obj','pcomp','pobj'} or recovered_matrix(head) or (head.dep_ in {'xcomp','ccomp'} and head.head.lemma_.lower() in GERUND_OBJECT_VERBS): return 'O'
+    if head.dep_ in {'dobj','obj','pcomp','pobj'} or recovered_matrix(head) or (head.dep_ in {'xcomp','ccomp'} and is_gerund_object_verb(head.head)): return 'O'
     return 'M'
 
 def gerund_construction(head):
@@ -119,5 +191,5 @@ def detect_gerunds(sent):
         tokens = gerund_span_tokens(head)
         if not tokens: continue
         prep = head.head if head.dep_ in {'pcomp','pobj'} and head.head.pos_ == 'ADP' else None
-        results.append({'grammaticalRole':gerund_grammatical_role(head),'roleScope':'preposition' if prep is not None else 'clause','governingPreposition':prep.text if prep is not None else None,'head':head.text,'headToken':head.i-sent.start,'text':head.doc[tokens[0].i:tokens[-1].i+1].text,'tokenIndices':[t.i-sent.start for t in tokens],'pos':head.pos_,'tag':head.tag_,'dependency':head.dep_,'construction':gerund_construction(head),'semanticSubject':semantic_subject(head),'certainty':'candidate' if head.pos_ == 'NOUN' or recovered_matrix(head) else 'high'})
+        results.append({'grammaticalRole':gerund_grammatical_role(head),'roleScope':'preposition' if prep is not None else 'clause','governingPreposition':prep.text if prep is not None else None,'head':head.text,'headToken':head.i-sent.start,'text':head.doc[tokens[0].i:tokens[-1].i+1].text,'tokenIndices':[t.i-sent.start for t in tokens],'pos':head.pos_,'tag':head.tag_,'dependency':head.dep_,'construction':gerund_construction(head),'semanticSubject':semantic_subject(head),'semanticVoice':semantic_voice(head),'semanticPatient':semantic_patient(head),'certainty':'candidate' if head.pos_ == 'NOUN' or recovered_matrix(head) else 'high'})
     return results

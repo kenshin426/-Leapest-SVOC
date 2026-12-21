@@ -48,7 +48,7 @@ CONTROL_VERBS = {
     "hope", "decide", "want", "agree", "plan",
     "promise", "refuse", "choose", "learn",
     "manage", "intend", "pretend", "wish",
-    "expect", "attempt", "try", "offer", "fail"
+    "expect", "attempt", "try", "offer", "fail", "need", "continue"
 }
 
 OBJECT_CONTROL_VERBS = {
