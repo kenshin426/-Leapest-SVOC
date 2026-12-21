@@ -1931,3 +1931,1283 @@ def analyze_relative_adverbs(sent):
 
 
 RELATIVE_ADVERB_RULE_VERSION = "4.3.3c3"
+
+# ============================================================
+# 4.3.3d1 - Antecedent semantic classification
+# ============================================================
+
+_RA_D1_TYPES = {
+    "physical_place": {
+        "house", "city", "town", "village", "country",
+        "room", "building", "school", "museum", "station",
+        "park", "factory", "library", "kitchen",
+        "river", "ocean", "sea", "mountain", "hill",
+        "road", "street", "island", "beach", "forest",
+        "hospital", "airport", "hotel", "restaurant",
+        "garden", "venue", "campus", "laboratory"
+    },
+    "situation": {
+        "situation", "condition", "state"
+    },
+    "circumstance": {
+        "case", "circumstance", "scenario"
+    },
+    "stage": {
+        "phase"
+    },
+    "system": {
+        "system", "framework", "model", "structure",
+        "mechanism", "organization"
+    },
+    "context": {
+        "context"
+    },
+    "domain": {
+        "society", "domain", "discipline", "sector",
+        "industry"
+    },
+    "process": {
+        "process", "procedure", "operation"
+    },
+    "environment": {
+        "environment", "atmosphere"
+    },
+    "event": {
+        "meeting", "festival", "conference", "event",
+        "ceremony", "concert", "party", "competition",
+        "exhibition", "workshop"
+    }
+}
+
+_RA_D1_POLYSEMY = {
+    "stage": ("physical_place", "stage"),
+    "field": ("physical_place", "domain"),
+    "point": ("physical_place", "transition"),
+    "area": ("physical_place", "domain"),
+    "world": ("physical_place", "domain"),
+    "setting": ("physical_place", "context"),
+    "place": ("physical_place", "situation"),
+    "position": ("physical_place", "situation"),
+    "location": ("physical_place",),
+    "space": ("physical_place", "domain"),
+    "platform": ("physical_place", "system")
+}
+
+_RA_D1_ABSTRACT = {
+    "situation", "circumstance", "stage",
+    "transition", "system", "context",
+    "domain", "process"
+}
+
+
+def _ra_d1_semantic_candidates(token, word):
+
+    lemma = token.lemma_.lower()
+
+    if word == "when":
+
+        if lemma in TIME_NOUNS:
+            return ["time"], "temporal_lexicon"
+
+        if token.ent_type_ in {"DATE", "TIME"}:
+            return ["time"], "temporal_entity"
+
+        if lemma in _RA_D1_TYPES["event"]:
+            return ["event"], "event_lexicon"
+
+        return ["unknown"], "insufficient_evidence"
+
+    if word == "why":
+
+        if lemma in REASON_NOUNS:
+            return ["reason"], "reason_lexicon"
+
+        return ["unknown"], "insufficient_evidence"
+
+    if word != "where":
+        return ["unknown"], "unsupported_relative_word"
+
+    if token.ent_type_ in {"GPE", "LOC", "FAC"}:
+        return ["physical_place"], "location_entity"
+
+    if lemma in _RA_D1_POLYSEMY:
+        return list(_RA_D1_POLYSEMY[lemma]), "polysemous_lexicon"
+
+    matches = [
+        category
+        for category, words in _RA_D1_TYPES.items()
+        if lemma in words
+    ]
+
+    if matches:
+        return matches, "semantic_lexicon"
+
+    return ["unknown"], "insufficient_evidence"
+
+
+def _ra_d1_classify(token, word):
+
+    candidates, evidence = _ra_d1_semantic_candidates(
+        token, word
+    )
+
+    if len(candidates) > 1:
+
+        semantic_type = "ambiguous"
+        certainty = "ambiguous"
+
+    elif candidates[0] == "unknown":
+
+        semantic_type = "unknown"
+        certainty = "unknown"
+
+    else:
+
+        semantic_type = candidates[0]
+        certainty = "candidate"
+
+    if semantic_type in _RA_D1_ABSTRACT:
+        abstract = True
+
+    elif semantic_type == "physical_place":
+        abstract = False
+
+    else:
+        abstract = None
+
+    return {
+        "semanticType": semantic_type,
+        "semanticTypeCandidates": candidates,
+        "semanticCertainty": certainty,
+        "abstractAntecedent": abstract,
+        "semanticEvidence": evidence
+    }
+
+
+_ra_d1_previous_analyze = analyze_relative_adverbs
+
+
+def analyze_relative_adverbs(sent):
+
+    results = _ra_d1_previous_analyze(sent)
+
+    for record in results:
+
+        preferred = record.get("antecedentPreferred")
+
+        if not preferred:
+            preferred = record["antecedent"]
+
+        index = preferred["headTokenIndex"]
+
+        if not 0 <= index < len(sent):
+            raise ValueError("Invalid semantic antecedent index")
+
+        token = sent[index]
+
+        word = record["relativeWord"].lower()
+
+        semantic = _ra_d1_classify(token, word)
+
+        record.update(semantic)
+
+        record["semanticAntecedentTokenIndex"] = index
+
+    return results
+
+
+RELATIVE_ADVERB_RULE_VERSION = "4.3.3d1"
+
+# ============================================================
+# 4.3.3d2 - Contextual semantic resolution
+# ============================================================
+
+_RA_D2_BASE_ANALYZER = analyze_relative_adverbs
+
+_RA_D2_MIN_SCORE = 4
+_RA_D2_MIN_MARGIN = 3
+
+
+_RA_D2_RULES = {
+    "stage": {
+        "physical_place": {
+            "nouns": {
+                "actor", "actress", "audience",
+                "dancer", "singer", "performer",
+                "curtain", "spotlight", "theater",
+                "theatre"
+            },
+            "verbs": {
+                "perform", "dance", "sing"
+            },
+            "modifiers": {
+                "wooden", "outdoor", "indoor",
+                "raised", "large", "enormous"
+            }
+        },
+        "stage": {
+            "nouns": {
+                "change", "development", "progress",
+                "discussion", "decision", "planning",
+                "growth", "transition", "research"
+            },
+            "verbs": {
+                "develop", "progress", "evolve"
+            },
+            "modifiers": {
+                "early", "late", "initial", "final",
+                "critical", "developmental",
+                "advanced", "intermediate"
+            }
+        }
+    },
+
+    "field": {
+        "physical_place": {
+            "nouns": {
+                "grass", "soil", "crop", "wheat",
+                "corn", "farmer", "cattle", "sheep",
+                "flower", "tractor", "meadow"
+            },
+            "verbs": {
+                "harvest", "graze", "plow", "plough",
+                "cultivate"
+            },
+            "modifiers": {
+                "grassy", "green", "muddy",
+                "open", "agricultural"
+            }
+        },
+        "domain": {
+            "nouns": {
+                "physics", "mathematics", "science",
+                "research", "engineering", "medicine",
+                "education", "technology", "economics",
+                "knowledge", "expertise", "accuracy",
+                "innovation", "discipline", "biology",
+                "chemistry", "psychology"
+            },
+            "verbs": {
+                "specialize", "investigate",
+                "research", "analyze", "analyse"
+            },
+            "modifiers": {
+                "academic", "scientific",
+                "professional", "technical",
+                "medical", "specialized"
+            }
+        }
+    },
+
+    "point": {
+        "physical_place": {
+            "nouns": {
+                "road", "river", "path", "bridge",
+                "intersection", "coordinate",
+                "boundary", "location", "map"
+            },
+            "verbs": {
+                "intersect", "cross", "converge"
+            },
+            "modifiers": {
+                "geographical", "geographic",
+                "spatial", "central"
+            }
+        },
+        "transition": {
+            "nouns": {
+                "decision", "change", "cooperation",
+                "reality", "development", "progress",
+                "agreement", "crisis", "transition",
+                "discussion"
+            },
+            "verbs": {
+                "decide", "accept", "realize",
+                "realise", "recognize", "recognise"
+            },
+            "modifiers": {
+                "critical", "decisive", "turning",
+                "crucial"
+            }
+        }
+    },
+
+    "area": {
+        "physical_place": {
+            "nouns": {
+                "house", "building", "road",
+                "river", "forest", "land",
+                "resident", "village", "flood",
+                "soil", "coast"
+            },
+            "verbs": {
+                "flood", "evacuate", "inhabit"
+            },
+            "modifiers": {
+                "urban", "rural", "coastal",
+                "residential", "geographical",
+                "geographic"
+            }
+        },
+        "domain": {
+            "nouns": {
+                "research", "education", "science",
+                "technology", "innovation",
+                "knowledge", "expertise", "policy",
+                "study", "engineering"
+            },
+            "verbs": {
+                "research", "investigate",
+                "specialize"
+            },
+            "modifiers": {
+                "academic", "scientific",
+                "technical", "theoretical"
+            }
+        }
+    },
+
+    "world": {
+        "physical_place": {
+            "nouns": {
+                "planet", "continent", "ocean",
+                "gravity", "surface", "orbit"
+            },
+            "verbs": {
+                "orbit", "rotate"
+            },
+            "modifiers": {
+                "physical", "terrestrial"
+            }
+        },
+        "domain": {
+            "nouns": {
+                "technology", "society", "culture",
+                "economy", "information", "business",
+                "communication", "innovation",
+                "politics", "fashion"
+            },
+            "verbs": {
+                "innovate", "communicate"
+            },
+            "modifiers": {
+                "digital", "modern", "virtual",
+                "professional", "financial"
+            }
+        }
+    },
+
+    "setting": {
+        "physical_place": {
+            "nouns": {
+                "garden", "mountain", "river",
+                "forest", "landscape", "building"
+            },
+            "verbs": {
+                "surround", "overlook"
+            },
+            "modifiers": {
+                "outdoor", "indoor", "rural",
+                "natural", "geographical"
+            }
+        },
+        "context": {
+            "nouns": {
+                "communication", "conversation",
+                "education", "discussion",
+                "behavior", "behaviour",
+                "interaction", "language"
+            },
+            "verbs": {
+                "communicate", "interact"
+            },
+            "modifiers": {
+                "social", "academic", "formal",
+                "informal", "educational",
+                "professional", "clinical"
+            }
+        }
+    },
+
+    "place": {
+        "physical_place": {
+            "nouns": {
+                "house", "building", "road",
+                "garden", "room", "landscape"
+            },
+            "verbs": {
+                "park", "camp", "reside"
+            },
+            "modifiers": {
+                "quiet", "remote", "nearby",
+                "physical"
+            }
+        },
+        "situation": {
+            "nouns": {
+                "emotion", "relationship",
+                "confidence", "acceptance",
+                "responsibility"
+            },
+            "verbs": {
+                "accept", "cope", "recover"
+            },
+            "modifiers": {
+                "emotional", "mental",
+                "psychological"
+            }
+        }
+    },
+
+    "position": {
+        "physical_place": {
+            "nouns": {
+                "coordinate", "distance",
+                "camera", "sensor", "axis"
+            },
+            "verbs": {
+                "rotate", "align", "measure"
+            },
+            "modifiers": {
+                "vertical", "horizontal",
+                "central", "spatial"
+            }
+        },
+        "situation": {
+            "nouns": {
+                "responsibility", "authority",
+                "decision", "power", "leadership"
+            },
+            "verbs": {
+                "decide", "negotiate", "authorize"
+            },
+            "modifiers": {
+                "financial", "political",
+                "professional", "difficult"
+            }
+        }
+    },
+
+    "space": {
+        "physical_place": {
+            "nouns": {
+                "room", "wall", "floor",
+                "ceiling", "furniture"
+            },
+            "verbs": {
+                "park", "store", "measure"
+            },
+            "modifiers": {
+                "physical", "empty", "enclosed",
+                "outdoor", "indoor"
+            }
+        },
+        "domain": {
+            "nouns": {
+                "information", "idea", "creativity",
+                "communication", "innovation"
+            },
+            "verbs": {
+                "collaborate", "innovate"
+            },
+            "modifiers": {
+                "digital", "virtual", "creative",
+                "conceptual"
+            }
+        }
+    },
+
+    "platform": {
+        "physical_place": {
+            "nouns": {
+                "train", "railway", "station",
+                "passenger", "track"
+            },
+            "verbs": {
+                "board", "stand", "wait"
+            },
+            "modifiers": {
+                "raised", "wooden", "railway"
+            }
+        },
+        "system": {
+            "nouns": {
+                "software", "data", "information",
+                "user", "application", "content",
+                "network"
+            },
+            "verbs": {
+                "upload", "download", "publish",
+                "collaborate"
+            },
+            "modifiers": {
+                "digital", "online", "virtual",
+                "software"
+            }
+        }
+    }
+}
+
+
+def _ra_d2_resolve(sent, record):
+
+    candidates = record["semanticTypeCandidates"]
+
+    scores = {
+        category: 0
+        for category in candidates
+    }
+
+    evidence = []
+    seen = set()
+
+    record["semanticTypeScores"] = scores
+    record["semanticContextEvidence"] = evidence
+    record["semanticResolvedByContext"] = False
+    record["semanticScoreMargin"] = None
+
+    if record["semanticType"] != "ambiguous":
+        return
+
+    index = record["semanticAntecedentTokenIndex"]
+
+    head = sent[index]
+    lemma = head.lemma_.lower()
+
+    rules = _RA_D2_RULES.get(lemma)
+
+    if not rules:
+        return
+
+    clause_indices = set(
+        record["clauseTokenIndices"]
+    )
+
+    clause_tokens = [
+        sent[i]
+        for i in sorted(clause_indices)
+    ]
+
+    def add(category, points, token, reason):
+
+        if category not in scores:
+            return
+
+        key = (
+            category,
+            token.i,
+            reason
+        )
+
+        if key in seen:
+            return
+
+        seen.add(key)
+
+        scores[category] += points
+
+        evidence.append({
+            "semanticType": category,
+            "text": token.text,
+            "tokenIndex": token.i - sent.start,
+            "points": points,
+            "reason": reason
+        })
+
+    for category, rule in rules.items():
+
+        if category not in scores:
+            continue
+
+        # Direct nominal modifiers
+
+        for child in head.children:
+
+            if child.dep_ not in {
+                "amod", "compound", "nmod"
+            }:
+                continue
+
+            if child.lemma_.lower() in rule["modifiers"]:
+
+                add(
+                    category, 4, child,
+                    "antecedent_modifier"
+                )
+
+        # Evidence inside the relative clause
+
+        for token in clause_tokens:
+
+            word = token.lemma_.lower()
+
+            if (
+                token.pos_ in {"NOUN", "PROPN"}
+                and word in rule["nouns"]
+            ):
+
+                add(
+                    category, 3, token,
+                    "relative_clause_noun"
+                )
+
+            elif (
+                token.pos_ in {"VERB", "AUX"}
+                and word in rule["verbs"]
+            ):
+
+                add(
+                    category, 2, token,
+                    "relative_clause_verb"
+                )
+
+        # Main-clause predicate and subject complement
+
+        if head.dep_ in {
+            "nsubj", "nsubjpass", "attr"
+        }:
+
+            parent = head.head
+
+            if parent.i != head.i:
+
+                if (
+                    parent.lemma_.lower()
+                    in rule["verbs"]
+                ):
+
+                    add(
+                        category, 4, parent,
+                        "main_predicate"
+                    )
+
+                for child in parent.children:
+
+                    if child.i == head.i:
+                        continue
+
+                    if (
+                        child.i - sent.start
+                        in clause_indices
+                    ):
+                        continue
+
+                    word = child.lemma_.lower()
+
+                    if (
+                        child.dep_ in {
+                            "nsubj", "nsubjpass",
+                            "attr"
+                        }
+                        and word in rule["nouns"]
+                    ):
+
+                        add(
+                            category, 4, child,
+                            "copular_subject_or_complement"
+                        )
+
+                    elif (
+                        child.dep_ in {"acomp", "oprd"}
+                        and word in rule["modifiers"]
+                    ):
+
+                        add(
+                            category, 4, child,
+                            "main_predicate_complement"
+                        )
+
+                    elif (
+                        child.dep_ in {"prep", "agent"}
+                    ):
+
+                        for obj in child.children:
+
+                            if (
+                                obj.dep_ == "pobj"
+                                and obj.lemma_.lower()
+                                in rule["nouns"]
+                            ):
+
+                                add(
+                                    category, 4, obj,
+                                    "main_predicate_prepositional_object"
+                                )
+
+    # Construction-specific evidence
+
+    parent = head.head
+    parent_lemma = parent.lemma_.lower()
+
+    if lemma in {"stage", "point"}:
+
+        category = (
+            "stage" if lemma == "stage"
+            else "transition"
+        )
+
+        if (
+            head.dep_ in {"dobj", "obj", "attr"}
+            and parent_lemma in {
+                "reach", "enter", "approach"
+            }
+        ):
+
+            # Reach can also describe physical movement.
+            # Therefore this is weak evidence by itself.
+
+            add(
+                category, 2, parent,
+                "progression_construction"
+            )
+
+        elif (
+            lemma == "point"
+            and parent_lemma == "come"
+            and head.dep_ in {
+                "nsubj", "attr", "dobj"
+            }
+        ):
+
+            add(
+                category, 4, parent,
+                "there_comes_a_point"
+            )
+
+    # Distinguish literal play from play a role.
+
+    if lemma in {"field", "area"}:
+
+        for token in clause_tokens:
+
+            if token.lemma_.lower() != "play":
+                continue
+
+            objects = [
+                child
+                for child in token.children
+                if child.dep_ in {"dobj", "obj"}
+            ]
+
+            if any(
+                obj.lemma_.lower() == "role"
+                for obj in objects
+            ):
+
+                add(
+                    "domain", 4, token,
+                    "play_a_role"
+                )
+
+    # Physical intersection
+
+    if lemma == "point":
+
+        for token in clause_tokens:
+
+            if token.lemma_.lower() != "meet":
+                continue
+
+            subjects = [
+                child
+                for child in token.children
+                if child.dep_ in {"nsubj", "nsubjpass"}
+            ]
+
+            if any(
+                child.lemma_.lower() in {
+                    "road", "river", "path",
+                    "line", "boundary"
+                }
+                for child in subjects
+            ):
+
+                add(
+                    "physical_place", 4, token,
+                    "physical_intersection"
+                )
+
+    # Research-oriented context
+
+    if lemma in {"field", "area"}:
+
+        for token in clause_tokens:
+
+            if token.lemma_.lower() != "research":
+                continue
+
+            if token.pos_ != "NOUN":
+                continue
+
+            if any(
+                child.lemma_.lower() in {
+                    "further", "more", "additional"
+                }
+                for child in token.children
+            ):
+
+                add(
+                    "domain", 4, token,
+                    "further_research"
+                )
+
+    # Rank the available semantic interpretations.
+
+    ranked = sorted(
+        scores.items(),
+        key=lambda item: -item[1]
+    )
+
+    if len(ranked) < 2:
+        return
+
+    best_type, best_score = ranked[0]
+    second_score = ranked[1][1]
+
+    margin = best_score - second_score
+
+    record["semanticScoreMargin"] = margin
+
+    if (
+        best_score < _RA_D2_MIN_SCORE
+        or margin < _RA_D2_MIN_MARGIN
+    ):
+        return
+
+    record["semanticType"] = best_type
+    record["semanticCertainty"] = "candidate"
+    record["semanticEvidence"] = "contextual_rules"
+    record["semanticResolvedByContext"] = True
+
+    if best_type in _RA_D1_ABSTRACT:
+
+        record["abstractAntecedent"] = True
+
+    elif best_type == "physical_place":
+
+        record["abstractAntecedent"] = False
+
+    else:
+
+        record["abstractAntecedent"] = None
+
+
+def analyze_relative_adverbs(sent):
+
+    results = _RA_D2_BASE_ANALYZER(sent)
+
+    for record in results:
+
+        _ra_d2_resolve(sent, record)
+
+    return results
+
+
+RELATIVE_ADVERB_RULE_VERSION = "4.3.3d2"
+
+# ============================================================
+# 4.3.3d3: Predicate-antecedent semantic compatibility
+# ============================================================
+
+_RA_D3_BASE_ANALYZER = analyze_relative_adverbs
+
+_RA_D3_RESIDENTIAL = {
+    "house", "home", "apartment", "flat",
+    "village", "town", "city", "country",
+    "neighborhood", "neighbourhood", "district"
+}
+
+_RA_D3_WATER = {
+    "river", "lake", "sea", "ocean",
+    "pond", "pool", "bay", "beach",
+    "coast", "shore", "stream", "canal"
+}
+
+_RA_D3_TERRAIN = {
+    "mountain", "hill", "forest",
+    "valley", "desert", "field"
+}
+
+_RA_D3_EDUCATION = {
+    "school", "university", "college",
+    "library", "academy", "classroom",
+    "campus", "laboratory", "institute"
+}
+
+_RA_D3_WORKPLACE = {
+    "office", "factory", "company",
+    "hospital", "building", "shop",
+    "store", "laboratory", "restaurant",
+    "hotel", "farm", "school", "university",
+    "workshop", "clinic"
+}
+
+_RA_D3_PERFORMANCE = {
+    "stage", "theater", "theatre",
+    "hall", "auditorium", "arena",
+    "stadium", "venue"
+}
+
+_RA_D3_BIRTHPLACE = {
+    "hospital", "clinic", "house", "home",
+    "town", "city", "village", "country"
+}
+
+_RA_D3_EXTRA_PLACES = {
+    "university", "college", "academy",
+    "theater", "theatre", "auditorium",
+    "arena", "stadium", "venue",
+    "lake", "pond", "pool", "bay",
+    "stream", "canal", "clinic",
+    "workshop", "apartment", "classroom"
+}
+
+
+def _ra_d3_predicate_key(token, allowed):
+
+    lemma = token.lemma_.lower()
+
+    particles = sorted(
+        [
+            c for c in token.children
+            if c.dep_ == "prt" and c.i in allowed
+        ],
+        key=lambda t: t.i
+    )
+
+    passive = any(
+        c.dep_ == "auxpass" and c.i in allowed
+        for c in token.children
+    )
+
+    if token.lower_ == "born" and passive:
+        return "be born", True
+
+    if particles:
+        lemma += " " + " ".join(
+            c.lower_ for c in particles
+        )
+
+    return lemma, passive
+
+
+def _ra_d3_predicates(sent, record):
+
+    indices = set(record["clauseTokenIndices"])
+    allowed = {sent.start + i for i in indices}
+
+    selected = {}
+
+    items = list(record.get("governorCandidates", []))
+    items += record.get("sharedPredicates", [])
+
+    items.append({
+        "tokenIndex": record["governorTokenIndex"]
+    })
+
+    for item in items:
+
+        idx = item["tokenIndex"]
+
+        if idx not in indices:
+            continue
+
+        token = sent[idx]
+
+        key, passive = _ra_d3_predicate_key(
+            token, allowed
+        )
+
+        selected[idx] = {
+            "text": token.text,
+            "tokenIndex": idx,
+            "lemma": token.lemma_.lower(),
+            "predicate": key,
+            "passive": passive
+        }
+
+    return [
+        selected[i] for i in sorted(selected)
+    ]
+
+
+def _ra_d3_single_score(head, predicate):
+
+    lemma = head.lemma_.lower()
+    key = predicate["predicate"]
+
+    if key in {"live", "grow up", "reside", "stay"}:
+
+        if lemma in _RA_D3_RESIDENTIAL:
+            return 4, "residential_location"
+
+        if lemma in {"sea", "ocean", "river", "lake"}:
+            return -3, "less_typical_residential_location"
+
+        if lemma in _RA_D3_TERRAIN:
+            return 0, "possible_residential_region"
+
+    elif key in {"swim", "sail", "fish", "surf", "dive"}:
+
+        if lemma in _RA_D3_WATER:
+            return 4, "water_activity_location"
+
+    elif key in {"study", "teach", "educate", "graduate"}:
+
+        if lemma in _RA_D3_EDUCATION:
+            return 4, "educational_location"
+
+    elif key in {"work", "manufacture"}:
+
+        if lemma in _RA_D3_WORKPLACE:
+            return 4, "workplace"
+
+    elif key == "be born":
+
+        if lemma in {"hospital", "clinic"}:
+            return 4, "birth_facility"
+
+        if lemma in _RA_D3_BIRTHPLACE:
+            return 2, "birth_location"
+
+    elif key in {"perform", "act", "dance"}:
+
+        if lemma in _RA_D3_PERFORMANCE:
+            return 4, "performance_location"
+
+    elif key in {"climb", "hike"}:
+
+        if lemma in _RA_D3_TERRAIN:
+            return 4, "terrain_activity_location"
+
+    return 0, "no_specific_evidence"
+
+
+def _ra_d3_candidate_heads(sent, record, candidate):
+
+    if candidate["type"] != "coordination":
+        return [sent[candidate["headTokenIndex"]]]
+
+    coordination = record.get("antecedentCoordination")
+
+    if not coordination:
+        return []
+
+    return [
+        sent[m["headTokenIndex"]]
+        for m in coordination.get("members", [])
+    ]
+
+
+def _ra_d3_score_head(head, predicates):
+
+    evidence = []
+
+    for predicate in predicates:
+
+        score, reason = _ra_d3_single_score(
+            head, predicate
+        )
+
+        if score == 0:
+            continue
+
+        evidence.append({
+            "antecedent": head.text,
+            "predicate": predicate["predicate"],
+            "predicateTokenIndex": predicate["tokenIndex"],
+            "score": score,
+            "reason": reason
+        })
+
+    positive = [
+        e["score"] for e in evidence
+        if e["score"] > 0
+    ]
+
+    negative = [
+        e["score"] for e in evidence
+        if e["score"] < 0
+    ]
+
+    # Do not accumulate repeated or correlated evidence.
+    if positive and negative:
+        score = 0
+    elif positive:
+        score = max(positive)
+    elif negative:
+        score = min(negative)
+    else:
+        score = 0
+
+    return score, evidence
+
+
+def _ra_d3_evaluate_candidate(
+    sent, record, candidate, predicates
+):
+
+    result = dict(candidate)
+
+    heads = _ra_d3_candidate_heads(
+        sent, record, candidate
+    )
+
+    evidence = []
+    scores = []
+
+    if record["relativeWord"].lower() == "where":
+
+        for head in heads:
+
+            score, items = _ra_d3_score_head(
+                head, predicates
+            )
+
+            scores.append(score)
+            evidence.extend(items)
+
+    if not scores:
+        score = 0
+
+    elif candidate["type"] == "coordination":
+        score = min(scores)
+
+    else:
+        score = scores[0]
+
+    base_score = candidate["score"]
+    semantic_adjustment = 0
+
+    if (
+        record["relativeWord"].lower() == "where"
+        and heads
+        and candidate["semanticCompatibility"] == "unknown"
+        and all(
+            h.lemma_.lower() in _RA_D3_EXTRA_PLACES
+            for h in heads
+        )
+    ):
+
+        semantic_adjustment = 6
+
+        result["contextSemanticCompatibility"] = "match"
+
+        evidence.append({
+            "reason": "expanded_location_lexicon",
+            "score": semantic_adjustment
+        })
+
+    else:
+
+        result["contextSemanticCompatibility"] = (
+            candidate["semanticCompatibility"]
+        )
+
+    if score > 0:
+        compatibility = "supported"
+
+    elif score < 0:
+        compatibility = "less_typical"
+
+    else:
+        compatibility = "neutral"
+
+    result.update({
+        "predicateSemanticCompatibility": compatibility,
+        "predicateSemanticScore": score,
+        "predicateSemanticEvidence": evidence,
+        "contextBaseScore": base_score + semantic_adjustment,
+        "contextScore": base_score + semantic_adjustment + score
+    })
+
+    return result
+
+
+def _ra_d3_enrich(sent, record):
+
+    predicates = _ra_d3_predicates(sent, record)
+
+    candidates = [
+        _ra_d3_evaluate_candidate(
+            sent, record, c, predicates
+        )
+        for c in record.get("antecedentCandidates", [])
+    ]
+
+    candidates.sort(
+        key=lambda c: (
+            -c["contextScore"],
+            -int(c["directAttachment"]),
+            c["headTokenIndex"]
+        )
+    )
+
+    viable = [
+        c for c in candidates
+        if c["contextSemanticCompatibility"] != "unlikely"
+    ]
+
+    conflict = bool(candidates and not viable)
+
+    if not viable:
+        viable = candidates[:]
+
+    preferred = viable[0] if viable else None
+
+    margin = None
+    resolved = False
+
+    if len(viable) >= 2:
+
+        margin = (
+            viable[0]["contextScore"]
+            - viable[1]["contextScore"]
+        )
+
+        resolved = (
+            margin >= 4
+            and not conflict
+            and (
+                viable[0]["predicateSemanticScore"]
+                != viable[1]["predicateSemanticScore"]
+            )
+        )
+
+    if conflict:
+        ambiguity = "semantic_conflict"
+
+    elif len(viable) <= 1:
+        ambiguity = "single_candidate"
+
+    elif resolved:
+        ambiguity = "context_preferred"
+
+    else:
+        ambiguity = "possible"
+
+    record.update({
+        "semanticPredicateCandidates": predicates,
+        "antecedentContextCandidates": candidates,
+        "antecedentContextViableCandidates": viable,
+        "antecedentContextPreferred": preferred,
+        "antecedentContextMargin": margin,
+        "antecedentContextResolved": resolved,
+        "antecedentContextAmbiguity": ambiguity,
+        "antecedentContextSemanticConflict": conflict
+    })
+
+    return record
+
+
+def analyze_relative_adverbs(sent):
+
+    records = _RA_D3_BASE_ANALYZER(sent)
+
+    return [
+        _ra_d3_enrich(sent, record)
+        for record in records
+    ]
+
+
+RELATIVE_ADVERB_RULE_VERSION = "4.3.3d3"
