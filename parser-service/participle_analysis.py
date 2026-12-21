@@ -1,5 +1,5 @@
 
-PARTICIPLE_RULE_VERSION = "4.2.2a"
+PARTICIPLE_RULE_VERSION = "4.2.3d"
 
 SUBJECT_DEPS = {"nsubj", "nsubjpass", "csubj", "csubjpass"}
 
@@ -443,6 +443,357 @@ def participle_semantics(head, kind, recovered):
     }
 
 
+
+INTRANSITIVE_PAST_PARTICIPLES = {
+    "fallen": "theme",
+    "risen": "theme",
+    "arrived": "theme",
+    "departed": "theme",
+    "vanished": "theme",
+    "escaped": "theme",
+    "expired": "theme",
+    "elapsed": "theme",
+    "retired": "unknown",
+    "died": "theme"
+}
+
+
+def participle_voice(head, predicate, recovered=None):
+    auxiliaries = [
+        t for t in head.children
+        if t.dep_ in {"aux", "auxpass"}
+        and (
+            recovered is None
+            or t.i != recovered.i
+        )
+    ]
+
+    passive_aux = any(
+        t.dep_ == "auxpass"
+        for t in auxiliaries
+    )
+
+    passive_be = (
+        head.tag_ == "VBN"
+        and any(
+            t.lemma_.lower() in {"be", "get"}
+            for t in auxiliaries
+        )
+    )
+
+    perfect_aux = any(
+        t.dep_ == "aux"
+        and t.tag_ == "VBG"
+        and (
+            t.lemma_.lower() == "have"
+            or t.lower_ == "having"
+        )
+        for t in auxiliaries
+    )
+
+    by_agent = any(
+        t.lower_ == "by"
+        and t.dep_ == "agent"
+        for t in head.children
+    )
+
+    voice = "unknown"
+    certainty = "unknown"
+    evidence = "insufficient_evidence"
+    subject_role = "unknown"
+
+    if passive_aux or passive_be:
+        voice = "passive"
+        certainty = "high"
+        evidence = "passive_auxiliary"
+        subject_role = "patient"
+
+    elif by_agent and head.tag_ == "VBN":
+        voice = "passive"
+        certainty = "high"
+        evidence = "by_agent"
+        subject_role = "patient"
+
+    elif perfect_aux:
+        voice = "active"
+        certainty = "high"
+        evidence = "perfect_auxiliary"
+
+    elif head.lower_ in INTRANSITIVE_PAST_PARTICIPLES:
+        voice = "active"
+        certainty = "candidate"
+        evidence = "intransitive_past_participle"
+        subject_role = INTRANSITIVE_PAST_PARTICIPLES[
+            head.lower_
+        ]
+
+    elif head.pos_ == "ADJ":
+        voice = "unknown"
+        certainty = "unknown"
+        evidence = "adjectival_participle"
+
+    elif head.tag_ == "VBG":
+        voice = "active"
+        certainty = "high"
+        evidence = "present_participle"
+
+    elif head.tag_ == "VBN":
+        voice = "passive"
+        certainty = "candidate"
+        evidence = "past_participle"
+        subject_role = "patient"
+
+    return {
+        "voice": voice,
+        "voiceCertainty": certainty,
+        "voiceEvidence": evidence,
+        "semanticSubjectRole": subject_role
+    }
+
+
+
+def participle_aspect(head, predicate, recovered=None):
+    selected = {t.i for t in predicate}
+
+    auxiliaries = [
+        t for t in head.children
+        if t.dep_ in {"aux", "auxpass"}
+        and t.i in selected
+        and (
+            recovered is None
+            or t.i != recovered.i
+        )
+    ]
+
+    perfect = any(
+        t.dep_ == "aux"
+        and t.tag_ == "VBG"
+        and (
+            t.lower_ == "having"
+            or t.lemma_.lower() == "have"
+        )
+        for t in auxiliaries
+    )
+
+    progressive = (
+        head.tag_ == "VBG"
+        and any(
+            t.lower_ in {"been", "being", "be"}
+            or t.lemma_.lower() == "be"
+            for t in auxiliaries
+        )
+    ) or (
+        head.tag_ == "VBN"
+        and any(
+            t.lower_ == "being"
+            and t.dep_ in {"aux", "auxpass"}
+            for t in auxiliaries
+        )
+    )
+
+    negative = any(
+        t.lower_ in {"not", "n't", "never"}
+        and t.dep_ in {"neg", "advmod"}
+        and t.i in selected
+        for t in head.children
+    ) or any(
+        t.lower_ in {"not", "n't", "never"}
+        and t.dep_ in {"neg", "advmod"}
+        and t.i in selected
+        for aux in auxiliaries
+        for t in aux.children
+    )
+
+    if perfect and progressive:
+        aspect = "perfect_progressive"
+    elif perfect:
+        aspect = "perfect"
+    elif progressive:
+        aspect = "progressive"
+    else:
+        aspect = "simple"
+
+    return {
+        "perfect": perfect,
+        "negative": negative,
+        "progressive": progressive,
+        "aspect": aspect
+    }
+
+
+
+TEMPORAL_CLAUSE_KINDS = {
+    "participial_clause",
+    "absolute_construction",
+    "with_construction",
+    "conjunction_participle"
+}
+
+
+def participle_temporal(head, kind, aspect):
+    relation = "unknown"
+    certainty = "unknown"
+    evidence = "insufficient_evidence"
+
+    if kind not in TEMPORAL_CLAUSE_KINDS:
+        evidence = "outside_temporal_scope"
+
+    elif aspect["perfect"]:
+        relation = "prior"
+        certainty = "candidate"
+        evidence = "perfect_aspect"
+
+    elif kind == "with_construction":
+        relation = "simultaneous"
+        certainty = "candidate"
+        evidence = "with_construction"
+
+    elif (
+        head.lemma_.lower() == "permit"
+        or head.lower_ == "permitting"
+    ) and kind == "absolute_construction":
+        evidence = "conditional_absolute"
+
+    elif any(
+        t.lower_ in {"if", "unless", "although", "though"}
+        and t.dep_ in {"mark", "advmod"}
+        for t in head.children
+    ):
+        evidence = "non_temporal_conjunction"
+
+    elif any(
+        t.lower_ == "while"
+        and t.dep_ in {"mark", "advmod"}
+        for t in head.children
+    ):
+        relation = "simultaneous"
+        certainty = "high"
+        evidence = "while_conjunction"
+
+    elif aspect["progressive"]:
+        relation = "simultaneous"
+        certainty = "candidate"
+        evidence = "progressive_aspect"
+
+    elif (
+        head.tag_ == "VBG"
+        and head.i < head.head.i
+    ):
+        relation = "simultaneous"
+        certainty = "candidate"
+        evidence = "initial_present_participle"
+
+    return {
+        "temporalRelation": relation,
+        "temporalCertainty": certainty,
+        "temporalEvidence": evidence
+    }
+
+
+
+PARTICIPLE_MEANING_MARKERS = {
+    "when": ["time"],
+    "while": ["time", "accompanying"],
+    "whenever": ["time"],
+    "once": ["time"],
+    "if": ["condition"],
+    "unless": ["condition"],
+    "although": ["concession"],
+    "though": ["concession"]
+}
+
+REASON_PARTICIPLES = {
+    "know", "feel", "realize", "believe",
+    "understand", "fear", "want", "need",
+    "lack", "recognize", "remember"
+}
+
+RESULT_PARTICIPLES = {
+    "break", "cause", "damage", "destroy",
+    "kill", "injure", "result", "leave"
+}
+
+
+def participle_meaning(head, kind, aspect, temporal):
+    candidates = []
+
+    def add(meaning, certainty, evidence):
+        if not any(
+            c["kind"] == meaning for c in candidates
+        ):
+            candidates.append({
+                "kind": meaning,
+                "certainty": certainty,
+                "evidence": evidence
+            })
+
+    if kind == "idiomatic_participle":
+        add("discourse", "high", "idiomatic_expression")
+        return {"meaningCandidates": candidates}
+
+    if kind not in TEMPORAL_CLAUSE_KINDS:
+        return {"meaningCandidates": candidates}
+
+    markers = [
+        t.lower_ for t in head.children
+        if t.dep_ in {"mark", "advmod"}
+        and t.lower_ in PARTICIPLE_MEANING_MARKERS
+    ]
+
+    if markers:
+        for marker in markers:
+            meanings = PARTICIPLE_MEANING_MARKERS[marker]
+
+            for meaning in meanings:
+                add(
+                    meaning,
+                    "high" if len(meanings) == 1 else "candidate",
+                    "explicit_conjunction:" + marker
+                )
+
+        return {"meaningCandidates": candidates}
+
+    if (
+        kind == "absolute_construction"
+        and head.lower_ == "permitting"
+    ):
+        add("condition", "candidate", "conditional_absolute")
+        return {"meaningCandidates": candidates}
+
+    if kind == "with_construction":
+        add("accompanying", "candidate", "with_construction")
+        return {"meaningCandidates": candidates}
+
+    if aspect["perfect"]:
+        add("time", "candidate", "perfect_aspect")
+        add("reason", "candidate", "possible_causal_relation")
+
+    if head.lemma_.lower() in REASON_PARTICIPLES:
+        add("reason", "candidate", "lexical_semantics")
+
+    if (
+        aspect["negative"]
+        and head.i < head.head.i
+    ):
+        add("reason", "candidate", "initial_negative_clause")
+
+    if temporal["temporalRelation"] == "simultaneous":
+        add("time", "candidate", "temporal_overlap")
+        add("accompanying", "candidate", "temporal_overlap")
+
+    if (
+        head.i > head.head.i
+        and head.tag_ == "VBG"
+        and not aspect["perfect"]
+    ):
+        if head.lemma_.lower() in RESULT_PARTICIPLES:
+            add("result", "candidate", "postposed_result_verb")
+
+        add("accompanying", "candidate", "postposed_participle")
+
+    return {"meaningCandidates": candidates}
+
+
 def analyze_participles(sent, gerunds=None):
     gerunds = gerunds or []
 
@@ -558,8 +909,28 @@ def analyze_participles(sent, gerunds=None):
         if not predicate:
             predicate = [head]
 
+        voice_analysis = participle_voice(
+            head, predicate, recovered
+        )
+
+        aspect_analysis = participle_aspect(
+            head, predicate, recovered
+        )
+
+        temporal_analysis = participle_temporal(
+            head, kind, aspect_analysis
+        )
+
+        meaning_analysis = participle_meaning(
+            head, kind, aspect_analysis, temporal_analysis
+        )
+
         results.append({
             **semantics,
+            **voice_analysis,
+            **aspect_analysis,
+            **temporal_analysis,
+            **meaning_analysis,
             "constructionText": head.doc[
                 tokens[0].i:tokens[-1].i+1
             ].text,
