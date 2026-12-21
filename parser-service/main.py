@@ -1,5 +1,6 @@
 import os
 import spacy
+from participle_analysis import analyze_participles, recovered_subject_complement
 from gerund_analysis import detect_gerunds, GERUND_OBJECT_VERBS, recovered_matrix, is_gerund_object_verb
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -424,6 +425,44 @@ def analyze_sentence(sent):
                 roles[sent.start + index] = role
                 reasons[sent.start + index] = "動名詞句の一部"
 
+    # Synchronize recovered participial complements with matrix roles.
+    participles = analyze_participles(sent, gerunds)
+    recovered_linking = recovered_subject_complement(root)
+
+    if recovered_linking is not None and matrix is None:
+        candidates = [
+            item for item in participles
+            if item["kind"] == "subject_complement"
+            and item["headToken"] == root.i - sent.start
+        ]
+
+        recovered_subjects = [
+            t for t in tokens
+            if t.dep_ in SUBJECT_DEPS
+            and t.head in {root, recovered_linking}
+        ]
+
+        if len(candidates) == 1 and len(recovered_subjects) == 1:
+            subject = recovered_subjects[0]
+
+            for token in subject.subtree:
+                if token.pos_ != "PUNCT":
+                    roles[token.i] = "S"
+                    reasons[token.i] = "Recovered matrix subject"
+
+            roles[recovered_linking.i] = "V"
+            reasons[recovered_linking.i] = "Recovered linking verb"
+
+            for index in candidates[0]["tokenIndices"]:
+                token = sent.doc[sent.start + index]
+
+                if token.pos_ != "PUNCT":
+                    roles[token.i] = "C"
+                    reasons[token.i] = "Participial subject complement"
+
+            subjects = recovered_subjects
+            pattern = "\u7b2c2\u6587\u578b (SVC)"
+
     parts = []
     prev_end = tokens[0].idx if tokens else 0
     for token in tokens:
@@ -482,6 +521,7 @@ def analyze_sentence(sent):
         "clauses": collect_clauses(sent, roles, special),
         "infinitiveSemantics": analyze_infinitive_semantics(sent, roles, special),
         "gerundAnalysis": gerunds,
+        "participleAnalysis": participles,
         "hierarchy": collect_hierarchy(sent, parts, pattern, roles, special),
         "modifierGraph": modifier_graph(sent, roles, special),
         "explanation": "S=主語、V=述語、O=目的語、C=補語、M=修飾語。色分けは依存関係ラベルに基づく候補です。従属節の内部構造も下に表示します。",
