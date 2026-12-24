@@ -1,5 +1,5 @@
-﻿from main import nlp, analyze_sentence
-from infinitive_semantics import SEMANTICS_VERSION
+from main import nlp, analyze_sentence
+from analysis.infinitive_semantics import SEMANTICS_VERSION
 
 cases = [
     # 形容詞的用法

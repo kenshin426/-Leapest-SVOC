@@ -14,7 +14,7 @@ import json
 import re
 from pathlib import Path
 
-DATA_PATH = Path(__file__).with_name("exam_style_gold.json")
+DATA_PATH = Path(__file__).resolve().parents[1] / "datasets" / "exam_style_gold.json"
 PATTERN_RE = re.compile(r"\((SVOO|SVOC|SVC|SVO|SV)\)")
 
 def extract_pattern(value):

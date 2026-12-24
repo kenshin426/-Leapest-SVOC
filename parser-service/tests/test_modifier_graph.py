@@ -1,6 +1,6 @@
 """Unit tests for modifier graph without requiring installed language models."""
 import unittest
-from modifier_graph import modifier_graph
+from analysis.modifier_graph import modifier_graph
 
 class Token:
     def __init__(self, i, text, idx, dep, head=None):
@@ -8,6 +8,8 @@ class Token:
         self.text = text
         self.idx = idx
         self.dep_ = dep
+        self.pos_ = {"ROOT": "VERB", "amod": "ADJ", "advmod": "ADV", "det": "DET", "punct": "PUNCT"}.get(dep, "NOUN")
+        self.children = []
         self.head = head or self
 
 class Sentence(list):

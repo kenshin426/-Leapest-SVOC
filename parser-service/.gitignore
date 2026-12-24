@@ -10,3 +10,42 @@ backup_infinitive_v3/
 backup_infinitive_v4/
 backup_semantics_v1/
 backup_semantics_v12/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+
+# OCR experimental outputs
+/ocr_*_202*/
+/ocr_ml_dataset_*/
+/ocr_photos/
+/ocr_photos_new/
+/ocr_*_results.zip
+
+# Evaluation logs
+/*_evaluation.txt
+/*_diagnostic.txt
+/*_regression.txt
+/*_regression.txtd
+/*_comparison.txt
+/*_ablation.txt
+/*_training.txt
+/*_generation.txt
+/ocr_*.txt
+/*_baseline.txt
+/integration_source.txt
+
+# Temporary backups
+*.bak
+/*_backup.py
+/relative_adverb_baseline_*.py
+
+
+/parser_source_cleanup.zip
+/benchmark-results.json
+/evaluation-results.json
+/evaluation-report.md
+/reports/

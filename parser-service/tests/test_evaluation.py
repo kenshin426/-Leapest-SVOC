@@ -2,9 +2,9 @@
 import json
 import unittest
 from pathlib import Path
-from evaluate import evaluate_result, summarize, extract_pattern, markdown_report
+from evaluation.evaluate import evaluate_result, summarize, extract_pattern, markdown_report
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parents[1] / "datasets"
 
 class EvaluationTests(unittest.TestCase):
     def test_pattern_regex_matches_unambiguous_suffix(self):

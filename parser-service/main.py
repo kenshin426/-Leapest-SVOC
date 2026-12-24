@@ -1,16 +1,20 @@
 import os
 import spacy
-from participle_analysis import analyze_participles, recovered_subject_complement
-from gerund_analysis import detect_gerunds, GERUND_OBJECT_VERBS, recovered_matrix, is_gerund_object_verb
+from analysis.participle_analysis import analyze_participles, recovered_subject_complement
+from analysis.gerund_analysis import detect_gerunds, GERUND_OBJECT_VERBS, recovered_matrix, is_gerund_object_verb
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from clause_analysis import collect_clauses, find_subordinate_heads, collect_hierarchy
-from modifier_graph import modifier_graph
-from clause_analysis import infinitive_kind
-from infinitive_semantics import analyze_infinitive_semantics
-from text_extraction import extract_document
+from analysis.clause_analysis import collect_clauses, find_subordinate_heads, collect_hierarchy
+from analysis.modifier_graph import modifier_graph
+from analysis.clause_analysis import infinitive_kind
+from analysis.infinitive_semantics import analyze_infinitive_semantics
+from document.text_extraction import extract_document
+from document.document_api_adapter import analyze_api_document
+from document.document_response import build_document_response
+from document.document_response import DOCUMENT_RESPONSE_RULE_VERSION
+from document.document_api_adapter import DOCUMENT_API_ADAPTER_VERSION
 
-app = FastAPI(title="Leapest SVOC Parser", version="0.6.1")
+app = FastAPI(title="Leapest SVOC Parser", version="0.7.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
 MODEL_NAME = os.getenv("SPACY_MODEL", "en_core_web_sm")
 nlp = spacy.load(MODEL_NAME)
@@ -531,7 +535,29 @@ def analyze_sentence(sent):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "engine": "spaCy (benepar optional)", "version": "0.6.1", "model": MODEL_NAME}
+
+    return {
+        "ok": True,
+        "engine": "spaCy (benepar optional)",
+        "version": "0.7.0",
+        "model": MODEL_NAME,
+        "analysisVersion": DOCUMENT_RESPONSE_RULE_VERSION,
+        "adapterVersion": DOCUMENT_API_ADAPTER_VERSION,
+        "features": {
+            "paragraphAnalysis": True,
+            "textNormalization": True,
+            "sentenceBoundaryRecovery": True,
+            "dependencyRecovery": True,
+            "interrogativeAnalysis": True,
+            "sourceLocations": True,
+            "imageExtraction": True,
+            "pdfExtraction": True,
+        },
+        "limits": {
+            "maxInputCharacters": 6000,
+            "maxReturnedSentences": 10,
+        },
+    }
 
 @app.post("/extract")
 async def extract(file: UploadFile = File(...)):
@@ -546,7 +572,7 @@ async def extract(file: UploadFile = File(...)):
 async def analyze(text: str = Form(""), file: UploadFile | None = File(None)):
     # The normal UI uses /extract first so the learner can correct OCR errors.
     # Legacy direct upload is supported for compatibility and carries warnings.
-    extracted = text.strip()
+    extracted = text
     ocr_warnings = []
     if file:
         data = await file.read()
@@ -554,19 +580,33 @@ async def analyze(text: str = Form(""), file: UploadFile | None = File(None)):
             result = extract_document(file.filename or "upload", file.content_type or "", data)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
-        extracted += "\n" + result["extractedText"]
+        if extracted:
+            extracted += "\n" + result["extractedText"]
+        else:
+            extracted = result["extractedText"]
         ocr_warnings = result["warnings"]
     if not extracted.strip():
         raise HTTPException(status_code=400, detail="英文を読み取れませんでした。")
     if len(extracted) > 6000:
         raise HTTPException(status_code=400, detail="英文は6000文字以内にしてください。")
-    doc = nlp(extracted)
-    sentences = [analyze_sentence(sent) for sent in list(doc.sents)[:10]]
+    document_result = analyze_api_document(
+        nlp,
+        extracted,
+        analyze_sentence,
+        max_sentences=10,
+    )
+    sentences = document_result["sentences"]
+    if not sentences:
+        raise HTTPException(
+            status_code=422,
+            detail="\u82f1\u6587\u306e\u69cb\u6587\u3092\u5b89\u5168\u306b\u89e3\u6790\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002",
+        )
     warnings = ocr_warnings + ["無料の統語解析モデルによる候補判定です。学校文法のSVOCと依存文法は一対一に対応しません。"]
+    warnings.extend(document_result["warnings"])
     if any(item["warning"] for item in sentences):
         warnings.append("一部の文に構造上の注意があります。各文の学習ポイントを確認してください。")
-    return {
-        "extractedText": extracted,
-        "warnings": warnings,
-        "sentences": [{k: v for k, v in item.items() if k != "warning"} for item in sentences],
-    }
+    return build_document_response(
+        extracted,
+        warnings,
+        document_result,
+    )

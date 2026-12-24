@@ -2,7 +2,7 @@
 Dependency-edge metadata for visual modifier relationships.
 """
 
-from clause_analysis import (
+from analysis.clause_analysis import (
     infinitive_kind,
     clause_label,
     clause_attachment_head,

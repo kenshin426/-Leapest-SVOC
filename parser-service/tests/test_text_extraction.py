@@ -7,7 +7,7 @@ import unittest
 
 import fitz
 from PIL import Image
-from text_extraction import extract_document, MAX_BYTES, MAX_CHARS
+from document.text_extraction import extract_document, MAX_BYTES, MAX_CHARS
 
 class ExtractionTests(unittest.TestCase):
     def test_pdf_text_layer(self):

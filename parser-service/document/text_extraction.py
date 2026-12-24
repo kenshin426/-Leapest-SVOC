@@ -4,9 +4,8 @@ Never infer or silently repair uncertain source text. Users correct extraction
 before sending it to the grammar parser.
 """
 import io
-import statistics
 import fitz
-import pytesseract
+from ocr.ocr_quality import recognize_image
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 MAX_BYTES = 8 * 1024 * 1024
@@ -25,34 +24,10 @@ def _validate(data, mime, name):
         raise ValueError("PNG・JPEG・WebP・PDFのみ対応しています。")
 
 
+
 def _ocr_image(image):
-    # Work on a copy to avoid modification of the original.
     Image.MAX_IMAGE_PIXELS = MAX_PIXELS
-    image = ImageOps.exif_transpose(image)
-    w, h = image.size
-    if w * h > MAX_PIXELS:
-        raise ValueError("画像の解像度が高すぎます。")
-    if w < 1100:
-        ratio = min(2.0, 1100 / max(w, 1))
-        image = image.resize((int(w * ratio), int(h * ratio)))
-    image = ImageOps.autocontrast(ImageOps.grayscale(image))
-    result = pytesseract.image_to_data(image, lang="eng", config="--psm 3", output_type=pytesseract.Output.DICT)
-    words = []
-    confidences = []
-    for value, confidence in zip(result["text"], result["conf"]):
-        word = value.strip()
-        if not word:
-            continue
-        words.append(word)
-        try:
-            score = float(confidence)
-            if score >= 0:
-                confidences.append(score)
-        except (ValueError, TypeError):
-            pass
-    return pytesseract.image_to_string(image, lang="eng").strip(), (
-        round(statistics.mean(confidences), 1) if confidences else None
-    )
+    return recognize_image(image)
 
 
 def extract_document(name, mime, data):
@@ -72,6 +47,7 @@ def extract_document(name, mime, data):
                     text = page.get_text("text", sort=True).strip()
                     method = "PDFテキスト抽出"
                     confidence = None
+                    ocr_warnings = []
                     if len(text) < 15:
                         # Rasterize only when the page has no meaningful text layer.
                         if page.rect.width * page.rect.height > 2_000_000:
@@ -79,21 +55,47 @@ def extract_document(name, mime, data):
                         else:
                             pix = page.get_pixmap(matrix=fitz.Matrix(1.7, 1.7), alpha=False)
                             image = Image.open(io.BytesIO(pix.tobytes("png")))
-                            text, confidence = _ocr_image(image)
+                            ocr = _ocr_image(image)
+                            text = ocr["text"]
+                            confidence = ocr["confidence"]
+                            ocr_warnings = ocr["warnings"]
                             method = "OCR"
-                    pages.append({"page": index + 1, "text": text, "method": method, "ocrConfidence": confidence})
+                    pages.append({"page": index + 1, "text": text, "method": method, "ocrConfidence": confidence, "ocrWarnings": ocr_warnings})
             finally:
                 doc.close()
         else:
             with Image.open(io.BytesIO(data)) as image:
-                text, confidence = _ocr_image(image)
-            pages.append({"page": 1, "text": text, "method": "OCR", "ocrConfidence": confidence})
+                ocr = _ocr_image(image)
+                text = ocr["text"]
+                confidence = ocr["confidence"]
+                ocr_warnings = ocr["warnings"]
+            pages.append({"page": 1, "text": text, "method": "OCR", "ocrConfidence": confidence, "ocrWarnings": ocr_warnings})
     except ValueError:
         raise
     except (UnidentifiedImageError, RuntimeError, OSError) as exc:
         raise ValueError("ファイルを読み取れません。破損・形式・画質を確認してください。") from exc
 
     for page in pages:
+        if "ocr_candidates_disagree" in page["ocrWarnings"]:
+            warnings.append(
+                f'{page["page"]}'
+                '\u30da\u30fc\u30b8\u76ee\u306fOCR\u306e'
+                '\u8a8d\u8b58\u5019\u88dc\u304c\u4e00\u81f4'
+                '\u3057\u307e\u305b\u3093\u3002'
+                '\u539f\u6587\u3092\u78ba\u8a8d'
+                '\u3057\u3066\u304f\u3060\u3055\u3044\u3002'
+            )
+        if "ocr_ambiguous_vertical_bar" in page["ocrWarnings"]:
+            warnings.append(
+                f'{page["page"]}'
+                '\u30da\u30fc\u30b8\u76ee\u306b'
+                '\u7e26\u68d2\u3068\u82f1\u5b57\u306e'
+                '\u8aa4\u8a8d\u8b58\u306e'
+                '\u53ef\u80fd\u6027\u304c'
+                '\u3042\u308a\u307e\u3059\u3002'
+                '\u539f\u6587\u3092\u78ba\u8a8d'
+                '\u3057\u3066\u304f\u3060\u3055\u3044\u3002'
+            )
         if not page["text"]:
             warnings.append(f'{page["page"]}ページ目から文字を読み取れませんでした。')
         if page["ocrConfidence"] is not None and page["ocrConfidence"] < 75:

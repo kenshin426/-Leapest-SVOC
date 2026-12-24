@@ -8,7 +8,7 @@ from pathlib import Path
 from main import nlp, analyze_sentence
 
 def main():
-    cases=json.loads((Path(__file__).parent / "subordinate_clauses.json").read_text(encoding="utf8"))
+    cases=json.loads((Path(__file__).resolve().parents[1] / "datasets" / "subordinate_clauses.json").read_text(encoding="utf8"))
     passed=0
     for case in cases:
         doc=nlp(case["english"])

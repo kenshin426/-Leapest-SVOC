@@ -1,4 +1,4 @@
-from clause_analysis import (
+from analysis.clause_analysis import (
     is_to_infinitive,
     infinitive_kind,
     SUBJECT_DEPS,

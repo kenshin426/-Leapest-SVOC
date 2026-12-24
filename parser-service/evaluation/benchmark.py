@@ -14,7 +14,7 @@ def label(pattern: str) -> str | None:
     return match.group(1) if match else None
 
 def run():
-    fixtures = json.loads((Path(__file__).parent / "basic_five_patterns.json").read_text(encoding="utf8"))
+    fixtures = json.loads((Path(__file__).resolve().parents[1] / "datasets" / "basic_five_patterns.json").read_text(encoding="utf8"))
     checked = 0
     passed = 0
     rows = []
@@ -30,7 +30,7 @@ def run():
         rows.append({"sentence": row["english"], "expected": row["pattern"], "predicted": predicted, "status": status, "parts": result["parts"]})
         print(f'{status:6} expected={row["pattern"]:4} predicted={str(predicted):4}  {row["english"]}')
     print(f"\nBasic pattern match (excluding ambiguous items): {passed}/{checked} ({passed/checked:.1%})")
-    output = Path(__file__).parent / "benchmark-results.json"
+    output = Path("benchmark-results.json")
     output.write_text(json.dumps({"passed": passed, "checked": checked, "results": rows}, ensure_ascii=False, indent=2), encoding="utf8")
     print("Saved:", output)
     return 0 if passed == checked else 1
