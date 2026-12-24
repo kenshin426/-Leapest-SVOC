@@ -1,0 +1,58 @@
+[
+  {
+    "english": "He runs fast.",
+    "pattern": "SV",
+    "description": "第1文型＋副詞"
+  },
+  {
+    "english": "She looks happy.",
+    "pattern": "SVC",
+    "description": "第2文型（連結動詞 look）"
+  },
+  {
+    "english": "I like playing tennis.",
+    "pattern": "SVO",
+    "description": "第3文型（動名詞句が目的語）"
+  },
+  {
+    "english": "My father gave me a watch.",
+    "pattern": "SVOO",
+    "description": "第4文型（二重目的語）"
+  },
+  {
+    "english": "We found the book interesting.",
+    "pattern": "SVOC",
+    "description": "第5文型（目的語＋形容詞補語）"
+  },
+  {
+    "english": "I made him clean his room.",
+    "pattern": "SVOC",
+    "description": "第5文型（原形不定詞の補語）"
+  },
+  {
+    "english": "There is a book on the desk.",
+    "pattern": "SV",
+    "description": "存在構文：学校文法上の扱いに揺れがあるため要確認",
+    "ambiguous": true
+  },
+  {
+    "english": "What he said made me happy.",
+    "pattern": "SVOC",
+    "description": "第5文型（主語が名詞節）"
+  },
+  {
+    "english": "She is a doctor.",
+    "pattern": "SVC",
+    "description": "第2文型（名詞補語）"
+  },
+  {
+    "english": "Birds fly.",
+    "pattern": "SV",
+    "description": "第1文型"
+  },
+  {
+    "english": "The students study English.",
+    "pattern": "SVO",
+    "description": "第3文型"
+  }
+]

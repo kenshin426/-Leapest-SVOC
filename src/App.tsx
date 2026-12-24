@@ -50,6 +50,7 @@ import { ConfusableWordsScreen } from './components/ConfusableWordsScreen';
 import { IrregularVerbsScreen } from './components/IrregularVerbsScreen';
 import { PronounsReferenceScreen } from './components/PronounsReferenceScreen';
 import { GrammarStudioScreen } from './components/GrammarStudioScreen';
+import { SvocAnalyzerScreen } from './components/SvocAnalyzerScreen';
 import { HamburgerMenuDrawer } from './components/HamburgerMenuDrawer';
 import { QuickDictionaryModal } from './components/QuickDictionaryModal';
 import { WordbookPrintModal } from './components/WordbookPrintModal';
@@ -172,6 +173,7 @@ export default function App() {
     | 'irregular_verbs'
     | 'pronouns'
     | 'grammar'
+    | 'svoc'
   >('home');
   const [quizRange, setQuizRange] = useState<{
     start: number;
@@ -597,6 +599,7 @@ export default function App() {
     view === 'irregular_verbs' ||
     view === 'pronouns' ||
     view === 'grammar' ||
+    view === 'svoc' ||
     (view === 'exam' && !isExamActive);
 
   const mobileNavActiveTab: MobileNavTab =
@@ -634,6 +637,7 @@ export default function App() {
             onOpenIrregularVerbs={() => setView('irregular_verbs')}
             onOpenPronouns={() => setView('pronouns')}
             onOpenGrammar={() => setView('grammar')}
+            onOpenSvoc={() => setView('svoc')}
             grammarCount={grammarItems.length}
             onOpenAdmin={() => setIsAdminOpen(true)}
             onOpenGuide={() => setIsGuideOpen(true)}
@@ -814,6 +818,7 @@ export default function App() {
           />
         )}
 
+        {view === 'svoc' && <SvocAnalyzerScreen onBackToHome={() => setView('home')} />}
         {view === 'grammar' && (
           <GrammarStudioScreen
             items={grammarItems}
@@ -1027,6 +1032,7 @@ export default function App() {
           setIsMenuOpen(false);
           setView('grammar');
         }}
+        onOpenSvoc={() => { setIsMenuOpen(false); setView('svoc'); }}
         onOpenQuiz={() => {
           setIsMenuOpen(false);
           handleOpenQuiz();

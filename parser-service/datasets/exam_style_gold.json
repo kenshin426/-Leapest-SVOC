@@ -1,0 +1,2104 @@
+{
+  "description": "独自作成の大学入試レベル英文。実際の過去問を引用したデータではありません。ambiguousは分類・節ラベルの学習上の確認が必要な例。",
+  "cases": [
+    {
+      "id": "exam-01",
+      "english": "Although the weather was terrible, the hikers continued their journey.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "副詞節"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-02",
+      "english": "The scientist who discovered the new element received an award.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "形容詞節（関係詞節）"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-03",
+      "english": "The discovery that the experiment had failed surprised the researchers.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "形容詞節（関係詞節）",
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-04",
+      "english": "I believe that regular exercise improves concentration.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-05",
+      "english": "What the committee decided remains unclear.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [
+        "名詞節（主語）"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-06",
+      "english": "If you read the instructions carefully, you will avoid mistakes.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "副詞節"
+      ],
+      "expectedModifiers": [
+        {
+          "from": "carefully",
+          "to": "read"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-07",
+      "english": "The teacher gave the students detailed feedback.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "detailed",
+          "to": "feedback"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-08",
+      "english": "The unexpected announcement made everyone nervous.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "unexpected",
+          "to": "announcement"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-09",
+      "english": "Many people consider this approach effective.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-10",
+      "english": "We found the instructions difficult to follow.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-11",
+      "english": "The proposal that she submitted yesterday was accepted.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [
+        "形容詞節（関係詞節）"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-12",
+      "english": "Because traffic was heavy, the meeting began late.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [
+        "副詞節"
+      ],
+      "expectedModifiers": [
+        {
+          "from": "late",
+          "to": "began"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-13",
+      "english": "He explained why the results were inconsistent.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-14",
+      "english": "The book which you recommended helped me greatly.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "形容詞節（関係詞節）"
+      ],
+      "expectedModifiers": [
+        {
+          "from": "greatly",
+          "to": "helped"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-15",
+      "english": "The children playing in the garden looked happy.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [
+        "形容詞的な節"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-16",
+      "english": "After the rain stopped, the streets became quiet.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [
+        "副詞節"
+      ],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-17",
+      "english": "The students were listening to the lecture attentively.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "attentively",
+          "to": "listening"
+        }
+      ],
+      "review": true
+    },
+    {
+      "id": "exam-18",
+      "english": "She made her brother clean the kitchen.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false
+    },
+    {
+      "id": "exam-19",
+      "english": "The fact that he arrived early surprised us.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-20",
+      "english": "The beautiful painting attracted many visitors.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "beautiful",
+          "to": "painting"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-21",
+      "english": "No one knew whether the plan would succeed.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [
+        "名詞節（内容節）"
+      ],
+      "expectedModifiers": [],
+      "review": true
+    },
+    {
+      "id": "exam-22",
+      "english": "The results seemed surprisingly accurate.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "surprisingly",
+          "to": "accurate"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-23",
+      "english": "The researchers worked carefully throughout the night.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "carefully",
+          "to": "worked"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "exam-24",
+      "english": "The manager sent the client an updated report.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [
+        {
+          "from": "updated",
+          "to": "report"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-025",
+      "english": "Birds fly.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Birds"
+        },
+        {
+          "role": "V",
+          "text": "fly"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-026",
+      "english": "The baby slept peacefully.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The baby"
+        },
+        {
+          "role": "V",
+          "text": "slept"
+        },
+        {
+          "role": "M",
+          "text": "peacefully"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-027",
+      "english": "My grandfather walks every morning.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "My grandfather"
+        },
+        {
+          "role": "V",
+          "text": "walks"
+        },
+        {
+          "role": "M",
+          "text": "every morning"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-028",
+      "english": "The train arrived late.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The train"
+        },
+        {
+          "role": "V",
+          "text": "arrived"
+        },
+        {
+          "role": "M",
+          "text": "late"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-029",
+      "english": "Several guests laughed.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Several guests"
+        },
+        {
+          "role": "V",
+          "text": "laughed"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-030",
+      "english": "The soup tastes salty.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The soup"
+        },
+        {
+          "role": "V",
+          "text": "tastes"
+        },
+        {
+          "role": "C",
+          "text": "salty"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-031",
+      "english": "Her voice sounded calm.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Her voice"
+        },
+        {
+          "role": "V",
+          "text": "sounded"
+        },
+        {
+          "role": "C",
+          "text": "calm"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-032",
+      "english": "The sky became dark.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The sky"
+        },
+        {
+          "role": "V",
+          "text": "became"
+        },
+        {
+          "role": "C",
+          "text": "dark"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-033",
+      "english": "My sister is a doctor.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "My sister"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "a doctor"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-034",
+      "english": "The door remained open.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The door"
+        },
+        {
+          "role": "V",
+          "text": "remained"
+        },
+        {
+          "role": "C",
+          "text": "open"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-035",
+      "english": "She reads novels.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "reads"
+        },
+        {
+          "role": "O",
+          "text": "novels"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-036",
+      "english": "The storm damaged the roof.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The storm"
+        },
+        {
+          "role": "V",
+          "text": "damaged"
+        },
+        {
+          "role": "O",
+          "text": "the roof"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-037",
+      "english": "We discussed the problem.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "discussed"
+        },
+        {
+          "role": "O",
+          "text": "the problem"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-038",
+      "english": "His idea changed our plans.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "His idea"
+        },
+        {
+          "role": "V",
+          "text": "changed"
+        },
+        {
+          "role": "O",
+          "text": "our plans"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-039",
+      "english": "They have completed the task.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "They"
+        },
+        {
+          "role": "V",
+          "text": "have completed"
+        },
+        {
+          "role": "O",
+          "text": "the task"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-040",
+      "english": "She gave me a gift.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "gave"
+        },
+        {
+          "role": "O",
+          "text": "me"
+        },
+        {
+          "role": "O",
+          "text": "a gift"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-041",
+      "english": "He told us a story.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "told"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "a story"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-042",
+      "english": "My aunt sent me a letter.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "My aunt"
+        },
+        {
+          "role": "V",
+          "text": "sent"
+        },
+        {
+          "role": "O",
+          "text": "me"
+        },
+        {
+          "role": "O",
+          "text": "a letter"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-043",
+      "english": "The guide showed them the map.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The guide"
+        },
+        {
+          "role": "V",
+          "text": "showed"
+        },
+        {
+          "role": "O",
+          "text": "them"
+        },
+        {
+          "role": "O",
+          "text": "the map"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-044",
+      "english": "We offered him a seat.",
+      "expectedPattern": "SVOO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "offered"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "O",
+          "text": "a seat"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-045",
+      "english": "They elected her president.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "They"
+        },
+        {
+          "role": "V",
+          "text": "elected"
+        },
+        {
+          "role": "O",
+          "text": "her"
+        },
+        {
+          "role": "C",
+          "text": "president"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-046",
+      "english": "We kept the room warm.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "kept"
+        },
+        {
+          "role": "O",
+          "text": "the room"
+        },
+        {
+          "role": "C",
+          "text": "warm"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-047",
+      "english": "He painted the wall blue.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "painted"
+        },
+        {
+          "role": "O",
+          "text": "the wall"
+        },
+        {
+          "role": "C",
+          "text": "blue"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-048",
+      "english": "She heard the baby cry.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "heard"
+        },
+        {
+          "role": "O",
+          "text": "the baby"
+        },
+        {
+          "role": "C",
+          "text": "cry"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-049",
+      "english": "I let him leave.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "let"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "leave"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-050",
+      "english": "The woman who lives next door owns a bakery.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The woman"
+        },
+        {
+          "role": "M",
+          "text": "who lives next door"
+        },
+        {
+          "role": "V",
+          "text": "owns"
+        },
+        {
+          "role": "O",
+          "text": "a bakery"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-051",
+      "english": "The book that I borrowed contains useful information.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The book"
+        },
+        {
+          "role": "M",
+          "text": "that I borrowed"
+        },
+        {
+          "role": "V",
+          "text": "contains"
+        },
+        {
+          "role": "O",
+          "text": "useful information"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-052",
+      "english": "The man whom we met smiled.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The man"
+        },
+        {
+          "role": "M",
+          "text": "whom we met"
+        },
+        {
+          "role": "V",
+          "text": "smiled"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-053",
+      "english": "The house which stands on the hill is old.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The house"
+        },
+        {
+          "role": "M",
+          "text": "which stands on the hill"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "old"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-054",
+      "english": "The student whose bicycle broke missed the lesson.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The student"
+        },
+        {
+          "role": "M",
+          "text": "whose bicycle broke"
+        },
+        {
+          "role": "V",
+          "text": "missed"
+        },
+        {
+          "role": "O",
+          "text": "the lesson"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-055",
+      "english": "I remember what she said.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "remember"
+        },
+        {
+          "role": "O",
+          "text": "what she said"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-056",
+      "english": "What you need is patience.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What you need"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "patience"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-057",
+      "english": "She visited the town where she grew up.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "visited"
+        },
+        {
+          "role": "O",
+          "text": "the town"
+        },
+        {
+          "role": "M",
+          "text": "where she grew up"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-058",
+      "english": "The dog that barked all night disappeared.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The dog"
+        },
+        {
+          "role": "M",
+          "text": "that barked all night"
+        },
+        {
+          "role": "V",
+          "text": "disappeared"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-059",
+      "english": "He found the key that he had lost.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "found"
+        },
+        {
+          "role": "O",
+          "text": "the key"
+        },
+        {
+          "role": "M",
+          "text": "that he had lost"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-060",
+      "english": "We hope to win the match.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "hope"
+        },
+        {
+          "role": "O",
+          "text": "to win the match"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-061",
+      "english": "She decided to study abroad.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "decided"
+        },
+        {
+          "role": "O",
+          "text": "to study abroad"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-062",
+      "english": "He wants to learn French.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "wants"
+        },
+        {
+          "role": "O",
+          "text": "to learn French"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-063",
+      "english": "They agreed to help us.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "They"
+        },
+        {
+          "role": "V",
+          "text": "agreed"
+        },
+        {
+          "role": "O",
+          "text": "to help us"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-064",
+      "english": "She stopped to rest.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "stopped"
+        },
+        {
+          "role": "M",
+          "text": "to rest"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-065",
+      "english": "He opened the window to cool the room.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the window"
+        },
+        {
+          "role": "M",
+          "text": "to cool the room"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-066",
+      "english": "To travel alone requires courage.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "To travel alone"
+        },
+        {
+          "role": "V",
+          "text": "requires"
+        },
+        {
+          "role": "O",
+          "text": "courage"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-067",
+      "english": "They asked me to wait.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "They"
+        },
+        {
+          "role": "V",
+          "text": "asked"
+        },
+        {
+          "role": "O",
+          "text": "me"
+        },
+        {
+          "role": "C",
+          "text": "to wait"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-068",
+      "english": "She encouraged him to try again.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "encouraged"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "to try again"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-069",
+      "english": "He enjoys reading poetry.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "enjoys"
+        },
+        {
+          "role": "O",
+          "text": "reading poetry"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-070",
+      "english": "She avoids eating late.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "avoids"
+        },
+        {
+          "role": "O",
+          "text": "eating late"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-071",
+      "english": "We finished cleaning the room.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "cleaning the room"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-072",
+      "english": "Swimming is good exercise.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Swimming"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "good exercise"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-073",
+      "english": "The leaves falling from the trees covered the path.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The leaves"
+        },
+        {
+          "role": "M",
+          "text": "falling from the trees"
+        },
+        {
+          "role": "V",
+          "text": "covered"
+        },
+        {
+          "role": "O",
+          "text": "the path"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-074",
+      "english": "The window broken by the storm was dangerous.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The window"
+        },
+        {
+          "role": "M",
+          "text": "broken by the storm"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "dangerous"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-075",
+      "english": "I saw him running.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "saw"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "running"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-076",
+      "english": "We found the door locked.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "found"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "C",
+          "text": "locked"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-077",
+      "english": "When the bell rang, the students left the classroom.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "When the bell rang"
+        },
+        {
+          "role": "S",
+          "text": "the students"
+        },
+        {
+          "role": "V",
+          "text": "left"
+        },
+        {
+          "role": "O",
+          "text": "the classroom"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-078",
+      "english": "Although it was cold, we waited.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Although it was cold"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "waited"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-079",
+      "english": "Because she was tired, she cancelled the trip.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Because she was tired"
+        },
+        {
+          "role": "S",
+          "text": "she"
+        },
+        {
+          "role": "V",
+          "text": "cancelled"
+        },
+        {
+          "role": "O",
+          "text": "the trip"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-080",
+      "english": "He knows that the answer is wrong.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "knows"
+        },
+        {
+          "role": "O",
+          "text": "that the answer is wrong"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-081",
+      "english": "She said that she was ready.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "said"
+        },
+        {
+          "role": "O",
+          "text": "that she was ready"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-082",
+      "english": "I wonder whether he will come.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "wonder"
+        },
+        {
+          "role": "O",
+          "text": "whether he will come"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-083",
+      "english": "We understand why she left.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "understand"
+        },
+        {
+          "role": "O",
+          "text": "why she left"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-084",
+      "english": "That he survived is remarkable.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "That he survived"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "remarkable"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-085",
+      "english": "The news that he had resigned shocked everyone.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The news"
+        },
+        {
+          "role": "M",
+          "text": "that he had resigned"
+        },
+        {
+          "role": "V",
+          "text": "shocked"
+        },
+        {
+          "role": "O",
+          "text": "everyone"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-086",
+      "english": "Until the rain stops, we will wait.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Until the rain stops"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "will wait"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-087",
+      "english": "If I had more time, I would read more books.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If I had more time"
+        },
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "would read"
+        },
+        {
+          "role": "O",
+          "text": "more books"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-088",
+      "english": "If she had studied harder, she would have passed the exam.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If she had studied harder"
+        },
+        {
+          "role": "S",
+          "text": "she"
+        },
+        {
+          "role": "V",
+          "text": "would have passed"
+        },
+        {
+          "role": "O",
+          "text": "the exam"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-089",
+      "english": "Were I you, I would apologize.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Were I you"
+        },
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "would apologize"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-090",
+      "english": "Had he known the truth, he would have refused the offer.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Had he known the truth"
+        },
+        {
+          "role": "S",
+          "text": "he"
+        },
+        {
+          "role": "V",
+          "text": "would have refused"
+        },
+        {
+          "role": "O",
+          "text": "the offer"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-091",
+      "english": "Never have I seen such a sight.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Never"
+        },
+        {
+          "role": "V",
+          "text": "have"
+        },
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "seen"
+        },
+        {
+          "role": "O",
+          "text": "such a sight"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-092",
+      "english": "Only then did he understand.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only then"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "he"
+        },
+        {
+          "role": "V",
+          "text": "understand"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-093",
+      "english": "On the hill stood a castle.",
+      "expectedPattern": "SV",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "On the hill"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "a castle"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-094",
+      "english": "Rarely does she make mistakes.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Rarely"
+        },
+        {
+          "role": "V",
+          "text": "does"
+        },
+        {
+          "role": "S",
+          "text": "she"
+        },
+        {
+          "role": "V",
+          "text": "make"
+        },
+        {
+          "role": "O",
+          "text": "mistakes"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-095",
+      "english": "Not until midnight did he finish his work.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Not until midnight"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "he"
+        },
+        {
+          "role": "V",
+          "text": "finish"
+        },
+        {
+          "role": "O",
+          "text": "his work"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-096",
+      "english": "Although the task seemed simple, the team encountered several difficulties.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Although the task seemed simple"
+        },
+        {
+          "role": "S",
+          "text": "the team"
+        },
+        {
+          "role": "V",
+          "text": "encountered"
+        },
+        {
+          "role": "O",
+          "text": "several difficulties"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-097",
+      "english": "What he said at the meeting was unexpected.",
+      "expectedPattern": "SVC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What he said at the meeting"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "unexpected"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-098",
+      "english": "The researcher who led the project believes that the results are reliable.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The researcher"
+        },
+        {
+          "role": "M",
+          "text": "who led the project"
+        },
+        {
+          "role": "V",
+          "text": "believes"
+        },
+        {
+          "role": "O",
+          "text": "that the results are reliable"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-099",
+      "english": "After reading the report, the director changed her decision.",
+      "expectedPattern": "SVO",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "After reading the report"
+        },
+        {
+          "role": "S",
+          "text": "the director"
+        },
+        {
+          "role": "V",
+          "text": "changed"
+        },
+        {
+          "role": "O",
+          "text": "her decision"
+        }
+      ],
+      "review": false
+    },
+    {
+      "id": "dev-100",
+      "english": "When the lights went out, we found the room completely dark.",
+      "expectedPattern": "SVOC",
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "When the lights went out"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "found"
+        },
+        {
+          "role": "O",
+          "text": "the room"
+        },
+        {
+          "role": "C",
+          "text": "completely dark"
+        }
+      ],
+      "review": false
+    }
+  ]
+}

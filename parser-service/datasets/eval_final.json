@@ -1,0 +1,2585 @@
+{
+  "description": "Synthetic template-family split; not authentic exam questions. New cases have matrix role labels only.",
+  "cases": [
+    {
+      "id": "final-401",
+      "english": "Alice has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-402",
+      "english": "Ben has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-403",
+      "english": "Clara has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-404",
+      "english": "David has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-405",
+      "english": "Emma has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-406",
+      "english": "Frank has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-407",
+      "english": "Grace has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-408",
+      "english": "Henry has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-409",
+      "english": "Iris has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-410",
+      "english": "Jack has been working since dawn.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "has been working"
+        },
+        {
+          "role": "M",
+          "text": "since dawn"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 31
+    },
+    {
+      "id": "final-411",
+      "english": "Alice appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-412",
+      "english": "Ben appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-413",
+      "english": "Clara appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-414",
+      "english": "David appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-415",
+      "english": "Emma appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-416",
+      "english": "Frank appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-417",
+      "english": "Grace appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-418",
+      "english": "Henry appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-419",
+      "english": "Iris appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-420",
+      "english": "Jack appointed him chairperson.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "appointed"
+        },
+        {
+          "role": "O",
+          "text": "him"
+        },
+        {
+          "role": "C",
+          "text": "chairperson"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 32
+    },
+    {
+      "id": "final-421",
+      "english": "The editor to whom Alice spoke approved the article.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Alice spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the article"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-422",
+      "english": "The editor to whom Ben spoke approved the letter.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Ben spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the letter"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-423",
+      "english": "The editor to whom Clara spoke approved the document.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Clara spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the document"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-424",
+      "english": "The editor to whom David spoke approved the essay.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom David spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the essay"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-425",
+      "english": "The editor to whom Emma spoke approved the application.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Emma spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the application"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-426",
+      "english": "The editor to whom Frank spoke approved the notice.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Frank spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the notice"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-427",
+      "english": "The editor to whom Grace spoke approved the message.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Grace spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the message"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-428",
+      "english": "The editor to whom Henry spoke approved the statement.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Henry spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the statement"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-429",
+      "english": "The editor to whom Iris spoke approved the report.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Iris spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the report"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-430",
+      "english": "The editor to whom Jack spoke approved the proposal.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The editor"
+        },
+        {
+          "role": "M",
+          "text": "to whom Jack spoke"
+        },
+        {
+          "role": "V",
+          "text": "approved"
+        },
+        {
+          "role": "O",
+          "text": "the proposal"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 33
+    },
+    {
+      "id": "final-431",
+      "english": "Alice remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-432",
+      "english": "Ben remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-433",
+      "english": "Clara remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-434",
+      "english": "David remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-435",
+      "english": "Emma remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-436",
+      "english": "Frank remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-437",
+      "english": "Grace remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-438",
+      "english": "Henry remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-439",
+      "english": "Iris remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-440",
+      "english": "Jack remembered what the teacher had said.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "remembered"
+        },
+        {
+          "role": "O",
+          "text": "what the teacher had said"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 34
+    },
+    {
+      "id": "final-441",
+      "english": "Alice opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-442",
+      "english": "Ben opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-443",
+      "english": "Clara opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-444",
+      "english": "David opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-445",
+      "english": "Emma opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-446",
+      "english": "Frank opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-447",
+      "english": "Grace opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-448",
+      "english": "Henry opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-449",
+      "english": "Iris opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-450",
+      "english": "Jack opened the door to let us in.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "opened"
+        },
+        {
+          "role": "O",
+          "text": "the door"
+        },
+        {
+          "role": "M",
+          "text": "to let us in"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 35
+    },
+    {
+      "id": "final-451",
+      "english": "Alice regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Alice"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-452",
+      "english": "Ben regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Ben"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-453",
+      "english": "Clara regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Clara"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-454",
+      "english": "David regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "David"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-455",
+      "english": "Emma regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Emma"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-456",
+      "english": "Frank regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Frank"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-457",
+      "english": "Grace regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Grace"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-458",
+      "english": "Henry regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Henry"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-459",
+      "english": "Iris regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Iris"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-460",
+      "english": "Jack regretted having ignored the warning.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Jack"
+        },
+        {
+          "role": "V",
+          "text": "regretted"
+        },
+        {
+          "role": "O",
+          "text": "having ignored the warning"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 36
+    },
+    {
+      "id": "final-461",
+      "english": "The fact that Alice apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Alice apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-462",
+      "english": "The fact that Ben apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Ben apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-463",
+      "english": "The fact that Clara apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Clara apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-464",
+      "english": "The fact that David apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that David apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-465",
+      "english": "The fact that Emma apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Emma apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-466",
+      "english": "The fact that Frank apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Frank apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-467",
+      "english": "The fact that Grace apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Grace apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-468",
+      "english": "The fact that Henry apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Henry apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-469",
+      "english": "The fact that Iris apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Iris apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-470",
+      "english": "The fact that Jack apologized was encouraging.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The fact"
+        },
+        {
+          "role": "M",
+          "text": "that Jack apologized"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "encouraging"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 37
+    },
+    {
+      "id": "final-471",
+      "english": "If Alice had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Alice had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-472",
+      "english": "If Ben had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Ben had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-473",
+      "english": "If Clara had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Clara had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-474",
+      "english": "If David had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If David had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-475",
+      "english": "If Emma had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Emma had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-476",
+      "english": "If Frank had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Frank had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-477",
+      "english": "If Grace had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Grace had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-478",
+      "english": "If Henry had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Henry had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-479",
+      "english": "If Iris had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Iris had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-480",
+      "english": "If Jack had listened, we could have avoided the mistake.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If Jack had listened"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could have avoided"
+        },
+        {
+          "role": "O",
+          "text": "the mistake"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 38
+    },
+    {
+      "id": "final-481",
+      "english": "Beside the entrance stood Alice.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Alice"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-482",
+      "english": "Beside the entrance stood Ben.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Ben"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-483",
+      "english": "Beside the entrance stood Clara.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Clara"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-484",
+      "english": "Beside the entrance stood David.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "David"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-485",
+      "english": "Beside the entrance stood Emma.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Emma"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-486",
+      "english": "Beside the entrance stood Frank.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Frank"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-487",
+      "english": "Beside the entrance stood Grace.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Grace"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-488",
+      "english": "Beside the entrance stood Henry.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Henry"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-489",
+      "english": "Beside the entrance stood Iris.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Iris"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-490",
+      "english": "Beside the entrance stood Jack.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Beside the entrance"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "Jack"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 39
+    },
+    {
+      "id": "final-491",
+      "english": "Even though Alice was tired, the editor finished the statement that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Alice was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the statement"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-492",
+      "english": "Even though Ben was tired, the editor finished the report that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Ben was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the report"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-493",
+      "english": "Even though Clara was tired, the editor finished the proposal that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Clara was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the proposal"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-494",
+      "english": "Even though David was tired, the editor finished the article that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though David was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the article"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-495",
+      "english": "Even though Emma was tired, the editor finished the letter that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Emma was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the letter"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-496",
+      "english": "Even though Frank was tired, the editor finished the document that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Frank was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the document"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-497",
+      "english": "Even though Grace was tired, the editor finished the essay that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Grace was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the essay"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-498",
+      "english": "Even though Henry was tired, the editor finished the application that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Henry was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the application"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-499",
+      "english": "Even though Iris was tired, the editor finished the notice that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Iris was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the notice"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    },
+    {
+      "id": "final-500",
+      "english": "Even though Jack was tired, the editor finished the message that we had submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even though Jack was tired"
+        },
+        {
+          "role": "S",
+          "text": "the editor"
+        },
+        {
+          "role": "V",
+          "text": "finished"
+        },
+        {
+          "role": "O",
+          "text": "the message"
+        },
+        {
+          "role": "M",
+          "text": "that we had submitted"
+        }
+      ],
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "review": false,
+      "templateFamily": 40
+    }
+  ]
+}

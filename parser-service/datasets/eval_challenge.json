@@ -1,0 +1,2753 @@
+{
+  "description": "100 individually authored challenge sentences; provisional school-grammar annotations, review cases excluded; matrix roles only.",
+  "cases": [
+    {
+      "id": "challenge-001",
+      "category": "relative",
+      "english": "The village where my grandmother grew up has changed considerably.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The village"
+        },
+        {
+          "role": "M",
+          "text": "where my grandmother grew up"
+        },
+        {
+          "role": "V",
+          "text": "has changed"
+        },
+        {
+          "role": "M",
+          "text": "considerably"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-002",
+      "category": "relative",
+      "english": "The engineer whose design won the competition received a scholarship.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The engineer"
+        },
+        {
+          "role": "M",
+          "text": "whose design won the competition"
+        },
+        {
+          "role": "V",
+          "text": "received"
+        },
+        {
+          "role": "O",
+          "text": "a scholarship"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-003",
+      "category": "relative",
+      "english": "We visited the museum in which the painting is displayed.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "visited"
+        },
+        {
+          "role": "O",
+          "text": "the museum"
+        },
+        {
+          "role": "M",
+          "text": "in which the painting is displayed"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-004",
+      "category": "relative",
+      "english": "The reason why she resigned remains a mystery.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The reason"
+        },
+        {
+          "role": "M",
+          "text": "why she resigned"
+        },
+        {
+          "role": "V",
+          "text": "remains"
+        },
+        {
+          "role": "C",
+          "text": "a mystery"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-005",
+      "category": "relative",
+      "english": "The advice you gave me yesterday proved useful.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The advice"
+        },
+        {
+          "role": "M",
+          "text": "you gave me yesterday"
+        },
+        {
+          "role": "V",
+          "text": "proved"
+        },
+        {
+          "role": "C",
+          "text": "useful"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-006",
+      "category": "relative",
+      "english": "My uncle who lives abroad speaks three languages.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "My uncle"
+        },
+        {
+          "role": "M",
+          "text": "who lives abroad"
+        },
+        {
+          "role": "V",
+          "text": "speaks"
+        },
+        {
+          "role": "O",
+          "text": "three languages"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-007",
+      "category": "relative",
+      "english": "The student with whom I shared a room became a doctor.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The student"
+        },
+        {
+          "role": "M",
+          "text": "with whom I shared a room"
+        },
+        {
+          "role": "V",
+          "text": "became"
+        },
+        {
+          "role": "C",
+          "text": "a doctor"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-008",
+      "category": "relative",
+      "english": "I remember the day when the bridge opened.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "remember"
+        },
+        {
+          "role": "O",
+          "text": "the day"
+        },
+        {
+          "role": "M",
+          "text": "when the bridge opened"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-009",
+      "category": "relative",
+      "english": "The equipment that the laboratory purchased last year requires regular maintenance.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The equipment"
+        },
+        {
+          "role": "M",
+          "text": "that the laboratory purchased last year"
+        },
+        {
+          "role": "V",
+          "text": "requires"
+        },
+        {
+          "role": "O",
+          "text": "regular maintenance"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-010",
+      "category": "relative",
+      "english": "Whoever finishes first will receive a prize.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Whoever finishes first"
+        },
+        {
+          "role": "V",
+          "text": "will receive"
+        },
+        {
+          "role": "O",
+          "text": "a prize"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-011",
+      "category": "relative",
+      "english": "Whatever she chooses will satisfy the committee.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Whatever she chooses"
+        },
+        {
+          "role": "V",
+          "text": "will satisfy"
+        },
+        {
+          "role": "O",
+          "text": "the committee"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-012",
+      "category": "relative",
+      "english": "The mountain which we could see from our hotel was snow-covered.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The mountain"
+        },
+        {
+          "role": "M",
+          "text": "which we could see from our hotel"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "snow-covered"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-013",
+      "category": "relative",
+      "english": "She returned to the town where she was born.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "returned"
+        },
+        {
+          "role": "M",
+          "text": "to the town where she was born"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-014",
+      "category": "relative",
+      "english": "The author whose novels I admire gave us a lecture.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The author"
+        },
+        {
+          "role": "M",
+          "text": "whose novels I admire"
+        },
+        {
+          "role": "V",
+          "text": "gave"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "a lecture"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-015",
+      "category": "relative",
+      "english": "What matters most is your willingness to learn.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What matters most"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "your willingness to learn"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-016",
+      "category": "nonfinite",
+      "english": "The company denied having concealed the evidence.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The company"
+        },
+        {
+          "role": "V",
+          "text": "denied"
+        },
+        {
+          "role": "O",
+          "text": "having concealed the evidence"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-017",
+      "category": "nonfinite",
+      "english": "He dislikes being interrupted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "dislikes"
+        },
+        {
+          "role": "O",
+          "text": "being interrupted"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-018",
+      "category": "nonfinite",
+      "english": "She resented having been excluded from the discussion.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "resented"
+        },
+        {
+          "role": "O",
+          "text": "having been excluded from the discussion"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-019",
+      "category": "nonfinite",
+      "english": "The committee recommended reducing unnecessary expenditure.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The committee"
+        },
+        {
+          "role": "V",
+          "text": "recommended"
+        },
+        {
+          "role": "O",
+          "text": "reducing unnecessary expenditure"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-020",
+      "category": "nonfinite",
+      "english": "The teacher allowed the children to leave early.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The teacher"
+        },
+        {
+          "role": "V",
+          "text": "allowed"
+        },
+        {
+          "role": "O",
+          "text": "the children"
+        },
+        {
+          "role": "C",
+          "text": "to leave early"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-021",
+      "category": "nonfinite",
+      "english": "Having completed the experiment, the researchers recorded their observations.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Having completed the experiment"
+        },
+        {
+          "role": "S",
+          "text": "the researchers"
+        },
+        {
+          "role": "V",
+          "text": "recorded"
+        },
+        {
+          "role": "O",
+          "text": "their observations"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-022",
+      "category": "nonfinite",
+      "english": "The documents stored in the cabinet contain confidential information.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The documents"
+        },
+        {
+          "role": "M",
+          "text": "stored in the cabinet"
+        },
+        {
+          "role": "V",
+          "text": "contain"
+        },
+        {
+          "role": "O",
+          "text": "confidential information"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-023",
+      "category": "nonfinite",
+      "english": "To understand this principle requires patience.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "To understand this principle"
+        },
+        {
+          "role": "V",
+          "text": "requires"
+        },
+        {
+          "role": "O",
+          "text": "patience"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-024",
+      "category": "nonfinite",
+      "english": "Her ambition is to become a surgeon.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Her ambition"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "to become a surgeon"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-025",
+      "category": "nonfinite",
+      "english": "The noise prevented me from concentrating.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The noise"
+        },
+        {
+          "role": "V",
+          "text": "prevented"
+        },
+        {
+          "role": "O",
+          "text": "me"
+        },
+        {
+          "role": "M",
+          "text": "from concentrating"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-026",
+      "category": "nonfinite",
+      "english": "We watched the sun rise.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "watched"
+        },
+        {
+          "role": "O",
+          "text": "the sun"
+        },
+        {
+          "role": "C",
+          "text": "rise"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-027",
+      "category": "nonfinite",
+      "english": "He had his bicycle repaired.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "had"
+        },
+        {
+          "role": "O",
+          "text": "his bicycle"
+        },
+        {
+          "role": "C",
+          "text": "repaired"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-028",
+      "category": "nonfinite",
+      "english": "Exhausted by the journey, the passengers fell asleep.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Exhausted by the journey"
+        },
+        {
+          "role": "S",
+          "text": "the passengers"
+        },
+        {
+          "role": "V",
+          "text": "fell"
+        },
+        {
+          "role": "C",
+          "text": "asleep"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-029",
+      "category": "nonfinite",
+      "english": "She hesitated before answering the question.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "hesitated"
+        },
+        {
+          "role": "M",
+          "text": "before answering the question"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-030",
+      "category": "nonfinite",
+      "english": "The child pretended to be asleep.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The child"
+        },
+        {
+          "role": "V",
+          "text": "pretended"
+        },
+        {
+          "role": "O",
+          "text": "to be asleep"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-031",
+      "category": "clauses",
+      "english": "That the experiment failed does not mean that the theory is wrong.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "That the experiment failed"
+        },
+        {
+          "role": "V",
+          "text": "does not mean"
+        },
+        {
+          "role": "O",
+          "text": "that the theory is wrong"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-032",
+      "category": "clauses",
+      "english": "The question is whether the evidence is reliable.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The question"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "whether the evidence is reliable"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-033",
+      "category": "clauses",
+      "english": "Nobody could explain how the machine had stopped.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Nobody"
+        },
+        {
+          "role": "V",
+          "text": "could explain"
+        },
+        {
+          "role": "O",
+          "text": "how the machine had stopped"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-034",
+      "category": "clauses",
+      "english": "Unless the temperature rises, the ice will remain solid.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Unless the temperature rises"
+        },
+        {
+          "role": "S",
+          "text": "the ice"
+        },
+        {
+          "role": "V",
+          "text": "will remain"
+        },
+        {
+          "role": "C",
+          "text": "solid"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-035",
+      "category": "clauses",
+      "english": "As soon as the signal appeared, the technician pressed the button.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "As soon as the signal appeared"
+        },
+        {
+          "role": "S",
+          "text": "the technician"
+        },
+        {
+          "role": "V",
+          "text": "pressed"
+        },
+        {
+          "role": "O",
+          "text": "the button"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-036",
+      "category": "clauses",
+      "english": "The possibility that the data were inaccurate worried the investigators.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The possibility"
+        },
+        {
+          "role": "M",
+          "text": "that the data were inaccurate"
+        },
+        {
+          "role": "V",
+          "text": "worried"
+        },
+        {
+          "role": "O",
+          "text": "the investigators"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-037",
+      "category": "clauses",
+      "english": "We assumed the results were correct.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "assumed"
+        },
+        {
+          "role": "O",
+          "text": "the results were correct"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-038",
+      "category": "clauses",
+      "english": "Whether the plan succeeds depends on the weather.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Whether the plan succeeds"
+        },
+        {
+          "role": "V",
+          "text": "depends"
+        },
+        {
+          "role": "M",
+          "text": "on the weather"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-039",
+      "category": "clauses",
+      "english": "Wherever you go, you will encounter new challenges.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Wherever you go"
+        },
+        {
+          "role": "S",
+          "text": "you"
+        },
+        {
+          "role": "V",
+          "text": "will encounter"
+        },
+        {
+          "role": "O",
+          "text": "new challenges"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-040",
+      "category": "clauses",
+      "english": "The problem was that nobody had checked the figures.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The problem"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "that nobody had checked the figures"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-041",
+      "category": "clauses",
+      "english": "Since the road was blocked, the driver chose another route.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Since the road was blocked"
+        },
+        {
+          "role": "S",
+          "text": "the driver"
+        },
+        {
+          "role": "V",
+          "text": "chose"
+        },
+        {
+          "role": "O",
+          "text": "another route"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-042",
+      "category": "clauses",
+      "english": "She asked me whether I needed help.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "asked"
+        },
+        {
+          "role": "O",
+          "text": "me"
+        },
+        {
+          "role": "O",
+          "text": "whether I needed help"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-043",
+      "category": "clauses",
+      "english": "The announcement that the library would close upset many residents.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The announcement"
+        },
+        {
+          "role": "M",
+          "text": "that the library would close"
+        },
+        {
+          "role": "V",
+          "text": "upset"
+        },
+        {
+          "role": "O",
+          "text": "many residents"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-044",
+      "category": "clauses",
+      "english": "While the others were arguing, he remained silent.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "While the others were arguing"
+        },
+        {
+          "role": "S",
+          "text": "he"
+        },
+        {
+          "role": "V",
+          "text": "remained"
+        },
+        {
+          "role": "C",
+          "text": "silent"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-045",
+      "category": "clauses",
+      "english": "How the birds navigate remains uncertain.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "How the birds navigate"
+        },
+        {
+          "role": "V",
+          "text": "remains"
+        },
+        {
+          "role": "C",
+          "text": "uncertain"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-046",
+      "category": "conditional",
+      "english": "Were the evidence stronger, the jury might reach a different conclusion.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Were the evidence stronger"
+        },
+        {
+          "role": "S",
+          "text": "the jury"
+        },
+        {
+          "role": "V",
+          "text": "might reach"
+        },
+        {
+          "role": "O",
+          "text": "a different conclusion"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-047",
+      "category": "conditional",
+      "english": "Had the driver noticed the sign, the accident might have been avoided.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Had the driver noticed the sign"
+        },
+        {
+          "role": "S",
+          "text": "the accident"
+        },
+        {
+          "role": "V",
+          "text": "might have been avoided"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-048",
+      "category": "conditional",
+      "english": "Should any difficulty arise, the staff will assist you.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Should any difficulty arise"
+        },
+        {
+          "role": "S",
+          "text": "the staff"
+        },
+        {
+          "role": "V",
+          "text": "will assist"
+        },
+        {
+          "role": "O",
+          "text": "you"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-049",
+      "category": "conditional",
+      "english": "If I were more experienced, I could solve this problem.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If I were more experienced"
+        },
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "could solve"
+        },
+        {
+          "role": "O",
+          "text": "this problem"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-050",
+      "category": "conditional",
+      "english": "If she had accepted the offer, she would be abroad now.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If she had accepted the offer"
+        },
+        {
+          "role": "S",
+          "text": "she"
+        },
+        {
+          "role": "V",
+          "text": "would be"
+        },
+        {
+          "role": "C",
+          "text": "abroad"
+        },
+        {
+          "role": "M",
+          "text": "now"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-051",
+      "category": "conditional",
+      "english": "I wish I knew the answer.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "I"
+        },
+        {
+          "role": "V",
+          "text": "wish"
+        },
+        {
+          "role": "O",
+          "text": "I knew the answer"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-052",
+      "category": "conditional",
+      "english": "He wishes he had taken the opportunity.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "wishes"
+        },
+        {
+          "role": "O",
+          "text": "he had taken the opportunity"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-053",
+      "category": "conditional",
+      "english": "The manager insisted that every employee be present.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The manager"
+        },
+        {
+          "role": "V",
+          "text": "insisted"
+        },
+        {
+          "role": "O",
+          "text": "that every employee be present"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-054",
+      "category": "conditional",
+      "english": "Without your support, we could not have completed the project.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Without your support"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "could not have completed"
+        },
+        {
+          "role": "O",
+          "text": "the project"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-055",
+      "category": "conditional",
+      "english": "If it were not for the internet, communication would be slower.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "If it were not for the internet"
+        },
+        {
+          "role": "S",
+          "text": "communication"
+        },
+        {
+          "role": "V",
+          "text": "would be"
+        },
+        {
+          "role": "C",
+          "text": "slower"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-056",
+      "category": "inversion",
+      "english": "Rarely have we encountered such resistance.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Rarely"
+        },
+        {
+          "role": "V",
+          "text": "have"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "encountered"
+        },
+        {
+          "role": "O",
+          "text": "such resistance"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-057",
+      "category": "inversion",
+      "english": "Under no circumstances should you open the container.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Under no circumstances"
+        },
+        {
+          "role": "V",
+          "text": "should"
+        },
+        {
+          "role": "S",
+          "text": "you"
+        },
+        {
+          "role": "V",
+          "text": "open"
+        },
+        {
+          "role": "O",
+          "text": "the container"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-058",
+      "category": "inversion",
+      "english": "Only then did the meaning become clear.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only then"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "the meaning"
+        },
+        {
+          "role": "V",
+          "text": "become"
+        },
+        {
+          "role": "C",
+          "text": "clear"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-059",
+      "category": "inversion",
+      "english": "Not until the following morning did the rescue team arrive.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Not until the following morning"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "the rescue team"
+        },
+        {
+          "role": "V",
+          "text": "arrive"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-060",
+      "category": "inversion",
+      "english": "On the opposite bank stood an ancient temple.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "On the opposite bank"
+        },
+        {
+          "role": "V",
+          "text": "stood"
+        },
+        {
+          "role": "S",
+          "text": "an ancient temple"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-061",
+      "category": "inversion",
+      "english": "Here comes the bus.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Here"
+        },
+        {
+          "role": "V",
+          "text": "comes"
+        },
+        {
+          "role": "S",
+          "text": "the bus"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-062",
+      "category": "inversion",
+      "english": "So severe was the storm that all flights were cancelled.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "C",
+          "text": "So severe"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "S",
+          "text": "the storm"
+        },
+        {
+          "role": "M",
+          "text": "that all flights were cancelled"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-063",
+      "category": "inversion",
+      "english": "Never before had the city experienced such flooding.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Never before"
+        },
+        {
+          "role": "V",
+          "text": "had"
+        },
+        {
+          "role": "S",
+          "text": "the city"
+        },
+        {
+          "role": "V",
+          "text": "experienced"
+        },
+        {
+          "role": "O",
+          "text": "such flooding"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-064",
+      "category": "inversion",
+      "english": "Little did the explorers know what awaited them.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Little"
+        },
+        {
+          "role": "V",
+          "text": "did"
+        },
+        {
+          "role": "S",
+          "text": "the explorers"
+        },
+        {
+          "role": "V",
+          "text": "know"
+        },
+        {
+          "role": "O",
+          "text": "what awaited them"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-065",
+      "category": "inversion",
+      "english": "Only by working together can we overcome these difficulties.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Only by working together"
+        },
+        {
+          "role": "V",
+          "text": "can"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "overcome"
+        },
+        {
+          "role": "O",
+          "text": "these difficulties"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-066",
+      "category": "inversion",
+      "english": "It was the nurse who noticed the error.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "It"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "the nurse"
+        },
+        {
+          "role": "M",
+          "text": "who noticed the error"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-067",
+      "category": "inversion",
+      "english": "It was in Kyoto that they first met.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "It"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "in Kyoto"
+        },
+        {
+          "role": "M",
+          "text": "that they first met"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-068",
+      "category": "inversion",
+      "english": "Though tired, she continued her work.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Though tired"
+        },
+        {
+          "role": "S",
+          "text": "she"
+        },
+        {
+          "role": "V",
+          "text": "continued"
+        },
+        {
+          "role": "O",
+          "text": "her work"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-069",
+      "category": "inversion",
+      "english": "When necessary, the device automatically shuts down.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "When necessary"
+        },
+        {
+          "role": "S",
+          "text": "the device"
+        },
+        {
+          "role": "M",
+          "text": "automatically"
+        },
+        {
+          "role": "V",
+          "text": "shuts down"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-070",
+      "category": "inversion",
+      "english": "The first experiment failed but the second succeeded.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The first experiment"
+        },
+        {
+          "role": "V",
+          "text": "failed"
+        },
+        {
+          "role": "M",
+          "text": "but the second succeeded"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-071",
+      "category": "comparison",
+      "english": "The new method is more efficient than the old one.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The new method"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "more efficient than the old one"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-072",
+      "category": "comparison",
+      "english": "This material weighs twice as much as steel.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "This material"
+        },
+        {
+          "role": "V",
+          "text": "weighs"
+        },
+        {
+          "role": "O",
+          "text": "twice as much as steel"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-073",
+      "category": "comparison",
+      "english": "Her explanation was as clear as I had expected.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Her explanation"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "as clear as I had expected"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-074",
+      "category": "comparison",
+      "english": "The situation became increasingly complicated.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The situation"
+        },
+        {
+          "role": "V",
+          "text": "became"
+        },
+        {
+          "role": "C",
+          "text": "increasingly complicated"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-075",
+      "category": "comparison",
+      "english": "The earlier departure is the better option.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The earlier departure"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "the better option"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-076",
+      "category": "comparison",
+      "english": "The book contains fewer errors than the previous edition.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The book"
+        },
+        {
+          "role": "V",
+          "text": "contains"
+        },
+        {
+          "role": "O",
+          "text": "fewer errors than the previous edition"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-077",
+      "category": "comparison",
+      "english": "The river flows more rapidly than it did yesterday.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The river"
+        },
+        {
+          "role": "V",
+          "text": "flows"
+        },
+        {
+          "role": "M",
+          "text": "more rapidly than it did yesterday"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-078",
+      "category": "comparison",
+      "english": "Nothing is more important than safety.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Nothing"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "more important than safety"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-079",
+      "category": "comparison",
+      "english": "He chose the cheaper of the two models.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "He"
+        },
+        {
+          "role": "V",
+          "text": "chose"
+        },
+        {
+          "role": "O",
+          "text": "the cheaper of the two models"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-080",
+      "category": "comparison",
+      "english": "The task was less difficult than we had feared.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The task"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "less difficult than we had feared"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-081",
+      "category": "dummy",
+      "english": "It is essential to check the equipment before use.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "It"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "essential"
+        },
+        {
+          "role": "M",
+          "text": "to check the equipment before use"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "to check the equipment before use"
+        }
+      ]
+    },
+    {
+      "id": "challenge-082",
+      "category": "dummy",
+      "english": "It seems unlikely that the meeting will take place.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "It"
+        },
+        {
+          "role": "V",
+          "text": "seems"
+        },
+        {
+          "role": "C",
+          "text": "unlikely"
+        },
+        {
+          "role": "M",
+          "text": "that the meeting will take place"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "that the meeting will take place"
+        }
+      ]
+    },
+    {
+      "id": "challenge-083",
+      "category": "dummy",
+      "english": "We found it difficult to persuade the audience.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "We"
+        },
+        {
+          "role": "V",
+          "text": "found"
+        },
+        {
+          "role": "O",
+          "text": "it"
+        },
+        {
+          "role": "C",
+          "text": "difficult"
+        },
+        {
+          "role": "M",
+          "text": "to persuade the audience"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalObject",
+          "dummy": "it",
+          "actual": "to persuade the audience"
+        }
+      ]
+    },
+    {
+      "id": "challenge-084",
+      "category": "dummy",
+      "english": "The new software makes it possible to analyze large datasets.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The new software"
+        },
+        {
+          "role": "V",
+          "text": "makes"
+        },
+        {
+          "role": "O",
+          "text": "it"
+        },
+        {
+          "role": "C",
+          "text": "possible"
+        },
+        {
+          "role": "M",
+          "text": "to analyze large datasets"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalObject",
+          "dummy": "it",
+          "actual": "to analyze large datasets"
+        }
+      ]
+    },
+    {
+      "id": "challenge-085",
+      "category": "dummy",
+      "english": "It took us three hours to reach the summit.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "It"
+        },
+        {
+          "role": "V",
+          "text": "took"
+        },
+        {
+          "role": "O",
+          "text": "us"
+        },
+        {
+          "role": "O",
+          "text": "three hours"
+        },
+        {
+          "role": "M",
+          "text": "to reach the summit"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "to reach the summit"
+        }
+      ]
+    },
+    {
+      "id": "challenge-086",
+      "category": "dummy",
+      "english": "It is surprising that nobody noticed the mistake.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "It"
+        },
+        {
+          "role": "V",
+          "text": "is"
+        },
+        {
+          "role": "C",
+          "text": "surprising"
+        },
+        {
+          "role": "M",
+          "text": "that nobody noticed the mistake"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "that nobody noticed the mistake"
+        }
+      ]
+    },
+    {
+      "id": "challenge-087",
+      "category": "dummy",
+      "english": "She considers it important to listen to other opinions.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "She"
+        },
+        {
+          "role": "V",
+          "text": "considers"
+        },
+        {
+          "role": "O",
+          "text": "it"
+        },
+        {
+          "role": "C",
+          "text": "important"
+        },
+        {
+          "role": "M",
+          "text": "to listen to other opinions"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalObject",
+          "dummy": "it",
+          "actual": "to listen to other opinions"
+        }
+      ]
+    },
+    {
+      "id": "challenge-088",
+      "category": "dummy",
+      "english": "It was kind of you to offer assistance.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "It"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "kind of you"
+        },
+        {
+          "role": "M",
+          "text": "to offer assistance"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "to offer assistance"
+        }
+      ]
+    },
+    {
+      "id": "challenge-089",
+      "category": "dummy",
+      "english": "They thought it unwise to postpone the decision.",
+      "expectedPattern": "SVOC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "They"
+        },
+        {
+          "role": "V",
+          "text": "thought"
+        },
+        {
+          "role": "O",
+          "text": "it"
+        },
+        {
+          "role": "C",
+          "text": "unwise"
+        },
+        {
+          "role": "M",
+          "text": "to postpone the decision"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalObject",
+          "dummy": "it",
+          "actual": "to postpone the decision"
+        }
+      ]
+    },
+    {
+      "id": "challenge-090",
+      "category": "dummy",
+      "english": "It remains unclear why the system failed.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "It"
+        },
+        {
+          "role": "V",
+          "text": "remains"
+        },
+        {
+          "role": "C",
+          "text": "unclear"
+        },
+        {
+          "role": "M",
+          "text": "why the system failed"
+        }
+      ],
+      "review": true,
+      "expectedClauseKinds": [],
+      "expectedModifiers": [],
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "why the system failed"
+        }
+      ]
+    },
+    {
+      "id": "challenge-091",
+      "category": "mixed",
+      "english": "Although the evidence was incomplete, the scientist believed that the theory which her colleague had proposed was correct.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Although the evidence was incomplete"
+        },
+        {
+          "role": "S",
+          "text": "the scientist"
+        },
+        {
+          "role": "V",
+          "text": "believed"
+        },
+        {
+          "role": "O",
+          "text": "that the theory which her colleague had proposed was correct"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-092",
+      "category": "mixed",
+      "english": "What surprised the visitors most was that the building had survived the earthquake.",
+      "expectedPattern": "SVC",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "What surprised the visitors most"
+        },
+        {
+          "role": "V",
+          "text": "was"
+        },
+        {
+          "role": "C",
+          "text": "that the building had survived the earthquake"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-093",
+      "category": "mixed",
+      "english": "The students who had been selected for the program were encouraged to develop their own research questions.",
+      "expectedPattern": "SV",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The students"
+        },
+        {
+          "role": "M",
+          "text": "who had been selected for the program"
+        },
+        {
+          "role": "V",
+          "text": "were encouraged"
+        },
+        {
+          "role": "M",
+          "text": "to develop their own research questions"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-094",
+      "category": "mixed",
+      "english": "Had the information been available earlier, the committee would have rejected the proposal that the company submitted.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Had the information been available earlier"
+        },
+        {
+          "role": "S",
+          "text": "the committee"
+        },
+        {
+          "role": "V",
+          "text": "would have rejected"
+        },
+        {
+          "role": "O",
+          "text": "the proposal"
+        },
+        {
+          "role": "M",
+          "text": "that the company submitted"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-095",
+      "category": "mixed",
+      "english": "The discovery that some plants can survive without sunlight for extended periods challenged the prevailing assumption.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The discovery"
+        },
+        {
+          "role": "M",
+          "text": "that some plants can survive without sunlight for extended periods"
+        },
+        {
+          "role": "V",
+          "text": "challenged"
+        },
+        {
+          "role": "O",
+          "text": "the prevailing assumption"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-096",
+      "category": "mixed",
+      "english": "After examining the samples collected near the river, the team concluded that the water was contaminated.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "After examining the samples collected near the river"
+        },
+        {
+          "role": "S",
+          "text": "the team"
+        },
+        {
+          "role": "V",
+          "text": "concluded"
+        },
+        {
+          "role": "O",
+          "text": "that the water was contaminated"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-097",
+      "category": "mixed",
+      "english": "The researcher whose findings had been questioned managed to demonstrate that the original measurements were accurate.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "The researcher"
+        },
+        {
+          "role": "M",
+          "text": "whose findings had been questioned"
+        },
+        {
+          "role": "V",
+          "text": "managed"
+        },
+        {
+          "role": "O",
+          "text": "to demonstrate that the original measurements were accurate"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-098",
+      "category": "mixed",
+      "english": "Even if the equipment works as intended, we cannot guarantee that the results will be reproducible.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Even if the equipment works as intended"
+        },
+        {
+          "role": "S",
+          "text": "we"
+        },
+        {
+          "role": "V",
+          "text": "cannot guarantee"
+        },
+        {
+          "role": "O",
+          "text": "that the results will be reproducible"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-099",
+      "category": "mixed",
+      "english": "Anyone who wishes to participate must submit an application before the deadline.",
+      "expectedPattern": "SVO",
+      "expectedParts": [
+        {
+          "role": "S",
+          "text": "Anyone"
+        },
+        {
+          "role": "M",
+          "text": "who wishes to participate"
+        },
+        {
+          "role": "V",
+          "text": "must submit"
+        },
+        {
+          "role": "O",
+          "text": "an application"
+        },
+        {
+          "role": "M",
+          "text": "before the deadline"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "challenge-100",
+      "category": "mixed",
+      "english": "Because the instructions were written in a language that few participants understood, the organizers provided them a translation.",
+      "expectedPattern": "SVOO",
+      "expectedParts": [
+        {
+          "role": "M",
+          "text": "Because the instructions were written in a language that few participants understood"
+        },
+        {
+          "role": "S",
+          "text": "the organizers"
+        },
+        {
+          "role": "V",
+          "text": "provided"
+        },
+        {
+          "role": "O",
+          "text": "them"
+        },
+        {
+          "role": "O",
+          "text": "a translation"
+        }
+      ],
+      "review": false,
+      "expectedClauseKinds": [],
+      "expectedModifiers": []
+    },
+    {
+      "id": "special-1",
+      "category": "special-contrast",
+      "english": "It is raining.",
+      "expectedPattern": "SV",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-2",
+      "category": "special-contrast",
+      "english": "It is a book.",
+      "expectedPattern": "SVC",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-3",
+      "category": "special-contrast",
+      "english": "I found it yesterday.",
+      "expectedPattern": "SVO",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-4",
+      "category": "special-contrast",
+      "english": "It took me an hour to finish the work.",
+      "expectedPattern": "SVOO",
+      "review": true,
+      "expectedSpecialConstructions": [
+        {
+          "kind": "formalSubject",
+          "dummy": "It",
+          "actual": "to finish the work"
+        }
+      ]
+    },
+    {
+      "id": "special-5",
+      "category": "special-contrast",
+      "english": "It is too heavy to lift.",
+      "expectedPattern": "SVC",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-6",
+      "category": "special-contrast",
+      "english": "I painted it blue.",
+      "expectedPattern": "SVOC",
+      "review": true,
+      "expectedSpecialConstructions": []
+    },
+    {
+      "id": "special-7",
+      "category": "special-contrast",
+      "english": "It took the train to London.",
+      "expectedPattern": "SVO",
+      "review": true,
+      "expectedSpecialConstructions": []
+    }
+  ]
+}
